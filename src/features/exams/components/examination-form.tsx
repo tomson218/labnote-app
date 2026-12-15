@@ -10,8 +10,8 @@ import { ResultValuesEditor } from '@/features/exams/components/result-values-ed
 import { draftsWithResults, updateDraft, type NumericField } from '@/features/exams/lib/drafts'
 import { buildExaminationInput, firstIssueMessage, parametersOf } from '@/features/exams/lib/examination-form'
 import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
-import { saveExamination } from '@/features/exams/server/examination-functions'
-import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
+import { useSaveExamination } from '@/features/exams/queries/examination-mutations'
+import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { toDateInputValue } from '@/lib/format'
 
 type ExaminationFormProps = {
@@ -45,7 +45,7 @@ export function ExaminationForm({
 		draftsWithResults(parametersOf(examTypes, defaultExamTypeId), knownResults),
 	)
 	const [errorCode, setErrorCode] = useState<string | null>(null)
-	const [isSaving, setIsSaving] = useState(false)
+	const saveMutation = useSaveExamination()
 	const hasExamType = examTypeId.length > 0
 	const today = toDateInputValue(new Date())
 
@@ -58,14 +58,12 @@ export function ExaminationForm({
 		setDrafts((current) => updateDraft(current, key, field, text))
 	}
 
-	async function save(input: Parameters<typeof saveExamination>[0]['data']) {
-		setIsSaving(true)
+	async function save(payload: ExaminationPayload) {
 		try {
-			const { id } = await saveExamination({ data: input })
+			const { id } = await saveMutation.mutateAsync(payload)
 			await navigate({ to: '/results/$id', params: { id } })
 		} catch {
 			setErrorCode('saveFailed')
-			setIsSaving(false)
 		}
 	}
 
@@ -128,8 +126,8 @@ export function ExaminationForm({
 			)}
 
 			<footer className="actions justify-end">
-				<Button type="submit" size="lg" disabled={isSaving}>
-					{isSaving ? 'Saving…' : 'Save examination'}
+				<Button type="submit" size="lg" disabled={saveMutation.isPending}>
+					{saveMutation.isPending ? 'Saving…' : 'Save examination'}
 				</Button>
 			</footer>
 		</form>

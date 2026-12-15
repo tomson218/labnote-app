@@ -1,15 +1,16 @@
 import type { ResultValue } from '@prisma/client'
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PageHeader } from '@/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
-import { fetchExamTypes } from '@/features/exams/server/exam-type-functions'
+import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
 import { ImportPanel } from '@/features/import/components/import-panel'
 import { detectExamType } from '@/features/import/lib/detect-exam-type'
 import { OCR_NOT_AVAILABLE, findImporter } from '@/features/import/lib/file-importers'
 
 export const Route = createFileRoute('/import')({
-	loader: () => fetchExamTypes(),
+	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
 	component: ImportPage,
 })
 
@@ -33,7 +34,7 @@ function messageFor(errorCode: string | null) {
 }
 
 function ImportPage() {
-	const examTypes = Route.useLoaderData()
+	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const [text, setText] = useState('')
 	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [detection, setDetection] = useState<Detection | null>(null)

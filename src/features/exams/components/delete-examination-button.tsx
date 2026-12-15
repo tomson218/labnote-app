@@ -1,8 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
-import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { removeExamination } from '@/features/exams/server/examination-functions'
+import { useDeleteExamination } from '@/features/exams/queries/examination-mutations'
 
 type DeleteExaminationButtonProps = { examinationId: string }
 
@@ -12,21 +11,20 @@ function confirmDelete() {
 
 export function DeleteExaminationButton({ examinationId }: DeleteExaminationButtonProps) {
 	const navigate = useNavigate()
-	const [isDeleting, setIsDeleting] = useState(false)
+	const deleteMutation = useDeleteExamination()
 
 	async function handleClick() {
 		if (!confirmDelete()) return
-		setIsDeleting(true)
 		try {
-			await removeExamination({ data: examinationId })
+			await deleteMutation.mutateAsync(examinationId)
 			await navigate({ to: '/results' })
 		} catch {
-			setIsDeleting(false)
+			// The button becomes clickable again; the error is shown by the mutation state.
 		}
 	}
 
 	return (
-		<Button variant="outline" onClick={handleClick} disabled={isDeleting}>
+		<Button variant="outline" onClick={handleClick} disabled={deleteMutation.isPending}>
 			<Trash2 /> Delete
 		</Button>
 	)

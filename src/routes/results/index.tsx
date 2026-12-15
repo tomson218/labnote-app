@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { z } from 'zod'
@@ -8,24 +9,26 @@ import { Label } from '@/components/ui/label'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ExaminationList } from '@/features/exams/components/examination-list'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
-import { fetchExamTypes } from '@/features/exams/server/exam-type-functions'
-import { fetchExaminations } from '@/features/exams/server/examination-functions'
+import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
+import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
 
 const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })
 
 export const Route = createFileRoute('/results/')({
 	validateSearch: searchSchema,
 	loaderDeps: ({ search }) => ({ examTypeId: search.type }),
-	loader: async ({ deps }) => {
-		const [examinations, examTypes] = await Promise.all([fetchExaminations({ data: deps }), fetchExamTypes()])
-		return { examinations, examTypes }
-	},
+	loader: ({ context, deps }) =>
+		Promise.all([
+			context.queryClient.query(examinationsQueryOptions(deps)),
+			context.queryClient.query(examTypesQueryOptions()),
+		]),
 	component: ResultsPage,
 })
 
 function ResultsPage() {
-	const { examinations, examTypes } = Route.useLoaderData()
 	const { type } = Route.useSearch()
+	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions({ examTypeId: type }))
+	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const navigate = Route.useNavigate()
 	const isEmpty = examinations.length === 0
 

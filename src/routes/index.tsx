@@ -1,20 +1,21 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { FileUp, Plus } from 'lucide-react'
 import { EmptyState } from '@/components/empty-state'
 import { Button } from '@/components/ui/button'
 import { ExaminationList } from '@/features/exams/components/examination-list'
 import { OverviewStats } from '@/features/exams/components/overview-stats'
-import { fetchExaminations } from '@/features/exams/server/examination-functions'
+import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
 
 const RECENT_COUNT = 5
 
 export const Route = createFileRoute('/')({
-	loader: () => fetchExaminations({ data: {} }),
+	loader: ({ context }) => context.queryClient.query(examinationsQueryOptions()),
 	component: OverviewPage,
 })
 
 function OverviewPage() {
-	const examinations = Route.useLoaderData()
+	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions())
 	const recentExaminations = examinations.slice(0, RECENT_COUNT)
 	const isEmpty = examinations.length === 0
 

@@ -1,18 +1,19 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { PageHeader } from '@/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
-import { fetchExamTypes } from '@/features/exams/server/exam-type-functions'
+import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
 
 export const Route = createFileRoute('/results/new')({
 	validateSearch: z.object({ type: objectIdSchema.optional().catch(undefined) }),
-	loader: () => fetchExamTypes(),
+	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
 	component: NewResultPage,
 })
 
 function NewResultPage() {
-	const examTypes = Route.useLoaderData()
+	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const { type } = Route.useSearch()
 
 	return (

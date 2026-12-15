@@ -1,17 +1,19 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '@/components/page-header'
 import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
-import { fetchExamination } from '@/features/exams/server/examination-functions'
+import { examinationQueryOptions } from '@/features/exams/queries/examination-queries'
 
 export const Route = createFileRoute('/results/$id')({
-	loader: ({ params }) => fetchExamination({ data: params.id }),
+	loader: ({ context, params }) => context.queryClient.query(examinationQueryOptions(params.id)),
 	component: ExaminationPage,
 })
 
 function ExaminationPage() {
-	const examination = Route.useLoaderData()
+	const { id: examinationId } = Route.useParams()
+	const { data: examination } = useSuspenseQuery(examinationQueryOptions(examinationId))
 	const { id, examType, results, notes } = examination
 
 	return (

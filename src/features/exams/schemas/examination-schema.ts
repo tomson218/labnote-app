@@ -1,6 +1,6 @@
 import type { ExamSource, ResultValue } from '@prisma/client'
 import { z } from 'zod'
-import type { ExaminationInput } from '@/features/exams/types/exam-types'
+import type { ExaminationPayload } from '@/features/exams/types/exam-types'
 
 const examSources = ['MANUAL', 'TEXT', 'IMAGE'] as const satisfies readonly ExamSource[]
 
@@ -24,7 +24,6 @@ const resultValueSchema = z.object({
 	refHigh: z.number().finite().nullable(),
 }) satisfies z.ZodType<ResultValue>
 
-/** The `userId` is never sent by the browser — the server adds it from the session. */
 export const examinationInputSchema = z.object({
 	examTypeId: objectIdSchema,
 	takenAt: z.date({ error: 'invalidDate' }),
@@ -32,7 +31,7 @@ export const examinationInputSchema = z.object({
 	notes: optionalText(2000),
 	source: z.enum(examSources),
 	results: z.array(resultValueSchema).min(1, 'resultsRequired'),
-}) satisfies z.ZodType<Omit<ExaminationInput, 'userId'>>
+}) satisfies z.ZodType<ExaminationPayload>
 
 export const examinationFilterSchema = z.object({
 	examTypeId: objectIdSchema.optional(),

@@ -10,6 +10,9 @@ export type ExamTypeSeed = Omit<ExamType, 'id'>
 
 export type ExaminationInput = Omit<Examination, 'id' | 'createdAt' | 'updatedAt'>
 
+/** What the browser sends — the server adds the owner (`userId`) from the session. */
+export type ExaminationPayload = Omit<ExaminationInput, 'userId'>
+
 export type ExaminationListItem = Pick<Examination, 'id' | 'takenAt' | 'lab' | 'source' | 'results'> & {
 	examType: ExamTypeSummary
 }
