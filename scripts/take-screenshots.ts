@@ -6,7 +6,7 @@
 // It writes demo data for a demo patient into the e2e database only. No real data is involved.
 // No `@/` aliases here: tsx runs this file directly.
 import { mkdir } from 'node:fs/promises'
-import { chromium, type BrowserContext, type Page } from '@playwright/test'
+import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import { PrismaClient, type ExamType, type ParameterDef, type ResultValue } from '@prisma/client'
 
 const BASE_URL = process.env.SCREENSHOT_URL ?? 'http://localhost:3100'
@@ -58,12 +58,39 @@ async function removeDemoPatient(db: PrismaClient) {
 }
 
 async function register(page: Page) {
-	await page.goto(`${BASE_URL}/register`)
+	await page.goto(`${BASE_URL}/register`, { waitUntil: 'networkidle' })
 	await page.getByLabel('Name').fill(demoPatient.name)
 	await page.getByLabel('E-mail').fill(demoPatient.email)
 	await page.getByLabel('Password').fill(demoPatient.password)
+	await shoot(page, '01-register')
 	await page.getByRole('button', { name: 'Create account' }).click()
 	await page.waitForURL(`${BASE_URL}/`)
+}
+
+async function signOutAndIn(page: Page) {
+	await page.getByRole('button', { name: 'Sign out' }).click()
+	await page.waitForURL(/\/login/)
+	await page.getByLabel('E-mail').fill(demoPatient.email)
+	await page.getByLabel('Password').fill(demoPatient.password)
+	await shoot(page, '02-login')
+	await page.getByRole('button', { name: 'Sign in' }).click()
+	await page.waitForURL(`${BASE_URL}/`)
+}
+
+/** A printed lab report drawn in the browser, used like a phone photo of the paper. */
+async function photographReport(browser: Browser) {
+	const page = await browser.newPage({ viewport: { width: 900, height: 420 } })
+	await page.setContent(`
+		<main style="font: 22px Arial, sans-serif; padding: 32px; background: white; color: black">
+			<h1 style="font-size: 26px">Morfologia krwi</h1>
+			${sampleReport
+				.split('\n')
+				.map((line) => `<p>${line}</p>`)
+				.join('')}
+		</main>`)
+	const photo = await page.screenshot({ type: 'png' })
+	await page.close()
+	return photo
 }
 
 async function seedDemoData(db: PrismaClient) {
@@ -151,35 +178,60 @@ async function main() {
 		const context = await newContext(browser, 'en')
 		const page = await context.newPage()
 
-		await capture(page, '01-login', '/login')
 		await register(page)
 		const { visit, linked, morphology, glucoseType } = await seedDemoData(db)
+		await signOutAndIn(page)
 
-		await capture(page, '02-overview', '/')
-		await capture(page, '03-results', '/results')
-		await capture(page, '04-result-detail', `/results/${morphology?.id}`)
-		await capture(page, '05-trends', '/trends')
-		await capture(page, '06-trend-glucose', `/trends/${glucoseType?.id}`)
-		await capture(page, '07-visits', '/visits')
+		await capture(page, '03-overview', '/')
+		await capture(page, '04-results', '/results')
+		await capture(page, '05-result-detail', `/results/${morphology?.id}`)
 
-		const reportSearch = new URLSearchParams({ ids: JSON.stringify(linked), visit: JSON.stringify(visit.id) })
-		await capture(page, '08-report', `/report?${reportSearch}`)
+		await page.goto(`${BASE_URL}/results/new?type=${glucoseType?.id}`, { waitUntil: 'networkidle' })
+		await page.getByLabel('Laboratory').fill('Diagnostyka, Kraków')
+		// Letters are dropped while typing: only "104,5" lands in the field.
+		await page.getByLabel('Glucose', { exact: true }).pressSequentially('1o04,5 mg')
+		await shoot(page, '06-add-result')
 
 		await page.goto(`${BASE_URL}/import`, { waitUntil: 'networkidle' })
-		await page.getByLabel('Report text').fill(sampleReport)
-		await page.getByRole('button', { name: /Read results/ }).click()
-		await page.getByRole('button', { name: 'Save examination' }).waitFor()
-		await shoot(page, '09-import')
+		await page.getByLabel('…or choose a file').setInputFiles({
+			name: 'wyniki.png',
+			mimeType: 'image/png',
+			buffer: await photographReport(browser),
+		})
+		await page.getByRole('button', { name: 'Save examination' }).waitFor({ timeout: 60_000 })
+		await shoot(page, '07-import-photo')
+
+		await capture(page, '08-trends', '/trends')
+		await capture(page, '09-trend-glucose', `/trends/${glucoseType?.id}`)
+		await capture(page, '10-visits', '/visits')
+
+		await page.goto(`${BASE_URL}/visits/new`, { waitUntil: 'networkidle' })
+		await page.getByLabel('Date and time').fill('2027-02-03T11:00')
+		await page.getByLabel('Doctor', { exact: true }).fill('dr Anna Nowak')
+		await page.getByLabel('Type of doctor').selectOption({ label: 'Endocrinologist' })
+		await page.getByLabel('Notes').fill('Bring the glucose trend. Ask about an HbA1c test.')
+		await page.getByRole('checkbox').first().check()
+		await shoot(page, '11-visit-form')
 
 		await page.goto(`${BASE_URL}/visits/new`, { waitUntil: 'networkidle' })
 		await page.getByRole('button', { name: 'Save visit' }).click()
 		await page.getByText('Enter the doctor.').waitFor()
-		await shoot(page, '10-visit-form-validation')
+		await shoot(page, '12-visit-form-validation')
+
+		const visitReport = new URLSearchParams({ ids: JSON.stringify(linked), visit: JSON.stringify(visit.id) })
+		await capture(page, '13-report-visit', `/report?${visitReport}`)
+
+		await page.goto(`${BASE_URL}/report`, { waitUntil: 'networkidle' })
+		await page.getByLabel('Compare one examination over time').selectOption({ label: 'Fasting glucose' })
+		await page.getByRole('button', { name: 'Pick all' }).click()
+		await page.getByRole('button', { name: 'Show report' }).click()
+		await page.getByText('Changes over time').waitFor()
+		await shoot(page, '14-report-compare')
 
 		const polish = await newContext(browser, 'pl')
 		await polish.addCookies(await context.cookies())
 		await polish.addCookies([{ name: 'labnote-language', value: 'pl', url: BASE_URL }])
-		await capture(await polish.newPage(), '11-overview-polish', '/')
+		await capture(await polish.newPage(), '15-overview-polish', '/')
 	} finally {
 		await browser.close()
 		await db.$disconnect()
