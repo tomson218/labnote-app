@@ -6,13 +6,14 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 
 ## Features
 
-- **Results**: enter by hand, paste a report's text, or pick a photo or scan of a printed report (read by OCR in the browser, no AI); values are checked against reference ranges (low / normal / high).
+- **Results**: enter by hand, paste a report's text, or pick a photo or scan of a printed report (read by OCR in the browser, no AI); values are checked against reference ranges (low / normal / high), with how many % a value is above or below its norm. Value fields take numbers only.
 - **Trends**: a chart and a table per parameter, with a straight-line projection and a list of values that are, or are heading, out of range.
-- **Doctor visits**: date, doctor, notes and the examinations to discuss.
-- **Report / PDF**: pick examinations (and a visit), then print or "Save as PDF".
+- **Doctor visits**: date, type of doctor (a list), the doctor (pick one from earlier visits or type a full name), notes and the examinations to discuss.
+- **Report / PDF**: pick examinations (and a visit), then print or "Save as PDF". Pick one examination over time to get a side-by-side table of its values and how they changed.
 - **AI explanation** (optional): Claude explains the values in plain words. It is not a doctor and the app says so. Off unless `ANTHROPIC_API_KEY` is set.
 - **Accounts**: e-mail + password (hashed with scrypt by Better Auth) or Google. Every page except login and register needs a session.
-- **Languages**: English and Polish, switch in the header.
+- **Languages**: English and Polish, switch in the header. Examination and parameter names follow the language.
+- **Coming next**: doctor visits in Google Calendar, with its e-mail and phone reminders (see the [roadmap](ai/docs/roadmap.md)).
 
 ## Screenshots
 
