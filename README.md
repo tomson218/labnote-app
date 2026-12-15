@@ -14,6 +14,24 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 - **Accounts**: e-mail + password (hashed with scrypt by Better Auth) or Google. Every page except login and register needs a session.
 - **Languages**: English and Polish, switch in the header.
 
+## Screenshots
+
+Dummy data for a demo patient, taken from the production build with `pnpm screenshots`.
+
+| Overview                                                                                             | Trends                                                                             |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ![Overview: stats and recent examinations](docs/screenshots/02-overview.png)                         | ![Trends: values that need attention](docs/screenshots/05-trends.png)              |
+| **Glucose trend with a projection**                                                                  | **Result detail with reference ranges**                                            |
+| ![Glucose chart with reference band and projected next value](docs/screenshots/06-trend-glucose.png) | ![Blood count with range meters and flags](docs/screenshots/04-result-detail.png)  |
+| **Report for the doctor (print / PDF)**                                                              | **Doctor visits**                                                                  |
+| ![Printable report with visit notes](docs/screenshots/08-report.png)                                 | ![Upcoming and past visits](docs/screenshots/07-visits.png)                        |
+| **Import from report text**                                                                          | **Form validation**                                                                |
+| ![Parsed values ready to save](docs/screenshots/09-import.png)                                       | ![Visit form showing a field error](docs/screenshots/10-visit-form-validation.png) |
+| **Results**                                                                                          | **Polish**                                                                         |
+| ![All examinations](docs/screenshots/03-results.png)                                                 | ![Overview in Polish](docs/screenshots/11-overview-polish.png)                     |
+
+![Sign-in page](docs/screenshots/01-login.png)
+
 ## Quick start
 
 ```bash

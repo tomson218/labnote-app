@@ -44,3 +44,7 @@ Override the test Mongo with `DATABASE_URL_TEST` (in CI an optional repository s
 - `integration`: unit + integration tests with the coverage gate (`pnpm test:coverage`), against `mongo-test`
 - `e2e`: Playwright against a production build and `mongo-test`; a throwaway `BETTER_AUTH_SECRET` is generated per run and `ANTHROPIC_API_KEY` is empty
 - `docker`: builds the image
+
+## Screenshots
+
+`pnpm e2e:serve` in one terminal, then `pnpm screenshots`. `scripts/take-screenshots.ts` recreates a "Demo Patient" with dummy data in `labnote_e2e` (never the dev database), drives the build with Playwright and writes `docs/screenshots/*.png` for the README. Retake them after visible UI changes.
