@@ -6,7 +6,7 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 
 ## Features
 
-- **Results**: enter by hand or import from a report's text; values are checked against reference ranges (low / normal / high).
+- **Results**: enter by hand, paste a report's text, or pick a photo or scan of a printed report (read by OCR in the browser, no AI); values are checked against reference ranges (low / normal / high).
 - **Trends**: a chart and a table per parameter, with a straight-line projection and a list of values that are, or are heading, out of range.
 - **Doctor visits**: date, doctor, notes and the examinations to discuss.
 - **Report / PDF**: pick examinations (and a visit), then print or "Save as PDF".
@@ -63,29 +63,29 @@ Production build in Docker: `cp .env.docker.example .env.docker`, fill it in (us
 
 | Suite       | Tests | Runs against                               |
 | ----------- | ----: | ------------------------------------------ |
-| Unit        |   140 | jsdom; server functions and SDKs mocked    |
+| Unit        |   152 | jsdom; server functions and SDKs mocked    |
 | Integration |     9 | second MongoDB (`labnote_test`)            |
-| E2E         |    13 | production build + `labnote_e2e`, Chromium |
+| E2E         |    14 | production build + `labnote_e2e`, Chromium |
 
 Coverage of `src/features` and `src/shared` (unit + integration, `pnpm test:coverage`). CI fails under **80%** on any column.
 
 | Area                 | Statements |  Branches | Functions |     Lines |
 | -------------------- | ---------: | --------: | --------: | --------: |
-| features/auth        |      97.2% |     91.7% |    100.0% |     98.5% |
-| features/exams       |      99.5% |     93.5% |    100.0% |    100.0% |
+| features/auth        |      96.7% |     94.4% |    100.0% |     98.1% |
+| features/exams       |      98.9% |     94.3% |     98.9% |     99.4% |
 | features/explanation |      97.0% |     88.9% |    100.0% |     96.7% |
-| features/import      |      98.5% |     87.5% |    100.0% |    100.0% |
-| features/language    |      89.1% |     90.5% |     80.0% |     88.0% |
-| features/report      |     100.0% |     95.0% |    100.0% |    100.0% |
+| features/import      |      98.8% |     89.6% |    100.0% |    100.0% |
+| features/language    |      87.7% |     90.5% |     78.1% |     86.5% |
+| features/report      |     100.0% |    100.0% |    100.0% |    100.0% |
 | features/trends      |      98.1% |     94.0% |     96.8% |     98.5% |
-| features/visits      |     100.0% |     97.1% |    100.0% |    100.0% |
-| shared/components    |     100.0% |    100.0% |    100.0% |    100.0% |
+| features/visits      |     100.0% |    100.0% |    100.0% |    100.0% |
+| shared/components    |     100.0% |     90.0% |    100.0% |    100.0% |
 | shared/layout        |     100.0% |    100.0% |    100.0% |    100.0% |
-| shared/lib           |     100.0% |     80.0% |    100.0% |    100.0% |
-| **Total**            |  **98.1%** | **92.6%** | **97.5%** | **98.5%** |
+| shared/lib           |     100.0% |     87.5% |    100.0% |    100.0% |
+| **Total**            |  **97.8%** | **93.6%** | **96.9%** | **98.1%** |
 
 Not in that table: routes, server functions, the Better Auth server config and the generated shadcn components. They run only inside the real server, so the e2e suite covers them. Measured on 2026-12-15.
 
 ## Docs
 
-For contributors and AI agents: [CLAUDE.md](CLAUDE.md) and [ai/docs](ai/docs). The plan for OCR, PDF import and Google Calendar reminders is in [ai/docs/roadmap.md](ai/docs/roadmap.md).
+For contributors and AI agents: [CLAUDE.md](CLAUDE.md) and [ai/docs](ai/docs). The plan for PDF import and Google Calendar reminders is in [ai/docs/roadmap.md](ai/docs/roadmap.md).

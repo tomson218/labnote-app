@@ -41,4 +41,4 @@
 
 ## Import (`features/import`)
 
-See [import.md](import.md).
+Paste a report's text or choose a text file, photo or scan. Photos are read by OCR in the browser (tesseract.js, no AI), with a progress bar. See [import.md](import.md).
