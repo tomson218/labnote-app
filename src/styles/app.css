@@ -183,6 +183,13 @@
 		@apply flex flex-col gap-4 surface-pad;
 	}
 
+	.report-sheet {
+		@apply flex flex-col gap-8 surface-pad;
+	}
+	.report-section {
+		@apply flex break-inside-avoid flex-col gap-3;
+	}
+
 	.app-footer {
 		@apply py-8 text-xs text-muted-foreground;
 	}
@@ -274,4 +281,38 @@
 .range-meter:-moz-meter-sub-optimum::-moz-meter-bar,
 .range-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
 	background: var(--flag-high);
+}
+
+/* Paper: black on white, only the report sheet. Browsers turn this into a PDF with "Save as PDF". */
+@media print {
+	@page {
+		margin: 16mm;
+	}
+	:root {
+		color-scheme: light;
+		--background: #fff;
+		--foreground: #111;
+		--card: #fff;
+		--muted-foreground: #555;
+		--border: #ccc;
+		--primary: #8a1f3d;
+		--flag-low: #1d5fa8;
+		--flag-high: #b3261e;
+		--flag-normal: #1e6b3a;
+	}
+	body {
+		background: #fff;
+	}
+	.app-header,
+	.app-footer,
+	.no-print {
+		display: none !important;
+	}
+	.report-sheet {
+		@apply border-0 p-0 shadow-none;
+		background: none;
+	}
+	.range-meter {
+		display: none;
+	}
 }

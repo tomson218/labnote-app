@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Pencil } from 'lucide-react'
+import { Pencil, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
@@ -12,7 +12,7 @@ type VisitCardProps = { visit: VisitListItem; linkedExaminations: ExaminationLis
 
 export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 	const { t, locale } = useI18n()
-	const { id, visitedAt, doctor, specialty, notes } = visit
+	const { id, visitedAt, doctor, specialty, notes, examinationIds } = visit
 	const hasLinkedExaminations = linkedExaminations.length > 0
 
 	return (
@@ -26,6 +26,11 @@ export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 					{specialty && <p className="text-sm text-muted-foreground">{specialty}</p>}
 				</hgroup>
 				<nav className="flex gap-1" aria-label={doctor}>
+					<Button asChild variant="ghost" size="sm">
+						<Link to="/report" search={{ ids: examinationIds, visit: id }}>
+							<Printer /> {t.report.printForVisit}
+						</Link>
+					</Button>
 					<Button asChild variant="ghost" size="sm">
 						<Link to="/visits/$id" params={{ id }}>
 							<Pencil /> {t.visits.edit}

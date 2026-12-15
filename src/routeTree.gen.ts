@@ -15,6 +15,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedCatalogRouteImport } from './routes/_authed/catalog'
 import { Route as AuthedImportRouteImport } from './routes/_authed/import'
+import { Route as AuthedReportRouteImport } from './routes/_authed/report'
 import { Route as AuthedResultsIndexRouteImport } from './routes/_authed/results/index'
 import { Route as AuthedResultsIdRouteImport } from './routes/_authed/results/$id'
 import { Route as AuthedResultsNewRouteImport } from './routes/_authed/results/new'
@@ -52,6 +53,11 @@ const AuthedCatalogRoute = AuthedCatalogRouteImport.update({
 const AuthedImportRoute = AuthedImportRouteImport.update({
   id: '/import',
   path: '/import',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedReportRoute = AuthedReportRouteImport.update({
+  id: '/report',
+  path: '/report',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedResultsIndexRoute = AuthedResultsIndexRouteImport.update({
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/catalog': typeof AuthedCatalogRoute
   '/import': typeof AuthedImportRoute
+  '/report': typeof AuthedReportRoute
   '/results/$id': typeof AuthedResultsIdRoute
   '/results/new': typeof AuthedResultsNewRoute
   '/trends/$examTypeId': typeof AuthedTrendsExamTypeIdRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/catalog': typeof AuthedCatalogRoute
   '/import': typeof AuthedImportRoute
+  '/report': typeof AuthedReportRoute
   '/': typeof AuthedIndexRoute
   '/results/$id': typeof AuthedResultsIdRoute
   '/results/new': typeof AuthedResultsNewRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/_authed/catalog': typeof AuthedCatalogRoute
   '/_authed/import': typeof AuthedImportRoute
+  '/_authed/report': typeof AuthedReportRoute
   '/_authed/': typeof AuthedIndexRoute
   '/_authed/results/$id': typeof AuthedResultsIdRoute
   '/_authed/results/new': typeof AuthedResultsNewRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/catalog'
     | '/import'
+    | '/report'
     | '/results/$id'
     | '/results/new'
     | '/trends/$examTypeId'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/catalog'
     | '/import'
+    | '/report'
     | '/'
     | '/results/$id'
     | '/results/new'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/_authed/catalog'
     | '/_authed/import'
+    | '/_authed/report'
     | '/_authed/'
     | '/_authed/results/$id'
     | '/_authed/results/new'
@@ -251,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/import'
       fullPath: '/import'
       preLoaderRoute: typeof AuthedImportRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/report': {
+      id: '/_authed/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof AuthedReportRouteImport
       parentRoute: typeof AuthedRoute
     }
     '/_authed/results/': {
@@ -322,6 +341,7 @@ declare module '@tanstack/react-router' {
 interface AuthedRouteChildren {
   AuthedCatalogRoute: typeof AuthedCatalogRoute
   AuthedImportRoute: typeof AuthedImportRoute
+  AuthedReportRoute: typeof AuthedReportRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
   AuthedResultsIdRoute: typeof AuthedResultsIdRoute
   AuthedResultsNewRoute: typeof AuthedResultsNewRoute
@@ -336,6 +356,7 @@ interface AuthedRouteChildren {
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedCatalogRoute: AuthedCatalogRoute,
   AuthedImportRoute: AuthedImportRoute,
+  AuthedReportRoute: AuthedReportRoute,
   AuthedIndexRoute: AuthedIndexRoute,
   AuthedResultsIdRoute: AuthedResultsIdRoute,
   AuthedResultsNewRoute: AuthedResultsNewRoute,
