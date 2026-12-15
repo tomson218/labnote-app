@@ -105,7 +105,8 @@ export const en = {
 			'Upload a .txt export or paste the text of your lab report. We recognise the parameters, you check them, then save.',
 		reportText: 'Report text',
 		chooseFile: '…or choose a file',
-		fileHint: 'Text files today. Photos and scans (OCR) are coming.',
+		fileHint: 'A text file, or a photo or scan of a printed report. Photos are read on this computer.',
+		readingImage: (percent: number) => `Reading the image… ${percent}%`,
 		read: 'Read results',
 	},
 	catalog: {
@@ -232,7 +233,7 @@ export const en = {
 		invalidForm: 'Check the form and try again.',
 		saveFailed: 'Could not save the examination.',
 		deleteFailed: 'Could not delete the examination.',
-		ocrNotAvailable: 'Reading photos is not available yet — paste the text instead.',
+		ocrFailed: 'Could not read text from this image. Try a sharper, straight photo or paste the text.',
 		unsupportedFile: 'This file type is not supported.',
 		nothingFound: 'No known parameters found. Each line should start with a parameter name.',
 		readFailed: 'Could not read the file.',

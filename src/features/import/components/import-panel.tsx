@@ -10,6 +10,8 @@ import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
 
 type ImportPanelProps = {
 	reportText: string
+	/** Share of the photo already read (0–1) while a photo is being read, otherwise null. */
+	readingProgress: number | null
 	errorMessage: string | null
 	onReportTextChange: (reportText: string) => void
 	onFileChange: (file: File) => void
@@ -20,9 +22,18 @@ const sampleReport = `Hemoglobina 13,4 g/dl 12,0 - 16,0
 Leukocyty 11,2 tys/µl 4,0 - 10,0
 Płytki krwi 250 tys/µl 150 - 400`
 
-export function ImportPanel({ reportText, errorMessage, onReportTextChange, onFileChange, onRead }: ImportPanelProps) {
+export function ImportPanel({
+	reportText,
+	readingProgress,
+	errorMessage,
+	onReportTextChange,
+	onFileChange,
+	onRead,
+}: ImportPanelProps) {
 	const { text } = useTranslation()
-	const canRead = reportText.trim().length > 0
+	const isReading = readingProgress !== null
+	const canRead = reportText.trim().length > 0 && !isReading
+	const percent = Math.round((readingProgress ?? 0) * 100)
 
 	function handleFileInput({ target }: ChangeEvent<HTMLInputElement>) {
 		const [file] = target.files ?? []
@@ -45,7 +56,13 @@ export function ImportPanel({ reportText, errorMessage, onReportTextChange, onFi
 				</p>
 				<p className="field">
 					<Label htmlFor="file">{text.importPage.chooseFile}</Label>
-					<Input id="file" type="file" accept={acceptedFileTypes} onChange={handleFileInput} />
+					<Input
+						id="file"
+						type="file"
+						accept={acceptedFileTypes}
+						onChange={handleFileInput}
+						disabled={isReading}
+					/>
 					<small className="field-hint">{text.importPage.fileHint}</small>
 				</p>
 				<footer className="actions items-end justify-end">
@@ -53,6 +70,12 @@ export function ImportPanel({ reportText, errorMessage, onReportTextChange, onFi
 						<ScanText /> {text.importPage.read}
 					</Button>
 				</footer>
+				{isReading && (
+					<p role="status" className="field sm:col-span-2">
+						<Label htmlFor="reading-progress">{text.importPage.readingImage(percent)}</Label>
+						<progress id="reading-progress" className="reading-progress" value={percent} max={100} />
+					</p>
+				)}
 				{errorMessage && (
 					<p role="alert" className="field-error sm:col-span-2">
 						{errorMessage}

@@ -117,7 +117,8 @@ export const pl: Translations = {
 		description: 'Wgraj plik .txt albo wklej tekst wyniku. Rozpoznamy parametry, Ty je sprawdzisz i zapiszesz.',
 		reportText: 'Tekst wyniku',
 		chooseFile: '…albo wybierz plik',
-		fileHint: 'Na razie pliki tekstowe. Zdjęcia i skany (OCR) wkrótce.',
+		fileHint: 'Plik tekstowy albo zdjęcie lub skan wydruku. Zdjęcia są odczytywane na tym komputerze.',
+		readingImage: (percent: number) => `Odczytuję zdjęcie… ${percent}%`,
 		read: 'Odczytaj wyniki',
 	},
 	catalog: {
@@ -245,7 +246,7 @@ export const pl: Translations = {
 		invalidForm: 'Sprawdź formularz i spróbuj ponownie.',
 		saveFailed: 'Nie udało się zapisać badania.',
 		deleteFailed: 'Nie udało się usunąć badania.',
-		ocrNotAvailable: 'Odczyt zdjęć nie jest jeszcze dostępny — wklej tekst.',
+		ocrFailed: 'Nie udało się odczytać tekstu ze zdjęcia. Spróbuj ostrzejszego, prostego zdjęcia albo wklej tekst.',
 		unsupportedFile: 'Ten typ pliku nie jest obsługiwany.',
 		nothingFound: 'Nie znaleziono znanych parametrów. Każda linia powinna zaczynać się od nazwy parametru.',
 		readFailed: 'Nie udało się odczytać pliku.',
