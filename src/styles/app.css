@@ -243,6 +243,15 @@
 	.field-error {
 		@apply text-sm text-destructive;
 	}
+	.range-deviation {
+		@apply text-sm font-medium;
+	}
+	.range-deviation[data-flag='high'] {
+		@apply text-flag-high;
+	}
+	.range-deviation[data-flag='low'] {
+		@apply text-flag-low;
+	}
 	.reading-progress {
 		@apply h-2 w-full overflow-hidden rounded-full bg-muted accent-primary;
 	}

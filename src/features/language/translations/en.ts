@@ -87,6 +87,11 @@ export const en = {
 		save: 'Save examination',
 		saving: 'Saving…',
 	},
+	deviation: {
+		column: 'Beyond the norm',
+		above: (percent: string) => `${percent}% above the norm`,
+		below: (percent: string) => `${percent}% below the norm`,
+	},
 	flags: {
 		low: 'Low',
 		high: 'High',

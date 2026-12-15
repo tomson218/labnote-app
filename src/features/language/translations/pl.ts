@@ -100,6 +100,11 @@ export const pl: Translations = {
 		save: 'Zapisz badanie',
 		saving: 'Zapisywanie…',
 	},
+	deviation: {
+		column: 'Poza normą',
+		above: (percent: string) => `${percent}% powyżej normy`,
+		below: (percent: string) => `${percent}% poniżej normy`,
+	},
 	flags: {
 		low: 'Niski',
 		high: 'Wysoki',

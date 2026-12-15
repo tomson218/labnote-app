@@ -1,15 +1,22 @@
 import type { ResultValue } from '@prisma/client'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FlagBadge } from '@/features/exams/components/flag-badge'
+import { RangeDeviation } from '@/features/exams/components/range-deviation'
+import type { ReferenceRange } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import type { ParameterTrend, TrendPoint } from '@/features/trends/types/trend-types'
 import { formatDate, formatNumber } from '@/shared/lib/format'
 
 type TrendTableProps = { trend: ParameterTrend }
 
-type TrendTableRowProps = { point: TrendPoint; unit: ResultValue['unit']; isProjection: boolean }
+type TrendTableRowProps = {
+	point: TrendPoint
+	unit: ResultValue['unit']
+	range: ReferenceRange
+	isProjection: boolean
+}
 
-function TrendTableRow({ point, unit, isProjection }: TrendTableRowProps) {
+function TrendTableRow({ point, unit, range, isProjection }: TrendTableRowProps) {
 	const { text, language } = useTranslation()
 	const { takenAt, value, flag } = point
 	return (
@@ -24,6 +31,9 @@ function TrendTableRow({ point, unit, isProjection }: TrendTableRowProps) {
 			<TableCell>
 				<FlagBadge flag={flag} />
 			</TableCell>
+			<TableCell>
+				<RangeDeviation result={{ ...range, value }} />
+			</TableCell>
 		</TableRow>
 	)
 }
@@ -31,7 +41,8 @@ function TrendTableRow({ point, unit, isProjection }: TrendTableRowProps) {
 /** The same numbers as the chart, readable without a mouse or colour vision. */
 export function TrendTable({ trend }: TrendTableProps) {
 	const { text } = useTranslation()
-	const { points, projection, unit } = trend
+	const { points, projection, unit, refLow, refHigh } = trend
+	const range = { refLow, refHigh }
 	const newestFirst = points.toReversed()
 
 	return (
@@ -43,15 +54,17 @@ export function TrendTable({ trend }: TrendTableProps) {
 						<TableHead>{text.trends.date}</TableHead>
 						<TableHead className="num">{text.examination.value}</TableHead>
 						<TableHead>{text.examination.status}</TableHead>
+						<TableHead>{text.deviation.column}</TableHead>
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{projection && <TrendTableRow point={projection} unit={unit} isProjection />}
+					{projection && <TrendTableRow point={projection} unit={unit} range={range} isProjection />}
 					{newestFirst.map((point) => (
 						<TrendTableRow
 							key={point.takenAt.toISOString()}
 							point={point}
 							unit={unit}
+							range={range}
 							isProjection={false}
 						/>
 					))}

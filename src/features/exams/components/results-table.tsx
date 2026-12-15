@@ -19,6 +19,7 @@ export function ResultsTable({ results }: ResultsTableProps) {
 						<span className="sr-only">{text.examination.range}</span>
 					</TableHead>
 					<TableHead>{text.examination.status}</TableHead>
+					<TableHead>{text.deviation.column}</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>

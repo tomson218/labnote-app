@@ -1,6 +1,7 @@
 import type { ResultValue } from '@prisma/client'
 import { TableCell, TableRow } from '@/shared/ui/table'
 import { FlagBadge } from '@/features/exams/components/flag-badge'
+import { RangeDeviation } from '@/features/exams/components/range-deviation'
 import { RangeMeter } from '@/features/exams/components/range-meter'
 import { flagFor } from '@/features/exams/lib/flags'
 import { formatRange } from '@/features/exams/lib/range'
@@ -25,6 +26,9 @@ export function ResultRow({ result }: ResultRowProps) {
 			</TableCell>
 			<TableCell>
 				<FlagBadge flag={flagFor(result)} />
+			</TableCell>
+			<TableCell>
+				<RangeDeviation result={result} />
 			</TableCell>
 		</TableRow>
 	)
