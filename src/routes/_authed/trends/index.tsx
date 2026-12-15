@@ -4,7 +4,7 @@ import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
 import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
 import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { TrendGroupCard } from '@/features/trends/components/trend-group-card'
 import { WatchList } from '@/features/trends/components/watch-list'
 import { buildTrendGroups, buildWatchList } from '@/features/trends/lib/trend-outlook'
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/_authed/trends/')({
 })
 
 function TrendsPage() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions())
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const groups = buildTrendGroups(examTypes, examinations)
@@ -27,12 +27,12 @@ function TrendsPage() {
 
 	return (
 		<article className="page">
-			<PageHeader eyebrow={t.trends.eyebrow} title={t.trends.title} description={t.trends.description} />
-			{isEmpty && <EmptyState title={t.trends.emptyTitle} description={t.trends.emptyDescription} />}
+			<PageHeader eyebrow={text.trends.eyebrow} title={text.trends.title} description={text.trends.description} />
+			{isEmpty && <EmptyState title={text.trends.emptyTitle} description={text.trends.emptyDescription} />}
 			{!isEmpty && <WatchList items={buildWatchList(groups)} />}
 			{!isEmpty && (
 				<section className="flex flex-col gap-4">
-					<h2 className="section-title">{t.trends.historyTitle}</h2>
+					<h2 className="section-title">{text.trends.historyTitle}</h2>
 					<ul className="card-grid">
 						{groups.map((group) => (
 							<li key={group.examType.id}>
@@ -42,7 +42,7 @@ function TrendsPage() {
 					</ul>
 				</section>
 			)}
-			<p className="field-hint">{t.trends.disclaimer}</p>
+			<p className="field-hint">{text.trends.disclaimer}</p>
 		</article>
 	)
 }

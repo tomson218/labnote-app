@@ -1,6 +1,6 @@
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export function AppFooter() {
-	const { t } = useI18n()
-	return <footer className="app-footer">{t.app.footer}</footer>
+	const { text } = useTranslation()
+	return <footer className="app-footer">{text.app.footer}</footer>
 }

@@ -39,10 +39,10 @@ export function draftsWithResults(parameters: ParameterDef[], results: ResultVal
 	})
 }
 
-export function updateDraft(drafts: ResultDraft[], key: string, field: NumericField, text: string) {
+export function updateDraft(drafts: ResultDraft[], key: string, field: NumericField, typedValue: string) {
 	return drafts.map((draft) => {
 		if (draft.key !== key) return draft
-		return { ...draft, [field]: text }
+		return { ...draft, [field]: typedValue }
 	})
 }
 

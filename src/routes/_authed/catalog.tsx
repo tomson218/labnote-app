@@ -4,7 +4,7 @@ import { PageHeader } from '@/shared/components/page-header'
 import { ExamCategorySection } from '@/features/exams/components/exam-category-section'
 import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export const Route = createFileRoute('/_authed/catalog')({
 	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
@@ -17,11 +17,15 @@ function groupByCategory(examTypes: ExamTypeWithParameters[]) {
 
 function CatalogPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
-	const { t } = useI18n()
+	const { text } = useTranslation()
 
 	return (
 		<article className="page">
-			<PageHeader eyebrow={t.catalog.eyebrow} title={t.catalog.title} description={t.catalog.description} />
+			<PageHeader
+				eyebrow={text.catalog.eyebrow}
+				title={text.catalog.title}
+				description={text.catalog.description}
+			/>
 			{groupByCategory(examTypes).map(([category, items]) => (
 				<ExamCategorySection key={category} category={category} examTypes={items} />
 			))}

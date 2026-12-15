@@ -6,15 +6,15 @@ import { Label } from '@/shared/ui/label'
 import { authClient } from '@/features/auth/lib/auth-client'
 import { readSignInForm } from '@/features/auth/lib/credentials-form'
 import { signInSchema, type SignInValues } from '@/features/auth/schemas/credentials-schema'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { errorText } from '@/features/i18n/lib/error-text'
+import { useTranslation } from '@/features/language/hooks/use-translation'
+import { translateError } from '@/features/language/lib/translate-error'
 import { firstIssueMessage } from '@/shared/lib/validation'
 
 type SignInFormProps = { redirectTo: string }
 
 export function SignInForm({ redirectTo }: SignInFormProps) {
 	const router = useRouter()
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [isPending, setIsPending] = useState(false)
 
@@ -45,20 +45,20 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
 	return (
 		<form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
 			<p className="field">
-				<Label htmlFor="email">{t.auth.email}</Label>
+				<Label htmlFor="email">{text.auth.email}</Label>
 				<Input id="email" name="email" type="email" autoComplete="email" required />
 			</p>
 			<p className="field">
-				<Label htmlFor="password">{t.auth.password}</Label>
+				<Label htmlFor="password">{text.auth.password}</Label>
 				<Input id="password" name="password" type="password" autoComplete="current-password" required />
 			</p>
 			{errorCode && (
 				<p role="alert" className="field-error">
-					{errorText(t, errorCode)}
+					{translateError(text, errorCode)}
 				</p>
 			)}
 			<Button type="submit" size="lg" disabled={isPending}>
-				{isPending ? t.auth.signingIn : t.auth.signIn}
+				{isPending ? text.auth.signingIn : text.auth.signIn}
 			</Button>
 		</form>
 	)

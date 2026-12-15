@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
 import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { PrintButton } from '@/features/report/components/print-button'
 import { ReportPicker } from '@/features/report/components/report-picker'
 import { ReportSheet } from '@/features/report/components/report-sheet'
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/_authed/report')({
 })
 
 function ReportPage() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const search = Route.useSearch()
 	const { user } = Route.useRouteContext()
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions())
@@ -34,13 +34,13 @@ function ReportPage() {
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow={t.report.eyebrow}
-				title={t.report.title}
-				description={t.report.description}
+				eyebrow={text.report.eyebrow}
+				title={text.report.title}
+				description={text.report.description}
 				actions={hasPicked && <PrintButton />}
 			/>
 			<ReportPicker key={JSON.stringify(search)} examinations={examinations} visits={visits} search={search} />
-			{!hasPicked && <EmptyState title={t.report.emptyTitle} description={t.report.emptyDescription} />}
+			{!hasPicked && <EmptyState title={text.report.emptyTitle} description={text.report.emptyDescription} />}
 			{hasPicked && (
 				<ReportSheet patientName={user.name} examinations={picked} visit={visit} generatedAt={new Date()} />
 			)}

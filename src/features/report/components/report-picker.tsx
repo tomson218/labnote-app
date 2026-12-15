@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Button } from '@/shared/ui/button'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { VisitSelect } from '@/features/report/components/visit-select'
 import { readReportForm } from '@/features/report/lib/report-selection'
 import type { ReportSearch } from '@/features/report/schemas/report-search-schema'
@@ -16,7 +16,7 @@ type ReportPickerProps = {
 }
 
 export function ReportPicker({ examinations, visits, search }: ReportPickerProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const navigate = useNavigate()
 
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,8 +27,8 @@ export function ReportPicker({ examinations, visits, search }: ReportPickerProps
 	return (
 		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit}>
 			<ExaminationPicker
-				legend={t.report.pickExaminations}
-				emptyText={t.visits.noExaminations}
+				legend={text.report.pickExaminations}
+				emptyText={text.visits.noExaminations}
 				examinations={examinations}
 				name="ids"
 				defaultSelectedIds={search.ids}
@@ -36,7 +36,7 @@ export function ReportPicker({ examinations, visits, search }: ReportPickerProps
 			<VisitSelect visits={visits} defaultVisitId={search.visit} />
 			<footer className="actions justify-end">
 				<Button type="submit" variant="secondary">
-					{t.report.show}
+					{text.report.show}
 				</Button>
 			</footer>
 		</form>

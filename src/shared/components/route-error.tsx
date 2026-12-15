@@ -1,7 +1,7 @@
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { BackHomeButton } from '@/shared/components/back-home-button'
 import { EmptyState } from '@/shared/components/empty-state'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 function errorMessage(error: unknown, fallback: string) {
 	if (error instanceof Error) return error.message
@@ -9,11 +9,11 @@ function errorMessage(error: unknown, fallback: string) {
 }
 
 export function RouteError({ error }: ErrorComponentProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<EmptyState
-			title={t.common.errorTitle}
-			description={errorMessage(error, t.errors.unexpected)}
+			title={text.common.errorTitle}
+			description={errorMessage(error, text.errors.unexpected)}
 			action={<BackHomeButton />}
 		/>
 	)

@@ -2,12 +2,12 @@ import { Link } from '@tanstack/react-router'
 import { Button } from '@/shared/ui/button'
 import { ParameterLine } from '@/features/exams/components/parameter-line'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type ExamTypeCardProps = { examType: ExamTypeWithParameters }
 
 export function ExamTypeCard({ examType }: ExamTypeCardProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { id, code, name, parameters } = examType
 	return (
 		<article className="flex flex-col gap-4 surface-pad">
@@ -22,7 +22,7 @@ export function ExamTypeCard({ examType }: ExamTypeCardProps) {
 			</ul>
 			<Button asChild variant="secondary" size="sm" className="self-start">
 				<Link to="/results/new" search={{ type: id }}>
-					{t.common.addResult}
+					{text.common.addResult}
 				</Link>
 			</Button>
 		</article>

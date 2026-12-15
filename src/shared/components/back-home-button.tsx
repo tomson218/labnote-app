@@ -1,12 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/shared/ui/button'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export function BackHomeButton() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<Button asChild variant="outline">
-			<Link to="/">{t.common.backHome}</Link>
+			<Link to="/">{text.common.backHome}</Link>
 		</Button>
 	)
 }

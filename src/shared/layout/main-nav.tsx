@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 const navigation = [
 	{ to: '/', key: 'overview' },
@@ -12,14 +12,14 @@ const navigation = [
 ] as const
 
 export function MainNav() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
-		<nav aria-label={t.nav.label}>
+		<nav aria-label={text.nav.label}>
 			<ul className="flex flex-wrap gap-1">
 				{navigation.map(({ to, key }) => (
 					<li key={to}>
 						<Link to={to} className="nav-link" activeOptions={{ exact: to === '/' }}>
-							{t.nav[key]}
+							{text.nav[key]}
 						</Link>
 					</li>
 				))}

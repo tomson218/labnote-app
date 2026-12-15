@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import type { ResultValue } from '@prisma/client'
 import { describe, expect, it } from 'vitest'
 import { ResultsTable } from '@/features/exams/components/results-table'
-import { I18nProvider } from '@/features/i18n/components/i18n-provider'
+import { TranslationProvider } from '@/features/language/components/translation-provider'
 
 const results: ResultValue[] = [
 	{ key: 'HGB', name: 'Hemoglobina', value: 13.4, unit: 'g/dl', refLow: 12, refHigh: 16 },
@@ -24,9 +24,9 @@ describe('<ResultsTable />', () => {
 
 	it('speaks Polish inside a Polish provider', () => {
 		render(
-			<I18nProvider locale="pl">
+			<TranslationProvider language="pl">
 				<ResultsTable results={results} />
-			</I18nProvider>,
+			</TranslationProvider>,
 		)
 
 		expect(screen.getByRole('columnheader', { name: 'Parametr' })).toBeInTheDocument()

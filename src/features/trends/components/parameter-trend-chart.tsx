@@ -1,5 +1,5 @@
 import { CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceLine, Tooltip, XAxis, YAxis } from 'recharts'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { buildChartRows, chartScale } from '@/features/trends/lib/chart-rows'
 import { TrendDot } from '@/features/trends/components/trend-dot'
 import { TrendTooltip } from '@/features/trends/components/trend-tooltip'
@@ -17,22 +17,22 @@ const chartMargin = { top: 16, right: 24, bottom: 8, left: 8 }
  * the history is a solid line and the projection a dashed one.
  */
 export function ParameterTrendChart({ trend }: ParameterTrendChartProps) {
-	const { t, locale } = useI18n()
+	const { text, language } = useTranslation()
 	const { name, refLow, refHigh } = trend
 	const { domain, ticks } = chartScale(trend)
 	const [domainMin, domainMax] = domain
 	const rows = buildChartRows(trend)
 
 	function formatTick(time: number) {
-		return formatDate(new Date(time), locale)
+		return formatDate(new Date(time), language)
 	}
 
 	function formatValue(value: number) {
-		return formatNumber(value, locale)
+		return formatNumber(value, language)
 	}
 
 	return (
-		<figure className="chart-frame" aria-label={t.trends.chartLabel(name)}>
+		<figure className="chart-frame" aria-label={text.trends.chartLabel(name)}>
 			<ComposedChart responsive data={rows} margin={chartMargin} className="size-full">
 				<CartesianGrid vertical={false} stroke="var(--chart-grid)" />
 				<XAxis
@@ -57,7 +57,7 @@ export function ParameterTrendChart({ trend }: ParameterTrendChartProps) {
 						{...referenceLineProps}
 						y={refLow}
 						label={{
-							value: `${t.trends.referenceLow} ${formatValue(refLow)}`,
+							value: `${text.trends.referenceLow} ${formatValue(refLow)}`,
 							position: 'insideBottomRight',
 							fill: 'var(--muted-foreground)',
 							fontSize: 11,
@@ -69,7 +69,7 @@ export function ParameterTrendChart({ trend }: ParameterTrendChartProps) {
 						{...referenceLineProps}
 						y={refHigh}
 						label={{
-							value: `${t.trends.referenceHigh} ${formatValue(refHigh)}`,
+							value: `${text.trends.referenceHigh} ${formatValue(refHigh)}`,
 							position: 'insideTopRight',
 							fill: 'var(--muted-foreground)',
 							fontSize: 11,

@@ -143,10 +143,10 @@
 	.nav-link[data-status='active'] {
 		@apply bg-secondary text-foreground;
 	}
-	.locale-button {
+	.language-button {
 		@apply text-xs tracking-widest text-muted-foreground uppercase;
 	}
-	.locale-button[aria-pressed='true'] {
+	.language-button[aria-pressed='true'] {
 		@apply bg-secondary text-foreground;
 	}
 

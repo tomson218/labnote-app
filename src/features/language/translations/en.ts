@@ -1,4 +1,4 @@
-// English texts. This object is the source of truth: `Messages = typeof en`, so Polish must have the same keys.
+// English texts. This object is the source of truth: `Translations = typeof en`, so Polish must have the same keys.
 export const en = {
 	app: {
 		footer: 'Stored only in your local database. Not medical advice — talk to your doctor about results.',

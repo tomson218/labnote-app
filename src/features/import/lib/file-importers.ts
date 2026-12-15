@@ -1,5 +1,5 @@
 import type { ExamSource } from '@prisma/client'
-import type { ErrorCode } from '@/features/i18n/types/i18n-types'
+import type { ErrorCode } from '@/features/language/types/language-types'
 
 type FileInfo = Pick<File, 'name' | 'type'>
 

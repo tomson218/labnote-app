@@ -1,6 +1,6 @@
 import { Printer } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 function printPage() {
 	window.print()
@@ -8,10 +8,10 @@ function printPage() {
 
 /** Opens the browser print dialog; "Save as PDF" there makes the PDF. */
 export function PrintButton() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<Button onClick={printPage} className="no-print">
-			<Printer /> {t.report.print}
+			<Printer /> {text.report.print}
 		</Button>
 	)
 }

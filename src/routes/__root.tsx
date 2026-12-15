@@ -3,16 +3,16 @@ import type { ReactNode } from 'react'
 import { AppFooter } from '@/shared/layout/app-footer'
 import { AppHeader } from '@/shared/layout/app-header'
 import { fetchSessionUser } from '@/features/auth/server/session-functions'
-import { I18nProvider } from '@/features/i18n/components/i18n-provider'
-import { fetchLocale } from '@/features/i18n/server/locale-functions'
+import { TranslationProvider } from '@/features/language/components/translation-provider'
+import { fetchLanguage } from '@/features/language/server/language-functions'
 import type { RouterContext } from '@/shared/lib/router-context'
 import appCss from '@/styles/app.css?url'
 
 type RootDocumentProps = { children: ReactNode }
 
 async function loadRootContext() {
-	const [user, locale] = await Promise.all([fetchSessionUser(), fetchLocale()])
-	return { user, locale }
+	const [user, language] = await Promise.all([fetchSessionUser(), fetchLanguage()])
+	return { user, language }
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
@@ -31,14 +31,14 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 })
 
 function RootDocument({ children }: RootDocumentProps) {
-	const { locale } = Route.useRouteContext()
+	const { language } = Route.useRouteContext()
 	return (
-		<html lang={locale} className="dark">
+		<html lang={language} className="dark">
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<I18nProvider locale={locale}>{children}</I18nProvider>
+				<TranslationProvider language={language}>{children}</TranslationProvider>
 				<Scripts />
 			</body>
 		</html>

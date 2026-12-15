@@ -1,13 +1,13 @@
 import { BackHomeButton } from '@/shared/components/back-home-button'
 import { EmptyState } from '@/shared/components/empty-state'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export function RouteNotFound() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<EmptyState
-			title={t.common.notFoundTitle}
-			description={t.common.notFoundDescription}
+			title={text.common.notFoundTitle}
+			description={text.common.notFoundDescription}
 			action={<BackHomeButton />}
 		/>
 	)

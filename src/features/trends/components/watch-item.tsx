@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { OutlookBadge } from '@/features/trends/components/outlook-badge'
 import type { WatchEntry } from '@/features/trends/types/trend-types'
 import { formatNumber } from '@/shared/lib/format'
@@ -8,7 +8,7 @@ import { formatNumber } from '@/shared/lib/format'
 type WatchItemProps = { item: WatchEntry }
 
 export function WatchItem({ item }: WatchItemProps) {
-	const { locale } = useI18n()
+	const { language } = useTranslation()
 	const { examType, trend, outlook } = item
 	const latest = trend.points.at(-1)
 
@@ -24,7 +24,7 @@ export function WatchItem({ item }: WatchItemProps) {
 					<h3 className="text-2xl">{trend.name}</h3>
 					{latest && (
 						<p className="text-sm text-muted-foreground tabular-nums">
-							{formatNumber(latest.value, locale)} {trend.unit}
+							{formatNumber(latest.value, language)} {trend.unit}
 						</p>
 					)}
 				</article>

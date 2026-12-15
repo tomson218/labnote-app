@@ -1,4 +1,4 @@
-import type { Messages } from '@/features/i18n/types/i18n-types'
+import type { Translations } from '@/features/language/types/language-types'
 
 type PolishForms = { one: string; few: string; many: string }
 
@@ -12,7 +12,7 @@ function polishPlural(count: number, { one, few, many }: PolishForms) {
 	return `${count} ${many}`
 }
 
-export const pl: Messages = {
+export const pl: Translations = {
 	app: {
 		footer: 'Dane zapisane tylko w Twojej lokalnej bazie. To nie jest porada medyczna — omów wyniki z lekarzem.',
 	},

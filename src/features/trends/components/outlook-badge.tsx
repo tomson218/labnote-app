@@ -1,6 +1,6 @@
 import { CircleCheck, TrendingUp, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/shared/ui/badge'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import type { TrendOutlook } from '@/features/trends/types/trend-types'
 
 // Icon + label + colour, so the outlook never depends on colour alone.
@@ -13,11 +13,11 @@ const outlookStyles: Record<TrendOutlook, { icon: LucideIcon; className: string 
 type OutlookBadgeProps = { outlook: TrendOutlook }
 
 export function OutlookBadge({ outlook }: OutlookBadgeProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { icon: Icon, className } = outlookStyles[outlook]
 	return (
 		<Badge variant="outline" className={className} data-outlook={outlook}>
-			<Icon /> {t.trends.outlook[outlook]}
+			<Icon /> {text.trends.outlook[outlook]}
 		</Badge>
 	)
 }

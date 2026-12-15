@@ -1,5 +1,5 @@
 import type { TooltipContentProps } from 'recharts'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import type { TrendChartRow } from '@/features/trends/types/trend-types'
 import { formatDate, formatNumber } from '@/shared/lib/format'
 
@@ -11,19 +11,19 @@ function rowValue({ value, projected }: TrendChartRow) {
 
 /** Value first (strong), then the date and what the value means. */
 export function TrendTooltip({ active, payload, unit }: TrendTooltipProps) {
-	const { t, locale } = useI18n()
+	const { text, language } = useTranslation()
 	const row: TrendChartRow | undefined = payload[0]?.payload
 	if (!active || !row) return null
 
 	const date = new Date(row.time)
-	const status = row.isProjection ? t.trends.projected : t.flags[row.flag]
+	const status = row.isProjection ? text.trends.projected : text.flags[row.flag]
 	return (
 		<section className="chart-tooltip">
 			<strong className="num text-base">
-				{formatNumber(rowValue(row), locale)} {unit}
+				{formatNumber(rowValue(row), language)} {unit}
 			</strong>
 			<time dateTime={date.toISOString()} className="text-muted-foreground">
-				{formatDate(date, locale)}
+				{formatDate(date, language)}
 			</time>
 			<span className="text-muted-foreground">{status}</span>
 		</section>

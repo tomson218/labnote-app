@@ -3,7 +3,7 @@ import { AuthCard } from '@/features/auth/components/auth-card'
 import { GoogleSignInButton } from '@/features/auth/components/google-sign-in-button'
 import { SignUpForm } from '@/features/auth/components/sign-up-form'
 import { fetchAuthOptions } from '@/features/auth/server/session-functions'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export const Route = createFileRoute('/register')({
 	beforeLoad: ({ context }) => {
@@ -15,15 +15,15 @@ export const Route = createFileRoute('/register')({
 
 function RegisterPage() {
 	const { googleEnabled } = Route.useLoaderData()
-	const { t } = useI18n()
+	const { text } = useTranslation()
 
 	return (
 		<AuthCard
-			title={t.auth.registerTitle}
-			description={t.auth.registerDescription}
+			title={text.auth.registerTitle}
+			description={text.auth.registerDescription}
 			footer={
 				<>
-					{t.auth.alreadyRegistered} <Link to="/login">{t.auth.signIn}</Link>
+					{text.auth.alreadyRegistered} <Link to="/login">{text.auth.signIn}</Link>
 				</>
 			}
 		>

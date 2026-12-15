@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Pencil, Printer } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { DeleteVisitButton } from '@/features/visits/components/delete-visit-button'
 import { LinkedExaminations } from '@/features/visits/components/linked-examinations'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
@@ -11,7 +11,7 @@ import { formatDateTime } from '@/shared/lib/format'
 type VisitCardProps = { visit: VisitListItem; linkedExaminations: ExaminationListItem[] }
 
 export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
-	const { t, locale } = useI18n()
+	const { text, language } = useTranslation()
 	const { id, visitedAt, doctor, specialty, notes, examinationIds } = visit
 	const hasLinkedExaminations = linkedExaminations.length > 0
 
@@ -20,7 +20,7 @@ export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 			<header className="flex flex-wrap items-start justify-between gap-3">
 				<hgroup className="flex flex-col gap-1">
 					<p className="eyebrow">
-						<time dateTime={visitedAt.toISOString()}>{formatDateTime(visitedAt, locale)}</time>
+						<time dateTime={visitedAt.toISOString()}>{formatDateTime(visitedAt, language)}</time>
 					</p>
 					<h3 className="text-2xl">{doctor}</h3>
 					{specialty && <p className="text-sm text-muted-foreground">{specialty}</p>}
@@ -28,12 +28,12 @@ export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 				<nav className="flex gap-1" aria-label={doctor}>
 					<Button asChild variant="ghost" size="sm">
 						<Link to="/report" search={{ ids: examinationIds, visit: id }}>
-							<Printer /> {t.report.printForVisit}
+							<Printer /> {text.report.printForVisit}
 						</Link>
 					</Button>
 					<Button asChild variant="ghost" size="sm">
 						<Link to="/visits/$id" params={{ id }}>
-							<Pencil /> {t.visits.edit}
+							<Pencil /> {text.visits.edit}
 						</Link>
 					</Button>
 					<DeleteVisitButton visitId={id} />

@@ -5,7 +5,7 @@ import { PageHeader } from '@/shared/components/page-header'
 import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
 import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { ParameterTrendCard } from '@/features/trends/components/parameter-trend-card'
 import { buildParameterTrends } from '@/features/trends/lib/parameter-trends'
 
@@ -27,7 +27,7 @@ export const Route = createFileRoute('/_authed/trends/$examTypeId')({
 })
 
 function ExamTypeTrendsPage() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { examTypeId } = Route.useParams()
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions({ examTypeId }))
@@ -37,8 +37,8 @@ function ExamTypeTrendsPage() {
 
 	return (
 		<article className="page">
-			<PageHeader eyebrow={t.trends.eyebrow} title={examType.name} description={t.trends.disclaimer} />
-			{isEmpty && <EmptyState title={t.trends.emptyTitle} description={t.trends.emptyDescription} />}
+			<PageHeader eyebrow={text.trends.eyebrow} title={examType.name} description={text.trends.disclaimer} />
+			{isEmpty && <EmptyState title={text.trends.emptyTitle} description={text.trends.emptyDescription} />}
 			{trends.map((trend) => (
 				<ParameterTrendCard key={trend.key} trend={trend} />
 			))}

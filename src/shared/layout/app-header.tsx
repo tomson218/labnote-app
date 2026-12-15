@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { MainNav } from '@/shared/layout/main-nav'
 import { UserMenu } from '@/features/auth/components/user-menu'
 import type { SessionUser } from '@/features/auth/types/auth-types'
-import { LocaleSwitcher } from '@/features/i18n/components/locale-switcher'
+import { LanguageSwitcher } from '@/features/language/components/language-switcher'
 
 type AppHeaderProps = { user: SessionUser | null }
 
@@ -13,7 +13,7 @@ export function AppHeader({ user }: AppHeaderProps) {
 				labnote<span className="brand-dot">.</span>
 			</Link>
 			{user && <MainNav />}
-			<LocaleSwitcher />
+			<LanguageSwitcher />
 			{user && <UserMenu user={user} />}
 		</header>
 	)

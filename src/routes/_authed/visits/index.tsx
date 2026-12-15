@@ -5,7 +5,7 @@ import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
 import { Button } from '@/shared/ui/button'
 import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { VisitSection } from '@/features/visits/components/visit-section'
 import { splitVisits } from '@/features/visits/lib/visit-timeline'
 import { visitsQueryOptions } from '@/features/visits/api/visit-queries'
@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_authed/visits/')({
 })
 
 function VisitsPage() {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { data: visits } = useSuspenseQuery(visitsQueryOptions())
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions())
 	const { upcoming, past } = splitVisits(visits, new Date())
@@ -29,20 +29,20 @@ function VisitsPage() {
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow={t.visits.eyebrow}
-				title={t.visits.title}
-				description={t.visits.description}
+				eyebrow={text.visits.eyebrow}
+				title={text.visits.title}
+				description={text.visits.description}
 				actions={
 					<Button asChild>
 						<Link to="/visits/new">
-							<Plus /> {t.visits.add}
+							<Plus /> {text.visits.add}
 						</Link>
 					</Button>
 				}
 			/>
-			{isEmpty && <EmptyState title={t.visits.emptyTitle} description={t.visits.emptyDescription} />}
-			<VisitSection title={t.visits.upcoming} visits={upcoming} examinations={examinations} />
-			<VisitSection title={t.visits.past} visits={past} examinations={examinations} />
+			{isEmpty && <EmptyState title={text.visits.emptyTitle} description={text.visits.emptyDescription} />}
+			<VisitSection title={text.visits.upcoming} visits={upcoming} examinations={examinations} />
+			<VisitSection title={text.visits.past} visits={past} examinations={examinations} />
 		</article>
 	)
 }

@@ -12,8 +12,8 @@ import { buildExaminationInput, parametersOf } from '@/features/exams/lib/examin
 import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
 import { useSaveExamination } from '@/features/exams/api/examination-mutations'
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { errorText } from '@/features/i18n/lib/error-text'
+import { useTranslation } from '@/features/language/hooks/use-translation'
+import { translateError } from '@/features/language/lib/translate-error'
 import { toDateInputValue } from '@/shared/lib/format'
 import { firstIssueMessage } from '@/shared/lib/validation'
 
@@ -32,7 +32,7 @@ export function ExaminationForm({
 	knownResults = [],
 }: ExaminationFormProps) {
 	const navigate = useNavigate()
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const [examTypeId, setExamTypeId] = useState(defaultExamTypeId)
 	const [drafts, setDrafts] = useState(() =>
 		draftsWithResults(parametersOf(examTypes, defaultExamTypeId), knownResults),
@@ -47,8 +47,8 @@ export function ExaminationForm({
 		setDrafts(draftsWithResults(parametersOf(examTypes, newExamTypeId), knownResults))
 	}
 
-	function handleDraftChange(key: string, field: NumericField, text: string) {
-		setDrafts((current) => updateDraft(current, key, field, text))
+	function handleDraftChange(key: string, field: NumericField, typedValue: string) {
+		setDrafts((current) => updateDraft(current, key, field, typedValue))
 	}
 
 	async function save(payload: ExaminationPayload) {
@@ -79,48 +79,54 @@ export function ExaminationForm({
 	return (
 		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit} noValidate>
 			<fieldset className="form-grid">
-				<legend className="sr-only">{t.form.details}</legend>
+				<legend className="sr-only">{text.form.details}</legend>
 				<p className="field">
-					<Label htmlFor="examTypeId">{t.form.examination}</Label>
+					<Label htmlFor="examTypeId">{text.form.examination}</Label>
 					<ExamTypeSelect
 						id="examTypeId"
 						examTypes={examTypes}
 						value={examTypeId}
 						onChange={handleExamTypeChange}
-						placeholder={t.form.chooseExamination}
+						placeholder={text.form.chooseExamination}
 					/>
 				</p>
 				<p className="field">
-					<Label htmlFor="takenAt">{t.examination.dateTaken}</Label>
+					<Label htmlFor="takenAt">{text.examination.dateTaken}</Label>
 					<Input id="takenAt" name="takenAt" type="date" max={today} defaultValue={today} required />
 				</p>
 				<p className="field">
-					<Label htmlFor="lab">{t.examination.laboratory}</Label>
-					<Input id="lab" name="lab" placeholder={t.form.labPlaceholder} maxLength={120} />
+					<Label htmlFor="lab">{text.examination.laboratory}</Label>
+					<Input id="lab" name="lab" placeholder={text.form.labPlaceholder} maxLength={120} />
 				</p>
 				<p className="field">
-					<Label htmlFor="notes">{t.examination.notes}</Label>
-					<Textarea id="notes" name="notes" rows={1} maxLength={2000} placeholder={t.form.notesPlaceholder} />
+					<Label htmlFor="notes">{text.examination.notes}</Label>
+					<Textarea
+						id="notes"
+						name="notes"
+						rows={1}
+						maxLength={2000}
+						placeholder={text.form.notesPlaceholder}
+					/>
 				</p>
 			</fieldset>
 
 			{hasExamType && (
 				<fieldset className="flex flex-col gap-3">
-					<legend className="section-title mb-2">{t.examination.results}</legend>
+					<legend className="section-title mb-2">{text.examination.results}</legend>
 					<ResultValuesEditor drafts={drafts} onChange={handleDraftChange} />
-					<small className="field-hint">{t.form.skipHint}</small>
+					<small className="field-hint">{text.form.skipHint}</small>
 				</fieldset>
 			)}
 
 			{errorCode && (
 				<p role="alert" className="field-error">
-					{errorText(t, errorCode)}
+					{translateError(text, errorCode)}
 				</p>
 			)}
 
 			<footer className="actions justify-end">
 				<Button type="submit" size="lg" disabled={saveMutation.isPending}>
-					{saveMutation.isPending ? t.form.saving : t.form.save}
+					{saveMutation.isPending ? text.form.saving : text.form.save}
 				</Button>
 			</footer>
 		</form>

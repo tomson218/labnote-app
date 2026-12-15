@@ -11,7 +11,7 @@ import { ExaminationList } from '@/features/exams/components/examination-list'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
 import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
 import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })
 
@@ -31,7 +31,7 @@ function ResultsPage() {
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions({ examTypeId: type }))
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const navigate = Route.useNavigate()
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const isEmpty = examinations.length === 0
 
 	function handleFilterChange(examTypeId: string) {
@@ -41,31 +41,31 @@ function ResultsPage() {
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow={t.results.eyebrow}
-				title={t.results.title}
-				description={t.results.description}
+				eyebrow={text.results.eyebrow}
+				title={text.results.title}
+				description={text.results.description}
 				actions={
 					<Button asChild>
 						<Link to="/results/new" search={{ type }}>
-							<Plus /> {t.common.addResult}
+							<Plus /> {text.common.addResult}
 						</Link>
 					</Button>
 				}
 			/>
 
 			<p className="field max-w-sm">
-				<Label htmlFor="filter">{t.results.filter}</Label>
+				<Label htmlFor="filter">{text.results.filter}</Label>
 				<ExamTypeSelect
 					id="filter"
 					examTypes={examTypes}
 					value={type ?? ''}
-					placeholder={t.results.allExaminations}
+					placeholder={text.results.allExaminations}
 					onChange={handleFilterChange}
 				/>
 			</p>
 
 			{isEmpty ? (
-				<EmptyState title={t.results.emptyTitle} description={t.results.emptyDescription} />
+				<EmptyState title={text.results.emptyTitle} description={text.results.emptyDescription} />
 			) : (
 				<ExaminationList examinations={examinations} />
 			)}

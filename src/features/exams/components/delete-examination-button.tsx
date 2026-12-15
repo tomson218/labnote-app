@@ -2,17 +2,17 @@ import { useNavigate } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { useDeleteExamination } from '@/features/exams/api/examination-mutations'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type DeleteExaminationButtonProps = { examinationId: string }
 
 export function DeleteExaminationButton({ examinationId }: DeleteExaminationButtonProps) {
 	const navigate = useNavigate()
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const deleteMutation = useDeleteExamination()
 
 	async function handleClick() {
-		if (!window.confirm(t.examination.deleteConfirm)) return
+		if (!window.confirm(text.examination.deleteConfirm)) return
 		try {
 			await deleteMutation.mutateAsync(examinationId)
 			await navigate({ to: '/results' })
@@ -24,11 +24,11 @@ export function DeleteExaminationButton({ examinationId }: DeleteExaminationButt
 	return (
 		<>
 			<Button variant="outline" onClick={handleClick} disabled={deleteMutation.isPending}>
-				<Trash2 /> {t.common.delete}
+				<Trash2 /> {text.common.delete}
 			</Button>
 			{deleteMutation.isError && (
 				<p role="alert" className="field-error">
-					{t.errors.deleteFailed}
+					{text.errors.deleteFailed}
 				</p>
 			)}
 		</>

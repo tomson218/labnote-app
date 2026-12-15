@@ -5,7 +5,7 @@ import { GoogleSignInButton } from '@/features/auth/components/google-sign-in-bu
 import { SignInForm } from '@/features/auth/components/sign-in-form'
 import { safeRedirect } from '@/features/auth/lib/safe-redirect'
 import { fetchAuthOptions } from '@/features/auth/server/session-functions'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export const Route = createFileRoute('/login')({
 	validateSearch: z.object({ redirect: z.string().optional().catch(undefined) }),
@@ -20,15 +20,15 @@ function LoginPage() {
 	const { googleEnabled } = Route.useLoaderData()
 	const { redirect: redirectParam } = Route.useSearch()
 	const redirectTo = safeRedirect(redirectParam)
-	const { t } = useI18n()
+	const { text } = useTranslation()
 
 	return (
 		<AuthCard
-			title={t.auth.loginTitle}
-			description={t.auth.loginDescription}
+			title={text.auth.loginTitle}
+			description={text.auth.loginDescription}
 			footer={
 				<>
-					{t.auth.noAccount} <Link to="/register">{t.auth.createOne}</Link>
+					{text.auth.noAccount} <Link to="/register">{text.auth.createOne}</Link>
 				</>
 			}
 		>

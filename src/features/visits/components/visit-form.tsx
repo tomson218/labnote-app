@@ -6,8 +6,8 @@ import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { errorText } from '@/features/i18n/lib/error-text'
+import { useTranslation } from '@/features/language/hooks/use-translation'
+import { translateError } from '@/features/language/lib/translate-error'
 import { readVisitForm } from '@/features/visits/lib/visit-form'
 import { toDateTimeInputValue } from '@/features/visits/lib/visit-timeline'
 import { useChangeVisit, useSaveVisit } from '@/features/visits/api/visit-mutations'
@@ -22,7 +22,7 @@ type VisitFormProps = {
 }
 
 export function VisitForm({ examinations, visit }: VisitFormProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const navigate = useNavigate()
 	const saveMutation = useSaveVisit()
 	const changeMutation = useChangeVisit()
@@ -61,48 +61,48 @@ export function VisitForm({ examinations, visit }: VisitFormProps) {
 	return (
 		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit} noValidate>
 			<fieldset className="form-grid">
-				<legend className="sr-only">{t.visits.newTitle}</legend>
+				<legend className="sr-only">{text.visits.newTitle}</legend>
 				<p className="field">
-					<Label htmlFor="visitedAt">{t.visits.date}</Label>
+					<Label htmlFor="visitedAt">{text.visits.date}</Label>
 					<Input id="visitedAt" name="visitedAt" type="datetime-local" defaultValue={defaultDate} required />
 				</p>
 				<p className="field">
-					<Label htmlFor="doctor">{t.visits.doctor}</Label>
+					<Label htmlFor="doctor">{text.visits.doctor}</Label>
 					<Input
 						id="doctor"
 						name="doctor"
 						maxLength={120}
-						placeholder={t.visits.doctorPlaceholder}
+						placeholder={text.visits.doctorPlaceholder}
 						defaultValue={visit?.doctor}
 						required
 					/>
 				</p>
 				<p className="field">
-					<Label htmlFor="specialty">{t.visits.specialty}</Label>
+					<Label htmlFor="specialty">{text.visits.specialty}</Label>
 					<Input
 						id="specialty"
 						name="specialty"
 						maxLength={120}
-						placeholder={t.visits.specialtyPlaceholder}
+						placeholder={text.visits.specialtyPlaceholder}
 						defaultValue={visit?.specialty ?? ''}
 					/>
 				</p>
 				<p className="field sm:col-span-2">
-					<Label htmlFor="notes">{t.visits.notes}</Label>
+					<Label htmlFor="notes">{text.visits.notes}</Label>
 					<Textarea
 						id="notes"
 						name="notes"
 						rows={5}
 						maxLength={5000}
-						placeholder={t.visits.notesPlaceholder}
+						placeholder={text.visits.notesPlaceholder}
 						defaultValue={visit?.notes ?? ''}
 					/>
 				</p>
 			</fieldset>
 
 			<ExaminationPicker
-				legend={t.visits.examinations}
-				emptyText={t.visits.noExaminations}
+				legend={text.visits.examinations}
+				emptyText={text.visits.noExaminations}
 				examinations={examinations}
 				name="examinationIds"
 				defaultSelectedIds={visit?.examinationIds}
@@ -110,13 +110,13 @@ export function VisitForm({ examinations, visit }: VisitFormProps) {
 
 			{errorCode && (
 				<p role="alert" className="field-error">
-					{errorText(t, errorCode)}
+					{translateError(text, errorCode)}
 				</p>
 			)}
 
 			<footer className="actions justify-end">
 				<Button type="submit" size="lg" disabled={isPending}>
-					{isPending ? t.visits.saving : t.visits.save}
+					{isPending ? text.visits.saving : text.visits.save}
 				</Button>
 			</footer>
 		</form>

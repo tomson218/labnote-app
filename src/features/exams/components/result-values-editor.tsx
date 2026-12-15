@@ -1,25 +1,25 @@
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { DraftRow } from '@/features/exams/components/draft-row'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type ResultValuesEditorProps = {
 	drafts: ResultDraft[]
-	onChange: (key: string, field: NumericField, text: string) => void
+	onChange: (key: string, field: NumericField, typedValue: string) => void
 }
 
 /** Editable grid of values. Reference ranges come prefilled but can be copied from the report. */
 export function ResultValuesEditor({ drafts, onChange }: ResultValuesEditorProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<Table>
 			<TableHeader>
 				<TableRow>
-					<TableHead>{t.examination.parameter}</TableHead>
-					<TableHead className="w-32">{t.examination.value}</TableHead>
-					<TableHead>{t.examination.unit}</TableHead>
-					<TableHead className="w-28">{t.form.refLow}</TableHead>
-					<TableHead className="w-28">{t.form.refHigh}</TableHead>
+					<TableHead>{text.examination.parameter}</TableHead>
+					<TableHead className="w-32">{text.examination.value}</TableHead>
+					<TableHead>{text.examination.unit}</TableHead>
+					<TableHead className="w-28">{text.form.refLow}</TableHead>
+					<TableHead className="w-28">{text.form.refHigh}</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>

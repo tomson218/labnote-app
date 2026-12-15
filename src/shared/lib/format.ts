@@ -1,32 +1,32 @@
-import { intlLocales } from '@/features/i18n/lib/locales'
-import type { Locale } from '@/features/i18n/types/i18n-types'
+import { languageTags } from '@/features/language/lib/languages'
+import type { Language } from '@/features/language/types/language-types'
 
 // Formatters are expensive to create, so each language gets one of each, made once.
-const dateFormatters: Record<Locale, Intl.DateTimeFormat> = {
-	pl: new Intl.DateTimeFormat(intlLocales.pl, { dateStyle: 'medium' }),
-	en: new Intl.DateTimeFormat(intlLocales.en, { dateStyle: 'medium' }),
+const dateFormatters: Record<Language, Intl.DateTimeFormat> = {
+	pl: new Intl.DateTimeFormat(languageTags.pl, { dateStyle: 'medium' }),
+	en: new Intl.DateTimeFormat(languageTags.en, { dateStyle: 'medium' }),
 }
 
-const dateTimeFormatters: Record<Locale, Intl.DateTimeFormat> = {
-	pl: new Intl.DateTimeFormat(intlLocales.pl, { dateStyle: 'medium', timeStyle: 'short' }),
-	en: new Intl.DateTimeFormat(intlLocales.en, { dateStyle: 'medium', timeStyle: 'short' }),
+const dateTimeFormatters: Record<Language, Intl.DateTimeFormat> = {
+	pl: new Intl.DateTimeFormat(languageTags.pl, { dateStyle: 'medium', timeStyle: 'short' }),
+	en: new Intl.DateTimeFormat(languageTags.en, { dateStyle: 'medium', timeStyle: 'short' }),
 }
 
-const numberFormatters: Record<Locale, Intl.NumberFormat> = {
-	pl: new Intl.NumberFormat(intlLocales.pl, { maximumFractionDigits: 3 }),
-	en: new Intl.NumberFormat(intlLocales.en, { maximumFractionDigits: 3 }),
+const numberFormatters: Record<Language, Intl.NumberFormat> = {
+	pl: new Intl.NumberFormat(languageTags.pl, { maximumFractionDigits: 3 }),
+	en: new Intl.NumberFormat(languageTags.en, { maximumFractionDigits: 3 }),
 }
 
-export function formatDate(date: Date, locale: Locale) {
-	return dateFormatters[locale].format(date)
+export function formatDate(date: Date, language: Language) {
+	return dateFormatters[language].format(date)
 }
 
-export function formatDateTime(date: Date, locale: Locale) {
-	return dateTimeFormatters[locale].format(date)
+export function formatDateTime(date: Date, language: Language) {
+	return dateTimeFormatters[language].format(date)
 }
 
-export function formatNumber(value: number, locale: Locale) {
-	return numberFormatters[locale].format(value)
+export function formatNumber(value: number, language: Language) {
+	return numberFormatters[language].format(value)
 }
 
 /** `yyyy-mm-dd`, the format of `<input type="date">`. */

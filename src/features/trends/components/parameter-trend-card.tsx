@@ -1,4 +1,4 @@
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 import { OutlookBadge } from '@/features/trends/components/outlook-badge'
 import { ParameterTrendChart } from '@/features/trends/components/parameter-trend-chart'
 import { TrendFigure } from '@/features/trends/components/trend-figure'
@@ -10,7 +10,7 @@ import type { ParameterTrend } from '@/features/trends/types/trend-types'
 type ParameterTrendCardProps = { trend: ParameterTrend }
 
 export function ParameterTrendCard({ trend }: ParameterTrendCardProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	const { key, name, unit, points, projection } = trend
 	const latest = points.at(-1)
 
@@ -21,10 +21,10 @@ export function ParameterTrendCard({ trend }: ParameterTrendCardProps) {
 				<OutlookBadge outlook={outlookFor(trend)} />
 			</header>
 			<dl className="trend-figures">
-				{latest && <TrendFigure label={t.trends.latest} point={latest} unit={unit} />}
-				{projection && <TrendFigure label={t.trends.next} point={projection} unit={unit} />}
+				{latest && <TrendFigure label={text.trends.latest} point={latest} unit={unit} />}
+				{projection && <TrendFigure label={text.trends.next} point={projection} unit={unit} />}
 			</dl>
-			{!projection && <p className="field-hint">{t.trends.needsMoreResults(MIN_POINTS_FOR_PROJECTION)}</p>}
+			{!projection && <p className="field-hint">{text.trends.needsMoreResults(MIN_POINTS_FOR_PROJECTION)}</p>}
 			<ParameterTrendChart trend={trend} />
 			<TrendTable trend={trend} />
 		</article>

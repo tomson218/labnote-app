@@ -5,12 +5,12 @@ import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
 import { acceptedFileTypes } from '@/features/import/lib/file-importers'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type ImportPanelProps = {
-	text: string
+	reportText: string
 	errorMessage: string | null
-	onTextChange: (text: string) => void
+	onReportTextChange: (reportText: string) => void
 	onFileChange: (file: File) => void
 	onRead: () => void
 }
@@ -19,9 +19,9 @@ const sampleReport = `Hemoglobina 13,4 g/dl 12,0 - 16,0
 Leukocyty 11,2 tys/µl 4,0 - 10,0
 Płytki krwi 250 tys/µl 150 - 400`
 
-export function ImportPanel({ text, errorMessage, onTextChange, onFileChange, onRead }: ImportPanelProps) {
-	const { t } = useI18n()
-	const canRead = text.trim().length > 0
+export function ImportPanel({ reportText, errorMessage, onReportTextChange, onFileChange, onRead }: ImportPanelProps) {
+	const { text } = useTranslation()
+	const canRead = reportText.trim().length > 0
 
 	function handleFileInput({ target }: ChangeEvent<HTMLInputElement>) {
 		const [file] = target.files ?? []
@@ -31,24 +31,24 @@ export function ImportPanel({ text, errorMessage, onTextChange, onFileChange, on
 	return (
 		<section className="form-grid surface-pad">
 			<p className="field sm:col-span-2">
-				<Label htmlFor="report">{t.importPage.reportText}</Label>
+				<Label htmlFor="report">{text.importPage.reportText}</Label>
 				<Textarea
 					id="report"
 					rows={8}
-					value={text}
+					value={reportText}
 					placeholder={sampleReport}
-					onChange={({ target }) => onTextChange(target.value)}
+					onChange={({ target }) => onReportTextChange(target.value)}
 					className="font-mono text-sm"
 				/>
 			</p>
 			<p className="field">
-				<Label htmlFor="file">{t.importPage.chooseFile}</Label>
+				<Label htmlFor="file">{text.importPage.chooseFile}</Label>
 				<Input id="file" type="file" accept={acceptedFileTypes} onChange={handleFileInput} />
-				<small className="field-hint">{t.importPage.fileHint}</small>
+				<small className="field-hint">{text.importPage.fileHint}</small>
 			</p>
 			<footer className="actions items-end justify-end">
 				<Button type="button" onClick={onRead} disabled={!canRead}>
-					<ScanText /> {t.importPage.read}
+					<ScanText /> {text.importPage.read}
 				</Button>
 			</footer>
 			{errorMessage && (

@@ -1,24 +1,24 @@
 import type { ResultValue } from '@prisma/client'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { ResultRow } from '@/features/exams/components/result-row'
-import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type ResultsTableProps = { results: ResultValue[] }
 
 export function ResultsTable({ results }: ResultsTableProps) {
-	const { t } = useI18n()
+	const { text } = useTranslation()
 	return (
 		<Table>
 			<TableHeader>
 				<TableRow>
-					<TableHead>{t.examination.parameter}</TableHead>
-					<TableHead className="num">{t.examination.value}</TableHead>
-					<TableHead>{t.examination.unit}</TableHead>
-					<TableHead className="num">{t.examination.reference}</TableHead>
+					<TableHead>{text.examination.parameter}</TableHead>
+					<TableHead className="num">{text.examination.value}</TableHead>
+					<TableHead>{text.examination.unit}</TableHead>
+					<TableHead className="num">{text.examination.reference}</TableHead>
 					<TableHead>
-						<span className="sr-only">{t.examination.range}</span>
+						<span className="sr-only">{text.examination.range}</span>
 					</TableHead>
-					<TableHead>{t.examination.status}</TableHead>
+					<TableHead>{text.examination.status}</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
