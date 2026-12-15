@@ -14,7 +14,7 @@ import { examinationsQueryOptions } from '@/features/exams/queries/examination-q
 
 const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })
 
-export const Route = createFileRoute('/results/')({
+export const Route = createFileRoute('/_authed/results/')({
 	validateSearch: searchSchema,
 	loaderDeps: ({ search }) => ({ examTypeId: search.type }),
 	loader: ({ context, deps }) =>

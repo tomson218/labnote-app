@@ -2,6 +2,7 @@ import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from '@tanst
 import type { ReactNode } from 'react'
 import { AppFooter } from '@/components/layout/app-footer'
 import { AppHeader } from '@/components/layout/app-header'
+import { fetchSessionUser } from '@/features/auth/server/session-functions'
 import type { RouterContext } from '@/lib/router-context'
 import appCss from '@/styles/app.css?url'
 
@@ -17,6 +18,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 		],
 		links: [{ rel: 'stylesheet', href: appCss }],
 	}),
+	beforeLoad: async () => ({ user: await fetchSessionUser() }),
 	shellComponent: RootDocument,
 	component: RootLayout,
 })
@@ -36,9 +38,10 @@ function RootDocument({ children }: RootDocumentProps) {
 }
 
 function RootLayout() {
+	const { user } = Route.useRouteContext()
 	return (
 		<div className="app-shell">
-			<AppHeader />
+			<AppHeader user={user} />
 			<main className="flex-1">
 				<Outlet />
 			</main>

@@ -5,7 +5,7 @@ import { ExamCategorySection } from '@/features/exams/components/exam-category-s
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 
-export const Route = createFileRoute('/catalog')({
+export const Route = createFileRoute('/_authed/catalog')({
 	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
 	component: CatalogPage,
 })

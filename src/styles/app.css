@@ -199,6 +199,10 @@
 	.range-meter {
 		@apply h-1.5 w-24 appearance-none overflow-hidden rounded-full border-0 bg-muted;
 	}
+	.auth-card {
+		@apply mx-auto mt-10 flex w-full max-w-md flex-col gap-6 surface-pad sm:p-10;
+	}
+
 	.empty-state {
 		@apply flex flex-col items-center gap-3 surface-pad py-14 text-center;
 	}

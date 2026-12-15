@@ -9,7 +9,7 @@ import { ImportPanel } from '@/features/import/components/import-panel'
 import { detectExamType } from '@/features/import/lib/detect-exam-type'
 import { OCR_NOT_AVAILABLE, findImporter } from '@/features/import/lib/file-importers'
 
-export const Route = createFileRoute('/import')({
+export const Route = createFileRoute('/_authed/import')({
 	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
 	component: ImportPage,
 })

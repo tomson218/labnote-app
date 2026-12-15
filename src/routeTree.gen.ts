@@ -9,149 +9,247 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as CatalogRouteImport } from './routes/catalog'
-import { Route as ImportRouteImport } from './routes/import'
-import { Route as ResultsIndexRouteImport } from './routes/results/index'
-import { Route as ResultsIdRouteImport } from './routes/results/$id'
-import { Route as ResultsNewRouteImport } from './routes/results/new'
+import { Route as AuthedRouteImport } from './routes/_authed'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
+import { Route as AuthedCatalogRouteImport } from './routes/_authed/catalog'
+import { Route as AuthedImportRouteImport } from './routes/_authed/import'
+import { Route as AuthedResultsIndexRouteImport } from './routes/_authed/results/index'
+import { Route as AuthedResultsIdRouteImport } from './routes/_authed/results/$id'
+import { Route as AuthedResultsNewRouteImport } from './routes/_authed/results/new'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthedRoute = AuthedRouteImport.update({
+  id: '/_authed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthedIndexRoute = AuthedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const CatalogRoute = CatalogRouteImport.update({
+const AuthedCatalogRoute = AuthedCatalogRouteImport.update({
   id: '/catalog',
   path: '/catalog',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ImportRoute = ImportRouteImport.update({
+const AuthedImportRoute = AuthedImportRouteImport.update({
   id: '/import',
   path: '/import',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ResultsIndexRoute = ResultsIndexRouteImport.update({
+const AuthedResultsIndexRoute = AuthedResultsIndexRouteImport.update({
   id: '/results/',
   path: '/results/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ResultsIdRoute = ResultsIdRouteImport.update({
+const AuthedResultsIdRoute = AuthedResultsIdRouteImport.update({
   id: '/results/$id',
   path: '/results/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const ResultsNewRoute = ResultsNewRouteImport.update({
+const AuthedResultsNewRoute = AuthedResultsNewRouteImport.update({
   id: '/results/new',
   path: '/results/new',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/catalog': typeof CatalogRoute
-  '/import': typeof ImportRoute
-  '/results/$id': typeof ResultsIdRoute
-  '/results/new': typeof ResultsNewRoute
-  '/results/': typeof ResultsIndexRoute
+  '/': typeof AuthedIndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/catalog': typeof AuthedCatalogRoute
+  '/import': typeof AuthedImportRoute
+  '/results/$id': typeof AuthedResultsIdRoute
+  '/results/new': typeof AuthedResultsNewRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/results/': typeof AuthedResultsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/catalog': typeof CatalogRoute
-  '/import': typeof ImportRoute
-  '/results/$id': typeof ResultsIdRoute
-  '/results/new': typeof ResultsNewRoute
-  '/results': typeof ResultsIndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/catalog': typeof AuthedCatalogRoute
+  '/import': typeof AuthedImportRoute
+  '/': typeof AuthedIndexRoute
+  '/results/$id': typeof AuthedResultsIdRoute
+  '/results/new': typeof AuthedResultsNewRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/results': typeof AuthedResultsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/catalog': typeof CatalogRoute
-  '/import': typeof ImportRoute
-  '/results/$id': typeof ResultsIdRoute
-  '/results/new': typeof ResultsNewRoute
-  '/results/': typeof ResultsIndexRoute
+  '/_authed': typeof AuthedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/_authed/catalog': typeof AuthedCatalogRoute
+  '/_authed/import': typeof AuthedImportRoute
+  '/_authed/': typeof AuthedIndexRoute
+  '/_authed/results/$id': typeof AuthedResultsIdRoute
+  '/_authed/results/new': typeof AuthedResultsNewRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authed/results/': typeof AuthedResultsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/catalog' | '/import' | '/results/$id' | '/results/new' | '/results/'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    '/' | '/catalog' | '/import' | '/results/$id' | '/results/new' | '/results'
-  id:
-    | '__root__'
     | '/'
+    | '/login'
+    | '/register'
     | '/catalog'
     | '/import'
     | '/results/$id'
     | '/results/new'
+    | '/api/auth/$'
     | '/results/'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/login'
+    | '/register'
+    | '/catalog'
+    | '/import'
+    | '/'
+    | '/results/$id'
+    | '/results/new'
+    | '/api/auth/$'
+    | '/results'
+  id:
+    | '__root__'
+    | '/_authed'
+    | '/login'
+    | '/register'
+    | '/_authed/catalog'
+    | '/_authed/import'
+    | '/_authed/'
+    | '/_authed/results/$id'
+    | '/_authed/results/new'
+    | '/api/auth/$'
+    | '/_authed/results/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  CatalogRoute: typeof CatalogRoute
-  ImportRoute: typeof ImportRoute
-  ResultsIdRoute: typeof ResultsIdRoute
-  ResultsNewRoute: typeof ResultsNewRoute
-  ResultsIndexRoute: typeof ResultsIndexRoute
+  AuthedRoute: typeof AuthedRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authed': {
+      id: '/_authed'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authed/': {
+      id: '/_authed/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedIndexRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/catalog': {
-      id: '/catalog'
+    '/_authed/catalog': {
+      id: '/_authed/catalog'
       path: '/catalog'
       fullPath: '/catalog'
-      preLoaderRoute: typeof CatalogRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedCatalogRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/import': {
-      id: '/import'
+    '/_authed/import': {
+      id: '/_authed/import'
       path: '/import'
       fullPath: '/import'
-      preLoaderRoute: typeof ImportRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedImportRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/results/': {
-      id: '/results/'
+    '/_authed/results/': {
+      id: '/_authed/results/'
       path: '/results'
       fullPath: '/results/'
-      preLoaderRoute: typeof ResultsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedResultsIndexRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/results/$id': {
-      id: '/results/$id'
+    '/_authed/results/$id': {
+      id: '/_authed/results/$id'
       path: '/results/$id'
       fullPath: '/results/$id'
-      preLoaderRoute: typeof ResultsIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedResultsIdRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/results/new': {
-      id: '/results/new'
+    '/_authed/results/new': {
+      id: '/_authed/results/new'
       path: '/results/new'
       fullPath: '/results/new'
-      preLoaderRoute: typeof ResultsNewRouteImport
+      preLoaderRoute: typeof AuthedResultsNewRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AuthedRouteChildren {
+  AuthedCatalogRoute: typeof AuthedCatalogRoute
+  AuthedImportRoute: typeof AuthedImportRoute
+  AuthedIndexRoute: typeof AuthedIndexRoute
+  AuthedResultsIdRoute: typeof AuthedResultsIdRoute
+  AuthedResultsNewRoute: typeof AuthedResultsNewRoute
+  AuthedResultsIndexRoute: typeof AuthedResultsIndexRoute
+}
+
+const AuthedRouteChildren: AuthedRouteChildren = {
+  AuthedCatalogRoute: AuthedCatalogRoute,
+  AuthedImportRoute: AuthedImportRoute,
+  AuthedIndexRoute: AuthedIndexRoute,
+  AuthedResultsIdRoute: AuthedResultsIdRoute,
+  AuthedResultsNewRoute: AuthedResultsNewRoute,
+  AuthedResultsIndexRoute: AuthedResultsIndexRoute,
+}
+
+const AuthedRouteWithChildren =
+  AuthedRoute._addFileChildren(AuthedRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  CatalogRoute: CatalogRoute,
-  ImportRoute: ImportRoute,
-  ResultsIdRoute: ResultsIdRoute,
-  ResultsNewRoute: ResultsNewRoute,
-  ResultsIndexRoute: ResultsIndexRoute,
+  AuthedRoute: AuthedRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

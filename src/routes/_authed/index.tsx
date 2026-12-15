@@ -9,7 +9,7 @@ import { examinationsQueryOptions } from '@/features/exams/queries/examination-q
 
 const RECENT_COUNT = 5
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_authed/')({
 	loader: ({ context }) => context.queryClient.query(examinationsQueryOptions()),
 	component: OverviewPage,
 })

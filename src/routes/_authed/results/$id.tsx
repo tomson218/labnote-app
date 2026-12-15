@@ -6,7 +6,7 @@ import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
 import { examinationQueryOptions } from '@/features/exams/queries/examination-queries'
 
-export const Route = createFileRoute('/results/$id')({
+export const Route = createFileRoute('/_authed/results/$id')({
 	loader: ({ context, params }) => context.queryClient.query(examinationQueryOptions(params.id)),
 	component: ExaminationPage,
 })

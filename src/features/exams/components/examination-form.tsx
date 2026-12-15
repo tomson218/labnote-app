@@ -8,11 +8,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ResultValuesEditor } from '@/features/exams/components/result-values-editor'
 import { draftsWithResults, updateDraft, type NumericField } from '@/features/exams/lib/drafts'
-import { buildExaminationInput, firstIssueMessage, parametersOf } from '@/features/exams/lib/examination-form'
+import { buildExaminationInput, parametersOf } from '@/features/exams/lib/examination-form'
 import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
 import { useSaveExamination } from '@/features/exams/queries/examination-mutations'
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { toDateInputValue } from '@/lib/format'
+import { firstIssueMessage } from '@/lib/validation'
 
 type ExaminationFormProps = {
 	examTypes: ExamTypeWithParameters[]
