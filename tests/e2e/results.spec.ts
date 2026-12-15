@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('adds a result by hand and flags values out of range', async ({ page }) => {
 	await page.goto('/results/new')
@@ -28,6 +28,37 @@ test('imports results from pasted report text', async ({ page }) => {
 
 	await expect(page.getByRole('heading', { level: 1, name: 'Morfologia krwi' })).toBeVisible()
 	await expect(page.getByText('Imported from text')).toBeVisible()
+	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
+})
+
+/** A printed lab report drawn in the browser and saved as a PNG, like a phone photo of the paper. */
+async function photographReport(page: Page) {
+	await page.setViewportSize({ width: 900, height: 420 })
+	await page.setContent(`
+		<main style="font: 22px Arial, sans-serif; padding: 32px; background: white; color: black">
+			<h1 style="font-size: 26px">Morfologia krwi</h1>
+			<p>Hemoglobina 13,4 g/dl 12,0 - 16,0</p>
+			<p>Leukocyty 11,2 tys/µl 4,0 - 10,0</p>
+			<p>Płytki krwi 250 tys/µl 150 - 400</p>
+		</main>`)
+	return page.screenshot({ type: 'png' })
+}
+
+test('imports results from a photo of a printed report', async ({ page }) => {
+	const photo = await photographReport(page)
+	await page.setViewportSize({ width: 1280, height: 720 })
+	await page.goto('/import')
+	await page
+		.getByLabel('…or choose a file')
+		.setInputFiles({ name: 'wyniki.png', mimeType: 'image/png', buffer: photo })
+
+	// OCR runs in the browser; the first run also loads the Polish model.
+	await expect(page.getByLabel('Hemoglobina', { exact: true })).toHaveValue('13.4', { timeout: 60_000 })
+	await expect(page.getByLabel('Report text')).toHaveValue(/Leukocyty/)
+	await page.getByRole('button', { name: 'Save examination' }).click()
+
+	await expect(page.getByRole('heading', { level: 1, name: 'Morfologia krwi' })).toBeVisible()
+	await expect(page.getByText('Imported from photo')).toBeVisible()
 	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
 })
 
