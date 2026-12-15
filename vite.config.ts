@@ -26,7 +26,8 @@ function packageDir(name: string, from = require) {
 function ocrAssets(): Plugin {
 	return {
 		name: 'labnote-ocr-assets',
-		buildStart() {
+		// `config`, not `buildStart`: nitro looks for public/ while it is configured, and skips it if missing.
+		config() {
 			const tesseractDir = packageDir('tesseract.js')
 			const coreDir = packageDir('tesseract.js-core', createRequire(join(tesseractDir, 'package.json')))
 			const polishDir = packageDir('@tesseract.js-data/pol')
