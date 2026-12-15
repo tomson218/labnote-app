@@ -5,6 +5,8 @@
 # No secrets live in this file: the app reads them from .env.docker.
 x-mongo: &mongo
   image: mongo:8
+  # Come back by themselves after Docker Desktop restarts (sleep, update, reboot).
+  restart: unless-stopped
   command: ['--replSet', 'rs0', '--bind_ip_all']
   healthcheck:
     # Initiates the replica set on first run, then reports healthy once it is PRIMARY.
@@ -33,6 +35,7 @@ services:
   app:
     build: .
     profiles: ['app']
+    restart: unless-stopped
     ports: ['127.0.0.1:3000:3000']
     env_file:
       - path: .env.docker
