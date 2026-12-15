@@ -31,3 +31,8 @@ The `@media print` block at the end of `app.css` turns the theme into black on w
 
 - One `&&` or one ternary per JSX expression. Compute booleans first (`const isEmpty = ...`). ESLint enforces `no-nested-ternary` and flat logical expressions.
 - Prefer native HTML5: `<meter>` for ranges, `<time dateTime>`, `<data value>`, `<dl>`, `<hgroup>`, native `<select>` (shadcn `NativeSelect`), `<input type="date">`.
+
+## Header on small screens
+
+- From `xl` (1280px) the header is one row: logo, navigation, language, account.
+- Below `xl`, `MenuToggle` (a hamburger) shows and hides `.header-menu`, a panel under the logo with the same navigation, language switch and account. The menu remembers the page it was opened on, so going to another page closes it; Escape closes it too.

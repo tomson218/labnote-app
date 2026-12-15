@@ -129,7 +129,23 @@
 		@apply mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8;
 	}
 	.app-header {
-		@apply flex items-center justify-between gap-6 py-6;
+		@apply relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6;
+	}
+	/* Below xl: a hamburger opens the navigation, language and account as a panel under the logo. */
+	.header-menu {
+		@apply hidden w-full flex-col gap-4 max-xl:surface max-xl:p-4 xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:justify-between xl:gap-6;
+	}
+	.header-menu[data-open='true'] {
+		@apply flex;
+	}
+	.main-nav-list {
+		@apply flex flex-col gap-1 xl:flex-row xl:flex-wrap;
+	}
+	.main-nav-list .nav-link {
+		@apply block py-2.5 xl:inline xl:py-1.5;
+	}
+	.user-menu {
+		@apply flex items-center justify-between gap-3 max-xl:border-t max-xl:pt-4 xl:justify-start;
 	}
 	.brand {
 		@apply font-display text-3xl font-semibold text-foreground italic;
