@@ -4,6 +4,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { jwt } from 'better-auth/plugins'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { googleProvider } from '@/features/auth/lib/google-provider'
+import { trustedOriginsFor } from '@/features/auth/lib/trusted-origins'
 import { db } from '@/shared/lib/db'
 
 const FIVE_MINUTES = 5 * 60
@@ -11,6 +12,7 @@ const FIVE_MINUTES = 5 * 60
 export const auth = betterAuth({
 	baseURL: process.env.BETTER_AUTH_URL,
 	secret: process.env.BETTER_AUTH_SECRET,
+	trustedOrigins: trustedOriginsFor(process.env.BETTER_AUTH_URL),
 	database: prismaAdapter(db, { provider: 'mongodb' }),
 	// Passwords are hashed with scrypt by Better Auth before they reach the database.
 	emailAndPassword: { enabled: true, minPasswordLength: 8 },

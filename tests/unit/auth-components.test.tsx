@@ -6,6 +6,7 @@ import { GoogleSignInButton } from '@/features/auth/components/google-sign-in-bu
 import { SignInForm } from '@/features/auth/components/sign-in-form'
 import { SignUpForm } from '@/features/auth/components/sign-up-form'
 import { safeRedirect } from '@/features/auth/lib/safe-redirect'
+import { trustedOriginsFor } from '@/features/auth/lib/trusted-origins'
 
 const { signInEmail, signInSocial, signUpEmail } = vi.hoisted(() => ({
 	signInEmail: vi.fn(),
@@ -29,6 +30,21 @@ describe('safeRedirect', () => {
 		expect(safeRedirect(undefined)).toBe('/')
 		expect(safeRedirect('https://evil.example')).toBe('/')
 		expect(safeRedirect('//evil.example')).toBe('/')
+	})
+})
+
+describe('trustedOriginsFor', () => {
+	it('accepts both localhost and 127.0.0.1 on the same port', () => {
+		expect(trustedOriginsFor('http://localhost:3000')).toEqual(['http://localhost:3000', 'http://127.0.0.1:3000'])
+		expect(trustedOriginsFor('http://127.0.0.1:3100')).toEqual(['http://localhost:3100', 'http://127.0.0.1:3100'])
+	})
+
+	it('trusts only the configured origin on a real domain', () => {
+		expect(trustedOriginsFor('https://labnote.example.com/app')).toEqual(['https://labnote.example.com'])
+	})
+
+	it('trusts nothing extra without a base URL', () => {
+		expect(trustedOriginsFor(undefined)).toEqual([])
 	})
 })
 
