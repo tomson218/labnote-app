@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { en } from '@/features/language/translations/en'
+import { knownDoctors, specialtyName } from '@/features/visits/lib/specialties'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { linkedExaminationsOf } from '@/features/visits/lib/linked-examinations'
 import { visitFormDefaults } from '@/features/visits/lib/visit-form'
@@ -94,5 +96,19 @@ describe('linkedExaminationsOf', () => {
 			examination(second),
 		])
 		expect(linked.map(({ id }) => id)).toEqual([second, examId])
+	})
+})
+
+describe('knownDoctors', () => {
+	it('lists each doctor once, trimmed and sorted', () => {
+		const visits = [{ doctor: 'dr House ' }, { doctor: 'dr Anna Lis' }, { doctor: 'dr House' }, { doctor: ' ' }]
+		expect(knownDoctors(visits)).toEqual(['dr Anna Lis', 'dr House'])
+	})
+})
+
+describe('specialtyName', () => {
+	it('translates known types and shows old free text as it was typed', () => {
+		expect(specialtyName(en, 'cardiologist')).toBe('Cardiologist')
+		expect(specialtyName(en, 'alergolog')).toBe('alergolog')
 	})
 })

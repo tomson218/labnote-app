@@ -24,6 +24,7 @@ describe('<VisitSection />', () => {
 
 		const card = within(screen.getByTestId('visit-card'))
 		expect(card.getByRole('heading', { name: 'dr Anna Lis' })).toBeInTheDocument()
+		expect(card.getByText('Internist')).toBeInTheDocument()
 		expect(card.getByText('Ask about the glucose.')).toBeInTheDocument()
 		expect(card.getByRole('link', { name: /Glukoza na czczo/ })).toHaveAttribute(
 			'href',
@@ -47,7 +48,7 @@ describe('<VisitSection />', () => {
 
 describe('<VisitForm />', () => {
 	it('asks for the doctor before saving', async () => {
-		await renderWithProviders(<VisitForm examinations={[]} />)
+		await renderWithProviders(<VisitForm examinations={[]} doctors={[]} />)
 		fireEvent.click(screen.getByRole('button', { name: 'Save visit' }))
 		expect(await screen.findByRole('alert')).toHaveTextContent('Enter the doctor.')
 		expect(screen.getByText('No examinations yet.')).toBeInTheDocument()
@@ -57,7 +58,7 @@ describe('<VisitForm />', () => {
 	it('creates a visit with the picked examinations and goes back to the list', async () => {
 		addVisit.mockResolvedValueOnce({ id: 'new' })
 		const examination = examinationWith(120)
-		const { router } = await renderWithProviders(<VisitForm examinations={[examination]} />)
+		const { router } = await renderWithProviders(<VisitForm examinations={[examination]} doctors={[]} />)
 
 		fireEvent.change(screen.getByLabelText('Doctor'), { target: { value: 'dr House' } })
 		fireEvent.click(screen.getByRole('checkbox'))
@@ -72,7 +73,7 @@ describe('<VisitForm />', () => {
 	it('updates an existing visit', async () => {
 		editVisit.mockResolvedValueOnce({})
 		const visit = visitWith()
-		const { router } = await renderWithProviders(<VisitForm examinations={[]} visit={visit} />)
+		const { router } = await renderWithProviders(<VisitForm examinations={[]} doctors={[]} visit={visit} />)
 
 		expect(screen.getByLabelText('Doctor')).toHaveValue('dr Anna Lis')
 		fireEvent.click(screen.getByRole('button', { name: 'Save visit' }))
@@ -81,9 +82,35 @@ describe('<VisitForm />', () => {
 		expect(editVisit).toHaveBeenCalledWith({ data: expect.objectContaining({ id: visit.id }) })
 	})
 
+	it('suggests doctors from earlier visits and saves the picked type of doctor', async () => {
+		addVisit.mockResolvedValueOnce({ id: 'new' })
+		await renderWithProviders(<VisitForm examinations={[]} doctors={['dr Anna Lis', 'dr House']} />)
+
+		const suggestions = document.querySelectorAll('#known-doctors option')
+		expect([...suggestions].map((option) => option.getAttribute('value'))).toEqual(['dr Anna Lis', 'dr House'])
+		expect(screen.getByLabelText('Doctor')).toHaveAttribute('list', 'known-doctors')
+
+		fireEvent.change(screen.getByLabelText('Doctor'), { target: { value: 'dr Jan Kowalski' } })
+		fireEvent.change(screen.getByLabelText('Type of doctor'), { target: { value: 'cardiologist' } })
+		fireEvent.click(screen.getByRole('button', { name: 'Save visit' }))
+
+		await vi.waitFor(() =>
+			expect(addVisit).toHaveBeenCalledWith({
+				data: expect.objectContaining({ doctor: 'dr Jan Kowalski', specialty: 'cardiologist' }),
+			}),
+		)
+	})
+
+	it('keeps a type of doctor typed before the select existed', async () => {
+		await renderWithProviders(
+			<VisitForm examinations={[]} doctors={[]} visit={visitWith({ specialty: 'alergolog' })} />,
+		)
+		expect(screen.getByLabelText('Type of doctor')).toHaveValue('alergolog')
+	})
+
 	it('says when the visit could not be saved', async () => {
 		addVisit.mockRejectedValueOnce(new Error('down'))
-		await renderWithProviders(<VisitForm examinations={[]} />)
+		await renderWithProviders(<VisitForm examinations={[]} doctors={[]} />)
 		fireEvent.change(screen.getByLabelText('Doctor'), { target: { value: 'dr House' } })
 		fireEvent.click(screen.getByRole('button', { name: 'Save visit' }))
 		expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the visit.')
