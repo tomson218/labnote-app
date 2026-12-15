@@ -2,10 +2,10 @@
 
 Everything runs in the browser. Nothing is uploaded until the user saves.
 
-1. **Importer** (`src/features/import/parsers/index.ts`) turns a `File` into plain text:
+1. **Importer** (`src/features/import/lib/file-importers.ts`) turns a `File` into plain text:
    - `TEXT`: `.txt`, `.csv`, `text/*` → `file.text()`
    - `IMAGE`: `image/*`, a placeholder that rejects with "not available yet"
-2. **Parser** (`parsers/text.ts`):
+2. **Parser** (`lib/text-parser.ts`, `lib/detect-exam-type.ts`):
    - `parseLabText(text, parameters)`: one parameter per line. The line starts with the name, key or an alias, followed by the value, an optional unit and an optional range (`12,0 - 16,0`, `< 190`, `> 45`). A printed range overrides the catalogue range. Polish decimal commas are supported.
    - `detectExamType(text, examTypes)`: picks the type with the most recognised parameters.
 3. `/import` prefills `ExaminationForm` with the parsed results (`source: 'TEXT'`). The user reviews, then saves.

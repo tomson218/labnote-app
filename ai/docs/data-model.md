@@ -5,13 +5,15 @@ Schema: `prisma/schema.prisma`. MongoDB has no migrations. `pnpm db:push` syncs 
 ## Models
 
 - **ExamType**: catalogue entry, unique `code` (e.g. `MORF`, `LIPID`, `THYROID`). It embeds `parameters: ParameterDef[]` (key, name, unit, refLow, refHigh, aliases).
-- **Examination**: one performed test. It holds `examTypeId`, `takenAt`, `lab?`, `notes?`, `source` (`MANUAL | TEXT | IMAGE`) and embeds `results: ResultValue[]`.
+- **Examination**: one performed test, owned by a user (`userId`). It holds `examTypeId`, `takenAt`, `lab?`, `notes?`, `source` (`MANUAL | TEXT | IMAGE`) and embeds `results: ResultValue[]`.
+- **DoctorVisit**: owned by a user. `visitedAt`, `doctor`, `specialty?`, `notes?`, `examinationIds` (ObjectIds of the user's own examinations).
+- **User, Session, Account, Verification, Jwks**: Better Auth tables (the field shapes follow its Prisma schema). `Account.password` holds the scrypt hash. `User.doctorVisits` is a hand-added relation: keep it if you regenerate the auth schema.
 
 `ResultValue` is a **snapshot**: name, unit and reference range are copied from the catalogue at entry time, or taken from the lab report. Later catalogue edits never change history.
 
 ## Types
 
-Never hand-write model shapes. Derive them in `src/features/exams/types.ts`:
+Never hand-write model shapes. Derive them in `src/features/<feature>/types/*.ts`:
 
 ```ts
 export type ExaminationInput = Omit<Examination, 'id' | 'createdAt' | 'updatedAt'>
@@ -22,7 +24,7 @@ Zod schemas use `satisfies z.ZodType<...>` against these types so they cannot dr
 
 ## Catalogue
 
-`src/features/exams/catalog.ts` lists common Polish lab tests, the kind offered by diag.pl and similar labs. Reference ranges are generic adult values. The range printed on the user's own report wins and can be edited per result. Seed with `pnpm db:seed`; it is idempotent and upserts by `code`. Use the `add-exam-type` skill to extend it.
+`src/features/exams/lib/catalog.ts` lists common Polish lab tests, the kind offered by diag.pl and similar labs. Reference ranges are generic adult values. The range printed on the user's own report wins and can be edited per result. Seed with `pnpm db:seed`; it is idempotent and upserts by `code`. Use the `add-exam-type` skill to extend it.
 
 The catalogue is not scraped from diag.pl. It is maintained in code, which avoids depending on a third-party site's markup and terms.
 

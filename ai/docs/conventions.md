@@ -4,7 +4,7 @@ The code should read like it was written by a careful junior developer: small fu
 
 ## Structure
 
-- Each feature lives in `src/features/<feature>/` with these folders: `components/` (one component per file), `types/`, `schemas/` (zod), `lib/` (pure functions), `data/` (Prisma repositories, server only), `server/` (`createServerFn` wrappers), `queries/` (TanStack Query options and hooks).
+- Each feature lives in `src/features/<feature>/` with these folders: `components/` (one component per file), `types/`, `schemas/` (zod), `lib/` (pure functions), `data/` (Prisma repositories, server only), `server/` (`createServerFn` wrappers), `api/` (TanStack Query: `*-queries.ts` and `*-mutations.ts`). Code used by several features lives in `src/shared/` (`ui`, `components`, `layout`, `lib`).
 - Routes in `src/routes/` stay thin: a loader and one page component.
 - No barrel files (`index.ts` that only re-exports). Import from the file that defines the thing.
 - 🔒 Imports always use the `@/` alias (`@tests/` inside tests), never `./` or `../`.
@@ -26,12 +26,18 @@ The code should read like it was written by a careful junior developer: small fu
 
 - Derive from Prisma models with `Pick` / `Omit` (`features/*/types/*.ts`). Do not write new DTO interfaces. 🔒 for `Create*Input` / `Update*Dto` interface names.
 - Zod schemas use `satisfies z.ZodType<…>` against those types.
+- Ids and fields are typed through the model: `userId: User['id']`, `id: Examination['id']`, `unit: ResultValue['unit']`, never bare `string`.
+
+## Names
+
+Readable, whole words: `useTranslation`, `LanguageSwitcher`, `translateError`, not `i18n`, `t`, `msg`. Verbs per layer are listed in [architecture.md](architecture.md#naming). Destructure hooks: `const { mutateAsync: deleteVisit, isPending } = useDeleteVisit()`.
 
 ## JSX
 
 - 🔒 One `&&` or one ternary per expression, never nested. 🔒 Use `cond && <X />`, not `cond ? <X /> : null`.
 - Compute booleans before `return` (`const isEmpty = items.length === 0`).
 - Prefer semantic HTML over `<div>`: `article`, `section`, `header`, `footer`, `nav`, `ul/li`, `dl`, `p`, `small`, `time`, `data`, `meter`, `hgroup`. Use `<div>` only when nothing else fits (for example to group `dt`/`dd` inside `dl`).
+- Form controls are shadcn components (`Input`, `Label`, `Textarea`, `Checkbox`, `NativeSelect`, `Button`), not bare `<input>` / `<label>`.
 - Reusable looks are classes in `src/styles/app.css`, not repeated utility strings.
 
 ## Formatting

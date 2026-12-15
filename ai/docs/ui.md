@@ -15,9 +15,17 @@ Rule: if a utility string would appear in more than one place, make it a class h
 
 ## Components
 
-- `src/components/ui/*`: shadcn (new-york, `radix-ui`). Add more with `pnpm dlx shadcn@latest add <name>`. The CLI may write `from "cn"`; fix it to `@/lib/utils`.
-- `components/exam/flag-badge.tsx`: the single map from flag to label and colour.
-- `components/page-header.tsx`, `empty-state.tsx`: page scaffolding.
+- `src/shared/ui/*`: shadcn (new-york, `radix-ui`). `components.json` points the CLI at `@/shared/ui` and `@/shared/lib/utils`; check the imports after `pnpm dlx shadcn@latest add <name>`.
+- `features/exams/components/flag-badge.tsx`: the single map from flag to label and colour.
+- `shared/components/page-header.tsx`, `empty-state.tsx`, `stat-card.tsx`: page scaffolding. `shared/layout/*`: header, navigation, footer.
+
+## Charts
+
+Tokens `--chart-line`, `--chart-low`, `--chart-high`, `--chart-band`, `--chart-grid`, `--chart-reference`. Low and high are blue and red-orange picked to stay apart for colour-blind readers on the dark surface; the markers also differ in shape (▲ high, ▼ low) and every chart has a table view.
+
+## Print
+
+The `@media print` block at the end of `app.css` turns the theme into black on white and hides `.app-header`, `.app-footer`, `.no-print` and the range meters. Use `.no-print` for any control on a printable page.
 
 ## JSX conventions
 

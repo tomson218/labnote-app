@@ -6,7 +6,7 @@ description: Add a new examination type (lab test) or new parameters to the Labn
 # Add an exam type
 
 1. Read `ai/docs/data-model.md` (catalogue section).
-2. Edit `src/features/exams/catalog.ts` and append an entry built with `param(key, name, unit, refLow, refHigh, aliases)`:
+2. Edit `src/features/exams/lib/catalog.ts` and append an entry built with `param(key, name, unit, refLow, refHigh, aliases)`:
    - `code`: short, uppercase, unique (it is the upsert key; never rename an existing one).
    - `name`: as Polish labs print it (e.g. "Hemoglobina glikowana (HbA1c)").
    - `category`: reuse an existing one (Hematologia, Biochemia, Hormony, Witaminy, Stan zapalny) if it fits.
