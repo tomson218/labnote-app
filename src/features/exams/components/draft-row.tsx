@@ -1,5 +1,6 @@
 import type { ResultValue } from '@prisma/client'
 import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
 import { TableCell, TableRow } from '@/shared/ui/table'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -19,7 +20,7 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 	return (
 		<TableRow>
 			<TableCell className="font-medium">
-				<label htmlFor={valueId}>{name}</label>
+				<Label htmlFor={valueId}>{name}</Label>
 			</TableCell>
 			<TableCell>
 				<Input

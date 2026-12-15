@@ -2,6 +2,8 @@ import { countOutOfRange } from '@/features/exams/lib/flags'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { formatDate } from '@/shared/lib/format'
+import { Checkbox } from '@/shared/ui/checkbox'
+import { Label } from '@/shared/ui/label'
 
 type ExaminationOptionProps = {
 	examination: ExaminationListItem
@@ -17,21 +19,14 @@ export function ExaminationOption({ examination, name, defaultChecked }: Examina
 
 	return (
 		<li className="picker-option">
-			<input
-				type="checkbox"
-				className="checkbox"
-				id={optionId}
-				name={name}
-				value={id}
-				defaultChecked={defaultChecked}
-			/>
-			<label htmlFor={optionId} className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
+			<Checkbox id={optionId} name={name} value={id} defaultChecked={defaultChecked} />
+			<Label htmlFor={optionId} className="flex-1 flex-wrap justify-between font-normal">
 				<span>{examType.name}</span>
 				<span className="text-sm text-muted-foreground">
 					<time dateTime={takenAt.toISOString()}>{formatDate(takenAt, language)}</time>
 					{outOfRange > 0 && <span className="text-flag-high"> · {text.results.outOfRange(outOfRange)}</span>}
 				</span>
-			</label>
+			</Label>
 		</li>
 	)
 }

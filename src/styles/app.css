@@ -176,9 +176,6 @@
 	.picker-option {
 		@apply flex items-center gap-3 px-4 py-3;
 	}
-	.checkbox {
-		@apply size-4 shrink-0 cursor-pointer accent-primary;
-	}
 	.visit-card {
 		@apply flex flex-col gap-4 surface-pad;
 	}
