@@ -2,7 +2,7 @@ import type { ExamSource, ResultValue } from '@prisma/client'
 import { z } from 'zod'
 import type { ExaminationPayload } from '@/features/exams/types/exam-types'
 
-const examSources = ['MANUAL', 'TEXT', 'IMAGE'] as const satisfies readonly ExamSource[]
+export const examSources = ['MANUAL', 'TEXT', 'IMAGE'] as const satisfies readonly ExamSource[]
 
 export const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'invalidId')
 

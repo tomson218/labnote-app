@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
-import { findVisit, pickExaminations, readReportForm } from '@/features/report/lib/report-selection'
+import { findVisit, pickExaminations, reportFormDefaults, toReportSearch } from '@/features/report/lib/report-selection'
 import { reportSearchSchema } from '@/features/report/schemas/report-search-schema'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 
@@ -45,19 +45,17 @@ describe('findVisit', () => {
 	})
 })
 
-describe('readReportForm', () => {
+describe('report form', () => {
+	it('starts from the current URL', () => {
+		expect(reportFormDefaults({ ids: [first] })).toEqual({ ids: [first], visit: '' })
+	})
+
 	it('turns checked boxes and the visit into search params', () => {
-		const form = new FormData()
-		form.append('ids', first)
-		form.append('ids', second)
-		form.set('visit', first)
-		expect(readReportForm(form)).toEqual({ ids: [first, second], visit: first })
+		expect(toReportSearch({ ids: [first, second], visit: first })).toEqual({ ids: [first, second], visit: first })
 	})
 
 	it('leaves empty choices out of the URL', () => {
-		const form = new FormData()
-		form.set('visit', '')
-		expect(readReportForm(form)).toEqual({ ids: undefined, visit: undefined })
+		expect(toReportSearch({ ids: [], visit: '' })).toEqual({ ids: undefined, visit: undefined })
 	})
 })
 

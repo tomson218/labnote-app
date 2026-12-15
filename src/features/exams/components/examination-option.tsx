@@ -8,18 +8,24 @@ import { Label } from '@/shared/ui/label'
 type ExaminationOptionProps = {
 	examination: ExaminationListItem
 	name: string
-	defaultChecked: boolean
+	checked: boolean
+	onCheckedChange: (isChecked: boolean) => void
 }
 
-export function ExaminationOption({ examination, name, defaultChecked }: ExaminationOptionProps) {
+export function ExaminationOption({ examination, name, checked, onCheckedChange }: ExaminationOptionProps) {
 	const { text, language } = useTranslation()
 	const { id, examType, takenAt, results } = examination
 	const outOfRange = countOutOfRange(results)
 	const optionId = `${name}-${id}`
 
+	/** Radix reports `true`, `false` or `'indeterminate'`; only `true` means checked. */
+	function handleCheckedChange(state: boolean | 'indeterminate') {
+		onCheckedChange(state === true)
+	}
+
 	return (
 		<li className="picker-option">
-			<Checkbox id={optionId} name={name} value={id} defaultChecked={defaultChecked} />
+			<Checkbox id={optionId} value={id} checked={checked} onCheckedChange={handleCheckedChange} />
 			<Label htmlFor={optionId} className="flex-1 flex-wrap justify-between font-normal">
 				<span>{examType.name}</span>
 				<span className="text-sm text-muted-foreground">

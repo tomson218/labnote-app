@@ -1,30 +1,33 @@
-import type { ExamSource, ExamType, ParameterDef } from '@prisma/client'
-import { resultsFromDrafts, type ResultDraft } from '@/features/exams/lib/drafts'
+import type { ExamSource, ExamType, ParameterDef, ResultValue } from '@prisma/client'
+import { draftsWithResults } from '@/features/exams/lib/drafts'
+import type { ExaminationFormValues } from '@/features/exams/schemas/examination-form-schema'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
+import { toDateInputValue } from '@/shared/lib/format'
 
-type FormValues = {
-	form: FormData
+type FormDefaultsInput = {
+	examTypes: ExamTypeWithParameters[]
 	examTypeId: ExamType['id']
 	source: ExamSource
-	drafts: ResultDraft[]
-}
-
-function readTextField(form: FormData, name: string) {
-	return String(form.get(name) ?? '')
-}
-
-/** Collects everything the user typed into the shape the server expects (validated afterwards). */
-export function buildExaminationInput({ form, examTypeId, source, drafts }: FormValues) {
-	return {
-		examTypeId,
-		takenAt: new Date(readTextField(form, 'takenAt')),
-		lab: readTextField(form, 'lab'),
-		notes: readTextField(form, 'notes'),
-		source,
-		results: resultsFromDrafts(drafts),
-	}
+	knownResults: ResultValue[]
 }
 
 export function parametersOf(examTypes: ExamTypeWithParameters[], examTypeId: ExamType['id']): ParameterDef[] {
 	return examTypes.find(({ id }) => id === examTypeId)?.parameters ?? []
+}
+
+/** The form's starting values: today, the chosen examination and any values we already know. */
+export function examinationFormDefaults({
+	examTypes,
+	examTypeId,
+	source,
+	knownResults,
+}: FormDefaultsInput): ExaminationFormValues {
+	return {
+		examTypeId,
+		takenAt: toDateInputValue(new Date()),
+		lab: '',
+		notes: '',
+		source,
+		drafts: draftsWithResults(parametersOf(examTypes, examTypeId), knownResults),
+	}
 }

@@ -1,7 +1,7 @@
 import type { ParameterDef, ResultValue } from '@prisma/client'
 import { parseDecimal } from '@/shared/lib/format'
 
-export type NumericField = 'value' | 'refLow' | 'refHigh'
+type NumericField = 'value' | 'refLow' | 'refHigh'
 
 /** A form row: a ResultValue whose numbers are still the raw text typed by the user. */
 export type ResultDraft = Omit<ResultValue, NumericField> & Record<NumericField, string>
@@ -36,13 +36,6 @@ export function draftsWithResults(parameters: ParameterDef[], results: ResultVal
 		const knownResult = results.find(({ key }) => key === draft.key)
 		if (!knownResult) return draft
 		return resultToDraft(knownResult)
-	})
-}
-
-export function updateDraft(drafts: ResultDraft[], key: ResultValue['key'], field: NumericField, typedValue: string) {
-	return drafts.map((draft) => {
-		if (draft.key !== key) return draft
-		return { ...draft, [field]: typedValue }
 	})
 }
 

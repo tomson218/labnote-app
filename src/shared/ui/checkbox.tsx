@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/shared/lib/utils'
 import { Checkbox as CheckboxPrimitive } from 'radix-ui'
 
-// shadcn/ui (new-york) checkbox. Inside a <form> Radix adds a hidden input, so `FormData` sees `name`/`value`.
+// shadcn/ui (new-york) checkbox.
 function Checkbox({ className, ...props }: ComponentProps<typeof CheckboxPrimitive.Root>) {
 	return (
 		<CheckboxPrimitive.Root

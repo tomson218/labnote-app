@@ -1,16 +1,13 @@
-import type { ResultValue } from '@prisma/client'
+import type { FieldArrayWithId } from 'react-hook-form'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { DraftRow } from '@/features/exams/components/draft-row'
-import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
+import type { ExaminationFormValues } from '@/features/exams/schemas/examination-form-schema'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
-type ResultValuesEditorProps = {
-	drafts: ResultDraft[]
-	onChange: (key: ResultValue['key'], field: NumericField, typedValue: string) => void
-}
+type ResultValuesEditorProps = { drafts: FieldArrayWithId<ExaminationFormValues, 'drafts'>[] }
 
 /** Editable grid of values. Reference ranges come prefilled but can be copied from the report. */
-export function ResultValuesEditor({ drafts, onChange }: ResultValuesEditorProps) {
+export function ResultValuesEditor({ drafts }: ResultValuesEditorProps) {
 	const { text } = useTranslation()
 	return (
 		<Table>
@@ -24,8 +21,8 @@ export function ResultValuesEditor({ drafts, onChange }: ResultValuesEditorProps
 				</TableRow>
 			</TableHeader>
 			<TableBody>
-				{drafts.map((draft) => (
-					<DraftRow key={draft.key} draft={draft} onChange={onChange} />
+				{drafts.map((draft, index) => (
+					<DraftRow key={draft.id} index={index} draft={draft} />
 				))}
 			</TableBody>
 		</Table>

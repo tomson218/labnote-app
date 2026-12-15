@@ -12,9 +12,14 @@ export function findVisit(visits: VisitListItem[], visitId: DoctorVisit['id'] | 
 	return visits.find(({ id }) => id === visitId) ?? null
 }
 
-/** Reads the picker form into URL search params. Empty choices are left out of the URL. */
-export function readReportForm(form: FormData): ReportSearch {
-	const ids = form.getAll('ids').map(String)
-	const visit = String(form.get('visit') ?? '')
+/** The picker form always holds a list and a (possibly empty) visit id. */
+export type ReportFormValues = Required<ReportSearch>
+
+export function reportFormDefaults({ ids = [], visit = '' }: ReportSearch): ReportFormValues {
+	return { ids, visit }
+}
+
+/** Turns the picker form into URL search params. Empty choices are left out of the URL. */
+export function toReportSearch({ ids, visit }: ReportFormValues): ReportSearch {
 	return { ids: ids.length > 0 ? ids : undefined, visit: visit.length > 0 ? visit : undefined }
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { linkedExaminationsOf } from '@/features/visits/lib/linked-examinations'
-import { readVisitForm } from '@/features/visits/lib/visit-form'
+import { visitFormDefaults } from '@/features/visits/lib/visit-form'
+import { visitFormSchema } from '@/features/visits/schemas/visit-form-schema'
 import { splitVisits } from '@/features/visits/lib/visit-timeline'
 import { visitInputSchema } from '@/features/visits/schemas/visit-schema'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
@@ -33,16 +34,36 @@ describe('splitVisits', () => {
 	})
 })
 
-describe('readVisitForm', () => {
-	it('reads every checked examination', () => {
-		const form = new FormData()
-		form.set('visitedAt', '2026-06-10T09:30')
-		form.set('doctor', 'dr Nowak')
-		form.append('examinationIds', examId)
-		form.append('examinationIds', 'c'.repeat(24))
-		const values = readVisitForm(form)
-		expect(values.examinationIds).toEqual([examId, 'c'.repeat(24)])
+describe('visitFormDefaults', () => {
+	it('starts empty for a new visit', () => {
+		expect(visitFormDefaults()).toMatchObject({ doctor: '', specialty: '', notes: '', examinationIds: [] })
+	})
+
+	it('fills in the visit being edited', () => {
+		const values = visitFormDefaults(visit('v1', '2026-06-10T09:30:00'))
+		expect(values.visitedAt).toBe('2026-06-10T09:30')
 		expect(values.specialty).toBe('')
+	})
+})
+
+describe('visitFormSchema', () => {
+	const typed = {
+		visitedAt: '2026-06-10T09:30',
+		doctor: 'dr Nowak',
+		specialty: '',
+		notes: '',
+		examinationIds: [examId],
+	}
+
+	it('turns the typed text into the payload the server expects', () => {
+		const payload = visitFormSchema.parse(typed)
+		expect(payload.visitedAt).toBeInstanceOf(Date)
+		expect(payload).toMatchObject({ doctor: 'dr Nowak', specialty: null, examinationIds: [examId] })
+	})
+
+	it('reports problems on the field that has them', () => {
+		const [issue] = visitFormSchema.safeParse({ ...typed, doctor: '' }).error?.issues ?? []
+		expect(issue).toMatchObject({ path: ['doctor'], message: 'doctorRequired' })
 	})
 })
 

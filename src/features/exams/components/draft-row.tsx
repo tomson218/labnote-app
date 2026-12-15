@@ -1,20 +1,23 @@
-import type { ResultValue } from '@prisma/client'
+import { useFormContext } from 'react-hook-form'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { TableCell, TableRow } from '@/shared/ui/table'
-import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
+import type { ResultDraft } from '@/features/exams/lib/drafts'
+import type { ExaminationFormValues } from '@/features/exams/schemas/examination-form-schema'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type DraftRowProps = {
-	draft: ResultDraft
-	onChange: (key: ResultValue['key'], field: NumericField, typedValue: string) => void
+	/** Position in the form's `drafts` field array. */
+	index: number
+	draft: Pick<ResultDraft, 'key' | 'name' | 'unit'>
 }
 
 const numberInputProps = { inputMode: 'decimal', autoComplete: 'off', className: 'num h-8' } as const
 
-export function DraftRow({ draft, onChange }: DraftRowProps) {
+export function DraftRow({ index, draft }: DraftRowProps) {
 	const { text } = useTranslation()
-	const { key, name, unit, value, refLow, refHigh } = draft
+	const { register } = useFormContext<ExaminationFormValues>()
+	const { key, name, unit } = draft
 	const valueId = `value-${key}`
 
 	return (
@@ -26,9 +29,8 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 				<Input
 					{...numberInputProps}
 					id={valueId}
-					value={value}
 					placeholder={text.common.noValue}
-					onChange={({ target }) => onChange(key, 'value', target.value)}
+					{...register(`drafts.${index}.value`)}
 				/>
 			</TableCell>
 			<TableCell className="text-muted-foreground">{unit}</TableCell>
@@ -36,16 +38,14 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 				<Input
 					{...numberInputProps}
 					aria-label={text.form.refLowOf(name)}
-					value={refLow}
-					onChange={({ target }) => onChange(key, 'refLow', target.value)}
+					{...register(`drafts.${index}.refLow`)}
 				/>
 			</TableCell>
 			<TableCell>
 				<Input
 					{...numberInputProps}
 					aria-label={text.form.refHighOf(name)}
-					value={refHigh}
-					onChange={({ target }) => onChange(key, 'refHigh', target.value)}
+					{...register(`drafts.${index}.refHigh`)}
 				/>
 			</TableCell>
 		</TableRow>

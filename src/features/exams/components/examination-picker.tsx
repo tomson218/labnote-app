@@ -1,25 +1,33 @@
 import type { Examination } from '@prisma/client'
 import { ExaminationOption } from '@/features/exams/components/examination-option'
+import { toggleId } from '@/features/exams/lib/selection'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 
 type ExaminationPickerProps = {
 	legend: string
 	emptyText: string
 	examinations: ExaminationListItem[]
-	/** Form field name; every checked box sends one examination id. */
+	/** Prefix for the checkbox ids. */
 	name: string
-	defaultSelectedIds?: Examination['id'][]
+	selectedIds: Examination['id'][]
+	onSelectedIdsChange: (ids: Examination['id'][]) => void
 }
 
-/** Checkboxes for the user's examinations, read with `FormData.getAll(name)`. */
+/** Checkboxes for the user's examinations; use it with react-hook-form's `<Controller>`. */
 export function ExaminationPicker({
 	legend,
 	emptyText,
 	examinations,
 	name,
-	defaultSelectedIds = [],
+	selectedIds,
+	onSelectedIdsChange,
 }: ExaminationPickerProps) {
 	const isEmpty = examinations.length === 0
+
+	function handleCheckedChange(id: Examination['id'], isChecked: boolean) {
+		onSelectedIdsChange(toggleId(selectedIds, id, isChecked))
+	}
+
 	return (
 		<fieldset className="flex flex-col gap-3">
 			<legend className="section-title mb-2">{legend}</legend>
@@ -30,7 +38,8 @@ export function ExaminationPicker({
 						key={examination.id}
 						examination={examination}
 						name={name}
-						defaultChecked={defaultSelectedIds.includes(examination.id)}
+						checked={selectedIds.includes(examination.id)}
+						onCheckedChange={(isChecked) => handleCheckedChange(examination.id, isChecked)}
 					/>
 				))}
 			</ul>

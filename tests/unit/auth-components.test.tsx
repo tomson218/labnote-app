@@ -33,11 +33,13 @@ describe('safeRedirect', () => {
 })
 
 describe('<SignInForm />', () => {
-	it('checks the e-mail before calling the server', async () => {
+	it('shows each field problem under its field before calling the server', async () => {
 		await renderWithProviders(<SignInForm redirectTo="/" />)
 		fillIn('E-mail', 'not-an-email')
 		fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-		expect(await screen.findByRole('alert')).toHaveTextContent('Enter a valid e-mail address.')
+		expect(await screen.findByText('Enter a valid e-mail address.')).toHaveRole('alert')
+		expect(screen.getByText('The password needs at least 8 characters.')).toHaveRole('alert')
+		expect(screen.getByLabelText('E-mail')).toHaveAttribute('aria-invalid', 'true')
 		expect(signInEmail).not.toHaveBeenCalled()
 	})
 

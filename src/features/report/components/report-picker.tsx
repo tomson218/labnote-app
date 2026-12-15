@@ -1,11 +1,11 @@
 import { useNavigate } from '@tanstack/react-router'
-import type { FormEvent } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Button } from '@/shared/ui/button'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { VisitSelect } from '@/features/report/components/visit-select'
-import { readReportForm } from '@/features/report/lib/report-selection'
+import { reportFormDefaults, toReportSearch, type ReportFormValues } from '@/features/report/lib/report-selection'
 import type { ReportSearch } from '@/features/report/schemas/report-search-schema'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 
@@ -18,22 +18,29 @@ type ReportPickerProps = {
 export function ReportPicker({ examinations, visits, search }: ReportPickerProps) {
 	const { text } = useTranslation()
 	const navigate = useNavigate()
+	const { register, control, handleSubmit } = useForm({ defaultValues: reportFormDefaults(search) })
 
-	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault()
-		await navigate({ to: '/report', search: readReportForm(new FormData(event.currentTarget)) })
+	async function showReport(values: ReportFormValues) {
+		await navigate({ to: '/report', search: toReportSearch(values) })
 	}
 
 	return (
-		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit}>
-			<ExaminationPicker
-				legend={text.report.pickExaminations}
-				emptyText={text.visits.noExaminations}
-				examinations={examinations}
+		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit(showReport)}>
+			<Controller
+				control={control}
 				name="ids"
-				defaultSelectedIds={search.ids}
+				render={({ field }) => (
+					<ExaminationPicker
+						legend={text.report.pickExaminations}
+						emptyText={text.visits.noExaminations}
+						examinations={examinations}
+						name="ids"
+						selectedIds={field.value}
+						onSelectedIdsChange={field.onChange}
+					/>
+				)}
 			/>
-			<VisitSelect visits={visits} defaultVisitId={search.visit} />
+			<VisitSelect visits={visits} registration={register('visit')} />
 			<footer className="actions justify-end">
 				<Button type="submit" variant="secondary">
 					{text.report.show}
