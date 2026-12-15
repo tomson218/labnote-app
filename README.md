@@ -17,21 +17,26 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 
 ## Screenshots
 
-Dummy data for a demo patient, taken from the production build with `pnpm screenshots`.
+Dummy data for a demo patient, taken from the production build with `pnpm screenshots`, in the order you would use the app: create an account, sign in, then add and follow results.
 
-| Overview                                                                                             | Trends                                                                             |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![Overview: stats and recent examinations](docs/screenshots/02-overview.png)                         | ![Trends: values that need attention](docs/screenshots/05-trends.png)              |
-| **Glucose trend with a projection**                                                                  | **Result detail with reference ranges**                                            |
-| ![Glucose chart with reference band and projected next value](docs/screenshots/06-trend-glucose.png) | ![Blood count with range meters and flags](docs/screenshots/04-result-detail.png)  |
-| **Report for the doctor (print / PDF)**                                                              | **Doctor visits**                                                                  |
-| ![Printable report with visit notes](docs/screenshots/08-report.png)                                 | ![Upcoming and past visits](docs/screenshots/07-visits.png)                        |
-| **Import from report text**                                                                          | **Form validation**                                                                |
-| ![Parsed values ready to save](docs/screenshots/09-import.png)                                       | ![Visit form showing a field error](docs/screenshots/10-visit-form-validation.png) |
-| **Results**                                                                                          | **Polish**                                                                         |
-| ![All examinations](docs/screenshots/03-results.png)                                                 | ![Overview in Polish](docs/screenshots/11-overview-polish.png)                     |
-
-![Sign-in page](docs/screenshots/01-login.png)
+|                                                                                                                               |                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **1. Create an account**                                                                                                      | **2. Sign in**                                                                                                |
+| ![Registration form filled in](docs/screenshots/01-register.png)                                                              | ![Sign-in form filled in](docs/screenshots/02-login.png)                                                      |
+| **3. Overview**                                                                                                               | **4. All results**                                                                                            |
+| ![Overview: stats and recent examinations](docs/screenshots/03-overview.png)                                                  | ![All examinations with out-of-range counts](docs/screenshots/04-results.png)                                 |
+| **5. Result with % beyond the norm**                                                                                          | **6. Add a result (numbers only)**                                                                            |
+| ![Blood count with range meters, flags and how far each value is beyond its norm](docs/screenshots/05-result-detail.png)      | ![Result form where the value field accepted only the number 104,5](docs/screenshots/06-add-result.png)       |
+| **7. Import from a photo (OCR)**                                                                                              | **8. Trends**                                                                                                 |
+| ![Values read from a photo of a printed report, ready to check and save](docs/screenshots/07-import-photo.png)                | ![Trends: values that need attention](docs/screenshots/08-trends.png)                                         |
+| **9. Glucose trend with a projection**                                                                                        | **10. Doctor visits**                                                                                         |
+| ![Glucose chart with reference band and projected next value](docs/screenshots/09-trend-glucose.png)                          | ![Upcoming and past visits](docs/screenshots/10-visits.png)                                                   |
+| **11. Visit: type of doctor and doctor**                                                                                      | **12. Form validation**                                                                                       |
+| ![Visit form with the type of doctor picked from a list and a doctor from earlier visits](docs/screenshots/11-visit-form.png) | ![Visit form showing a field error](docs/screenshots/12-visit-form-validation.png)                            |
+| **13. Report for a visit (print / PDF)**                                                                                      | **14. Report: one examination over time**                                                                     |
+| ![Printable report with visit notes](docs/screenshots/13-report-visit.png)                                                    | ![Report comparing four glucose results side by side with the change](docs/screenshots/14-report-compare.png) |
+| **15. Polish**                                                                                                                |                                                                                                               |
+| ![Overview in Polish](docs/screenshots/15-overview-polish.png)                                                                |                                                                                                               |
 
 ## Quick start
 
