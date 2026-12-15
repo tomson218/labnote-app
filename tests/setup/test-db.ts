@@ -2,10 +2,13 @@ import { execFileSync } from 'node:child_process'
 
 const PRISMA_CLI = 'node_modules/prisma/build/index.js'
 
+// Local docker test database: no password and bound to 127.0.0.1, so this is not a secret.
+const LOCAL_TEST_DATABASE_URL = 'mongodb://localhost:27018/labnote_test?replicaSet=rs0&directConnection=true'
+
 /** Second MongoDB (docker compose service `mongo-test`, port 27018). Never the dev database. */
 export function testDatabaseUrl(database: string) {
-	const base =
-		process.env.DATABASE_URL_TEST ?? 'mongodb://localhost:27018/labnote_test?replicaSet=rs0&directConnection=true'
+	// `||`, not `??`: an unset CI secret arrives as an empty string.
+	const base = process.env.DATABASE_URL_TEST || LOCAL_TEST_DATABASE_URL
 	const url = new URL(base)
 	url.pathname = `/${database}`
 	return url.toString()

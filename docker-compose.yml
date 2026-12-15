@@ -1,6 +1,8 @@
 # Local stack. Prisma + MongoDB needs a replica set (transactions), so each Mongo runs as a single-node rs.
-#   npm run db:up            -> dev db (27017) + test db (27018)
-#   docker compose up app    -> production build of the app on :3000
+#   pnpm db:up                                -> dev db (27017) + test db (27018), only on 127.0.0.1
+#   cp .env.docker.example .env.docker        -> fill in the secrets once (the file is git-ignored)
+#   docker compose --profile app up app       -> production build of the app on :3000
+# No secrets live in this file: the app reads them from .env.docker.
 x-mongo: &mongo
   image: mongo:8
   command: ['--replSet', 'rs0', '--bind_ip_all']
@@ -20,20 +22,21 @@ x-mongo: &mongo
 services:
   mongo:
     <<: *mongo
-    ports: ['27017:27017']
+    ports: ['127.0.0.1:27017:27017']
     volumes: ['mongo-data:/data/db']
 
   mongo-test:
     <<: *mongo
-    ports: ['27018:27017']
+    ports: ['127.0.0.1:27018:27017']
     tmpfs: ['/data/db']
 
   app:
     build: .
     profiles: ['app']
-    ports: ['3000:3000']
-    environment:
-      DATABASE_URL: mongodb://mongo:27017/labnote?replicaSet=rs0&directConnection=true
+    ports: ['127.0.0.1:3000:3000']
+    env_file:
+      - path: .env.docker
+        required: true
     depends_on:
       mongo:
         condition: service_healthy

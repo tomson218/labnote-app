@@ -9,9 +9,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# No connection strings or keys in this file. Optional repository secrets:
+#   DATABASE_URL_TEST - another test MongoDB; when unset the tests use the docker `mongo-test` service.
+# BETTER_AUTH_SECRET for e2e is generated fresh in every run, so nothing has to be stored.
 env:
   NODE_VERSION: 24
-  DATABASE_URL_TEST: mongodb://localhost:27018/labnote_test?replicaSet=rs0&directConnection=true
 
 jobs:
   quality:
@@ -45,6 +47,8 @@ jobs:
       - run: docker compose up -d mongo-test --wait
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:integration
+        env:
+          DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_TEST }}
 
   e2e:
     name: E2E (Playwright)
@@ -59,7 +63,14 @@ jobs:
       - run: docker compose up -d mongo-test --wait
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Generate a throwaway auth secret
+        run: |
+          secret="$(openssl rand -base64 32)"
+          echo "::add-mask::$secret"
+          echo "BETTER_AUTH_SECRET=$secret" >> "$GITHUB_ENV"
       - run: pnpm test:e2e
+        env:
+          DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_TEST }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
