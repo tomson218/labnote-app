@@ -1,4 +1,6 @@
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
+
+const PRISMA_CLI = 'node_modules/prisma/build/index.js'
 
 /** Second MongoDB (docker compose service `mongo-test`, port 27018). Never the dev database. */
 export function testDatabaseUrl(database: string) {
@@ -18,7 +20,8 @@ export function assertTestDatabase(url: string) {
 /** Creates collections + indexes (Mongo has no migrations; `db push` syncs the schema). */
 export function pushSchema(url: string) {
 	assertTestDatabase(url)
-	execSync('pnpm exec prisma db push --skip-generate', {
+	// Calls the Prisma CLI through Node directly, so it works inside Vitest and Playwright workers too.
+	execFileSync(process.execPath, [PRISMA_CLI, 'db', 'push', '--skip-generate', '--accept-data-loss'], {
 		stdio: 'inherit',
 		env: { ...process.env, DATABASE_URL: url },
 	})

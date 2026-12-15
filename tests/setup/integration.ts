@@ -8,9 +8,13 @@ process.env.DATABASE_URL = url
 
 const { db } = await import('@/lib/db')
 
+/** Every test starts from an empty database. Children are removed before their parents. */
 beforeEach(async () => {
 	await db.examination.deleteMany()
 	await db.examType.deleteMany()
+	await db.session.deleteMany()
+	await db.account.deleteMany()
+	await db.user.deleteMany()
 })
 
 afterAll(async () => {
