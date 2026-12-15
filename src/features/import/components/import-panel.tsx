@@ -1,0 +1,64 @@
+import { ScanText } from 'lucide-react'
+import type { ChangeEvent } from 'react'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
+import { Textarea } from '@/shared/ui/textarea'
+import { acceptedFileTypes } from '@/features/import/lib/file-importers'
+import { useTranslation } from '@/features/language/hooks/use-translation'
+import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
+
+type ImportPanelProps = {
+	reportText: string
+	errorMessage: string | null
+	onReportTextChange: (reportText: string) => void
+	onFileChange: (file: File) => void
+	onRead: () => void
+}
+
+const sampleReport = `Hemoglobina 13,4 g/dl 12,0 - 16,0
+Leukocyty 11,2 tys/µl 4,0 - 10,0
+Płytki krwi 250 tys/µl 150 - 400`
+
+export function ImportPanel({ reportText, errorMessage, onReportTextChange, onFileChange, onRead }: ImportPanelProps) {
+	const { text } = useTranslation()
+	const canRead = reportText.trim().length > 0
+
+	function handleFileInput({ target }: ChangeEvent<HTMLInputElement>) {
+		const [file] = target.files ?? []
+		if (file) onFileChange(file)
+	}
+
+	return (
+		<section className="form-grid surface-pad">
+			<InteractiveFieldset>
+				<p className="field sm:col-span-2">
+					<Label htmlFor="report">{text.importPage.reportText}</Label>
+					<Textarea
+						id="report"
+						rows={8}
+						value={reportText}
+						placeholder={sampleReport}
+						onChange={({ target }) => onReportTextChange(target.value)}
+						className="font-mono text-sm"
+					/>
+				</p>
+				<p className="field">
+					<Label htmlFor="file">{text.importPage.chooseFile}</Label>
+					<Input id="file" type="file" accept={acceptedFileTypes} onChange={handleFileInput} />
+					<small className="field-hint">{text.importPage.fileHint}</small>
+				</p>
+				<footer className="actions items-end justify-end">
+					<Button type="button" onClick={onRead} disabled={!canRead}>
+						<ScanText /> {text.importPage.read}
+					</Button>
+				</footer>
+				{errorMessage && (
+					<p role="alert" className="field-error sm:col-span-2">
+						{errorMessage}
+					</p>
+				)}
+			</InteractiveFieldset>
+		</section>
+	)
+}

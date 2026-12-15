@@ -1,0 +1,24 @@
+# Dependencies allowed to run install scripts (Prisma downloads its engine).
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@tanstack/react-router': false
+  '@tanstack/react-start': false
+  esbuild: true
+  prisma: true
+minimumReleaseAgeExclude:
+  - '@types/react@19.3.4'
+  - '@typescript-eslint/eslint-plugin@8.76.0'
+  - '@typescript-eslint/parser@8.76.0'
+  - '@typescript-eslint/project-service@8.76.0'
+  - '@typescript-eslint/scope-manager@8.76.0'
+  - '@typescript-eslint/tsconfig-utils@8.76.0'
+  - '@typescript-eslint/type-utils@8.76.0'
+  - '@typescript-eslint/types@8.76.0'
+  - '@typescript-eslint/typescript-estree@8.76.0'
+  - '@typescript-eslint/utils@8.76.0'
+  - '@typescript-eslint/visitor-keys@8.76.0'
+  - lucide-react@1.92.0
+  - tw-animate-css@1.5.0
+  - typescript-eslint@8.76.0
+  - '@anthropic-ai/sdk@1.21.0'
