@@ -9,10 +9,10 @@ process.env.DATABASE_URL = url
 const { db } = await import('@/lib/db')
 
 beforeEach(async () => {
-  await db.examination.deleteMany()
-  await db.examType.deleteMany()
+	await db.examination.deleteMany()
+	await db.examType.deleteMany()
 })
 
 afterAll(async () => {
-  await db.$disconnect()
+	await db.$disconnect()
 })

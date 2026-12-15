@@ -1,8 +1,8 @@
 # Testing
 
-| Layer       | Command                    | Where                | DB                                   |
-| ----------- | -------------------------- | -------------------- | ------------------------------------ |
-| Unit        | `pnpm test`                 | `tests/unit/`        | none (jsdom)                         |
+| Layer       | Command                 | Where                | DB                                   |
+| ----------- | ----------------------- | -------------------- | ------------------------------------ |
+| Unit        | `pnpm test`             | `tests/unit/`        | none (jsdom)                         |
 | Integration | `pnpm test:integration` | `tests/integration/` | `mongo-test` :27018 / `labnote_test` |
 | E2E         | `pnpm test:e2e`         | `tests/e2e/`         | `mongo-test` :27018 / `labnote_e2e`  |
 

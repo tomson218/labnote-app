@@ -5,8 +5,8 @@ import { seedCatalog } from '../src/features/exams/seed-catalog.ts'
 const prisma = new PrismaClient()
 
 try {
-  const count = await seedCatalog(prisma)
-  console.log(`Seeded ${count} exam types.`)
+	const count = await seedCatalog(prisma)
+	console.log(`Seeded ${count} exam types.`)
 } finally {
-  await prisma.$disconnect()
+	await prisma.$disconnect()
 }
