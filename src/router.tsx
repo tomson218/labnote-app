@@ -9,7 +9,7 @@ export function getRouter() {
 	const queryClient = createQueryClient()
 	const router = createRouter({
 		routeTree,
-		context: { queryClient },
+		context: { queryClient, user: null },
 		scrollRestoration: true,
 		defaultPreload: 'intent',
 		defaultErrorComponent: RouteError,

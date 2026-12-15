@@ -6,7 +6,8 @@
 		"tailwindcss",
 		"tw-animate-css",
 		"@fontsource-variable/inter",
-		"@fontsource/cormorant-garamond"
+		"@fontsource/cormorant-garamond",
+		"@better-auth/prisma-adapter"
 	],
 	"ignoreIssues": {
 		"src/components/ui/**": ["exports"]

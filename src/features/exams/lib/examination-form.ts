@@ -1,5 +1,4 @@
 import type { ExamSource, ParameterDef } from '@prisma/client'
-import type { z } from 'zod'
 import { resultsFromDrafts, type ResultDraft } from '@/features/exams/lib/drafts'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 
@@ -24,11 +23,6 @@ export function buildExaminationInput({ form, examTypeId, source, drafts }: Form
 		source,
 		results: resultsFromDrafts(drafts),
 	}
-}
-
-export function firstIssueMessage({ issues }: z.ZodError) {
-	const [firstIssue] = issues
-	return firstIssue?.message ?? 'invalidForm'
 }
 
 export function parametersOf(examTypes: ExamTypeWithParameters[], examTypeId: string): ParameterDef[] {
