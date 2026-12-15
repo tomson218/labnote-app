@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findImporter } from '@/features/import/parsers'
+import { findImporter } from '@/features/import/lib/file-importers'
 import { parseDecimal } from '@/lib/format'
 
 describe('findImporter', () => {
@@ -14,7 +14,7 @@ describe('findImporter', () => {
 		const file = new File([new Uint8Array([1])], 'scan.jpg', { type: 'image/jpeg' })
 		const importer = findImporter(file)
 		expect(importer?.source).toBe('IMAGE')
-		await expect(importer?.extractText(file)).rejects.toThrow(/not available yet/)
+		await expect(importer?.extractText(file)).rejects.toThrow('ocrNotAvailable')
 	})
 
 	it('returns null for unsupported files', () => {

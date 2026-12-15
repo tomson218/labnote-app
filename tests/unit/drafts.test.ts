@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { draftsFromParameters, draftsWithResults, resultsFromDrafts } from '@/features/exams/drafts'
+import { draftsFromParameters, draftsWithResults, resultsFromDrafts } from '@/features/exams/lib/drafts'
 
 const parameters = [
 	{ key: 'HGB', name: 'Hemoglobina', unit: 'g/dl', refLow: 12, refHigh: 16, aliases: [] },
@@ -24,8 +24,8 @@ describe('drafts', () => {
 	})
 
 	it('converts drafts back to results, skipping empty values and accepting commas', () => {
-		const drafts = draftsFromParameters(parameters)
-		drafts[0] = { ...drafts[0]!, value: '13,4' }
+		const [hemoglobin, platelets] = draftsFromParameters(parameters)
+		const drafts = [{ ...hemoglobin!, value: '13,4' }, platelets!]
 		expect(resultsFromDrafts(drafts)).toEqual([
 			{ key: 'HGB', name: 'Hemoglobina', unit: 'g/dl', value: 13.4, refLow: 12, refHigh: 16 },
 		])

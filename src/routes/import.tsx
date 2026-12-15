@@ -1,112 +1,95 @@
 import type { ResultValue } from '@prisma/client'
 import { createFileRoute } from '@tanstack/react-router'
-import { ScanText } from 'lucide-react'
-import { useState, type ChangeEvent } from 'react'
-import { ExaminationForm } from '@/components/exam/examination-form'
+import { useState } from 'react'
 import { PageHeader } from '@/components/page-header'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { fetchExamTypes } from '@/features/exams/server'
-import { acceptedFileTypes, findImporter } from '@/features/import/parsers'
-import { detectExamType } from '@/features/import/parsers/text'
+import { ExaminationForm } from '@/features/exams/components/examination-form'
+import { fetchExamTypes } from '@/features/exams/server/exam-type-functions'
+import { ImportPanel } from '@/features/import/components/import-panel'
+import { detectExamType } from '@/features/import/lib/detect-exam-type'
+import { OCR_NOT_AVAILABLE, findImporter } from '@/features/import/lib/file-importers'
 
 export const Route = createFileRoute('/import')({
 	loader: () => fetchExamTypes(),
 	component: ImportPage,
 })
 
-type Detection = { run: number; examTypeId: string; results: ResultValue[] }
+type Detection = { attempt: number; examTypeId: string; results: ResultValue[] }
 
-const sample = `Hemoglobina 13,4 g/dl 12,0 - 16,0
-Leukocyty 11,2 tys/µl 4,0 - 10,0
-Płytki krwi 250 tys/µl 150 - 400`
+const errorMessages: Record<string, string> = {
+	[OCR_NOT_AVAILABLE]: 'Reading photos is not available yet — paste the text instead.',
+	unsupportedFile: 'This file type is not supported.',
+	nothingFound: 'No known parameters found. Each line should start with a parameter name.',
+	readFailed: 'Could not read the file.',
+}
+
+function errorCodeOf(error: unknown) {
+	if (error instanceof Error) return error.message
+	return 'readFailed'
+}
+
+function messageFor(errorCode: string | null) {
+	if (!errorCode) return null
+	return errorMessages[errorCode] ?? errorCode
+}
 
 function ImportPage() {
 	const examTypes = Route.useLoaderData()
 	const [text, setText] = useState('')
-	const [error, setError] = useState<string | null>(null)
+	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [detection, setDetection] = useState<Detection | null>(null)
-	const canRead = text.trim() !== ''
 
-	async function handleFile(event: ChangeEvent<HTMLInputElement>) {
-		const file = event.target.files?.[0]
-		if (!file) return
+	async function handleFile(file: File) {
 		const importer = findImporter(file)
 		if (!importer) {
-			setError(`Unsupported file: ${file.name}`)
+			setErrorCode('unsupportedFile')
 			return
 		}
 		try {
 			setText(await importer.extractText(file))
-			setError(null)
-		} catch (cause) {
-			setError(cause instanceof Error ? cause.message : 'Could not read the file.')
+			setErrorCode(null)
+		} catch (error) {
+			setErrorCode(errorCodeOf(error))
 		}
 	}
 
-	function readResults() {
+	function handleRead() {
 		const found = detectExamType(text, examTypes)
 		if (!found) {
 			setDetection(null)
-			setError('No known parameters found. Each line should start with a parameter name.')
+			setErrorCode('nothingFound')
 			return
 		}
-		setError(null)
+		setErrorCode(null)
 		setDetection((previous) => ({
-			run: (previous?.run ?? 0) + 1,
+			attempt: (previous?.attempt ?? 0) + 1,
 			examTypeId: found.examType.id,
 			results: found.results,
 		}))
 	}
 
 	return (
-		<div className="page">
+		<article className="page">
 			<PageHeader
 				eyebrow="Import"
 				title="From a file"
 				description="Upload a .txt export or paste the text of your lab report. We recognise the parameters, you check them, then save."
 			/>
-
-			<section className="form-grid surface-pad">
-				<div className="field sm:col-span-2">
-					<Label htmlFor="report">Report text</Label>
-					<Textarea
-						id="report"
-						rows={8}
-						value={text}
-						placeholder={sample}
-						onChange={(event) => setText(event.target.value)}
-						className="font-mono text-sm"
-					/>
-				</div>
-				<div className="field">
-					<Label htmlFor="file">…or choose a file</Label>
-					<Input id="file" type="file" accept={acceptedFileTypes} onChange={handleFile} />
-					<p className="field-hint">Text files today. Photos and scans (OCR) are coming.</p>
-				</div>
-				<div className="actions items-end justify-end">
-					<Button type="button" onClick={readResults} disabled={!canRead}>
-						<ScanText /> Read results
-					</Button>
-				</div>
-				{error && (
-					<p role="alert" className="field-error sm:col-span-2">
-						{error}
-					</p>
-				)}
-			</section>
-
+			<ImportPanel
+				text={text}
+				errorMessage={messageFor(errorCode)}
+				onTextChange={setText}
+				onFileChange={handleFile}
+				onRead={handleRead}
+			/>
 			{detection && (
 				<ExaminationForm
-					key={detection.run}
+					key={detection.attempt}
 					examTypes={examTypes}
 					source="TEXT"
 					defaultExamTypeId={detection.examTypeId}
 					knownResults={detection.results}
 				/>
 			)}
-		</div>
+		</article>
 	)
 }

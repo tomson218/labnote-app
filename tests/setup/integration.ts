@@ -1,6 +1,6 @@
 // Runs in the test worker before any test file imports `@/lib/db`.
 import { afterAll, beforeEach } from 'vitest'
-import { assertTestDatabase, testDatabaseUrl } from './test-db'
+import { assertTestDatabase, testDatabaseUrl } from '@tests/setup/test-db'
 
 const url = testDatabaseUrl('labnote_test')
 assertTestDatabase(url)

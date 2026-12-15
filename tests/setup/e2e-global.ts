@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client'
-import { seedCatalog } from '../../src/features/exams/seed-catalog'
-import { pushSchema, testDatabaseUrl } from './test-db'
+import { seedCatalog } from '@/features/exams/lib/seed-catalog'
+import { pushSchema, testDatabaseUrl } from '@tests/setup/test-db'
 
 /** Fresh e2e database: schema pushed, data wiped, catalogue seeded. */
 export default async function setup() {

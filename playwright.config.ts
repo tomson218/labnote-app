@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { testDatabaseUrl } from './tests/setup/test-db'
+import { testDatabaseUrl } from '@tests/setup/test-db'
 
 export default defineConfig({
 	testDir: 'tests/e2e',

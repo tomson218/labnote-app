@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { ResultsTable } from '@/components/exam/results-table'
+import { ResultsTable } from '@/features/exams/components/results-table'
 
 describe('<ResultsTable />', () => {
 	it('shows each value with its status flag', () => {

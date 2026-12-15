@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { countOutOfRange, flagFor, formatRange, meterBounds } from '@/features/exams/flags'
+import { countOutOfRange, flagFor, isOutOfRange } from '@/features/exams/lib/flags'
+import { formatRange, hasRange, meterBounds } from '@/features/exams/lib/range'
 
 describe('flagFor', () => {
 	it.each([
@@ -15,14 +16,19 @@ describe('flagFor', () => {
 	})
 })
 
-describe('countOutOfRange', () => {
-	it('counts only low and high values', () => {
-		const results = [
-			{ value: 1, refLow: 2, refHigh: 3 },
-			{ value: 2.5, refLow: 2, refHigh: 3 },
-			{ value: 9, refLow: null, refHigh: null },
-			{ value: 4, refLow: 2, refHigh: 3 },
-		]
+describe('isOutOfRange / countOutOfRange', () => {
+	const results = [
+		{ value: 1, refLow: 2, refHigh: 3 },
+		{ value: 2.5, refLow: 2, refHigh: 3 },
+		{ value: 9, refLow: null, refHigh: null },
+		{ value: 4, refLow: 2, refHigh: 3 },
+	]
+
+	it('treats only low and high values as out of range', () => {
+		expect(results.map(isOutOfRange)).toEqual([true, false, false, true])
+	})
+
+	it('counts out-of-range values', () => {
 		expect(countOutOfRange(results)).toBe(2)
 	})
 })
@@ -36,15 +42,22 @@ describe('formatRange', () => {
 	})
 })
 
-describe('meterBounds', () => {
-	it('returns null without a reference range', () => {
-		expect(meterBounds({ value: 1, refLow: null, refHigh: null })).toBeNull()
+describe('hasRange', () => {
+	it('is false only when both limits are missing', () => {
+		expect(hasRange({ refLow: null, refHigh: null })).toBe(false)
+		expect(hasRange({ refLow: 1, refHigh: null })).toBe(true)
 	})
+})
 
+describe('meterBounds', () => {
 	it('keeps the value inside min/max even when far out of range', () => {
 		const bounds = meterBounds({ value: 100, refLow: 12, refHigh: 16 })
 		expect(bounds).toMatchObject({ low: 12, high: 16, optimum: 14 })
-		expect(bounds?.max).toBeGreaterThanOrEqual(100)
-		expect(bounds?.min).toBeGreaterThanOrEqual(0)
+		expect(bounds.max).toBeGreaterThanOrEqual(100)
+		expect(bounds.min).toBeGreaterThanOrEqual(0)
+	})
+
+	it('builds a range from a single upper limit', () => {
+		expect(meterBounds({ value: 3, refLow: null, refHigh: 5 })).toMatchObject({ low: 0, high: 5 })
 	})
 })

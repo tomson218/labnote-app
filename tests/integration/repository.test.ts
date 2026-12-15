@@ -1,16 +1,16 @@
 // Runs against the second MongoDB (mongo-test). See tests/setup/integration.ts.
 import { describe, expect, it } from 'vitest'
-import { examCatalog } from '@/features/exams/catalog'
+import { examCatalog } from '@/features/exams/lib/catalog'
 import {
 	createExamination,
 	deleteExamination,
 	getExamination,
 	listExaminations,
-	listExamTypes,
-} from '@/features/exams/repository'
-import { examinationInputSchema } from '@/features/exams/schema'
-import { seedCatalog } from '@/features/exams/seed-catalog'
-import type { ExaminationInput } from '@/features/exams/types'
+} from '@/features/exams/data/examination-repository'
+import { listExamTypes } from '@/features/exams/data/exam-type-repository'
+import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
+import { seedCatalog } from '@/features/exams/lib/seed-catalog'
+import type { ExaminationInput } from '@/features/exams/types/exam-types'
 import { db } from '@/lib/db'
 
 async function seededTypes() {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { examCatalog } from '@/features/exams/catalog'
-import { detectExamType, parseLabText } from '@/features/import/parsers/text'
+import { examCatalog } from '@/features/exams/lib/catalog'
+import { detectExamType } from '@/features/import/lib/detect-exam-type'
+import { parseLabText } from '@/features/import/lib/text-parser'
 
 const catalogEntry = (code: string) => {
 	const entry = examCatalog.find((item) => item.code === code)

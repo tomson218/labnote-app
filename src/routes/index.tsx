@@ -1,24 +1,25 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { FileUp, Plus } from 'lucide-react'
 import { EmptyState } from '@/components/empty-state'
-import { ExaminationList } from '@/components/exam/examination-list'
 import { Button } from '@/components/ui/button'
-import { countOutOfRange } from '@/features/exams/flags'
-import { fetchExaminations } from '@/features/exams/server'
+import { ExaminationList } from '@/features/exams/components/examination-list'
+import { OverviewStats } from '@/features/exams/components/overview-stats'
+import { fetchExaminations } from '@/features/exams/server/examination-functions'
+
+const RECENT_COUNT = 5
 
 export const Route = createFileRoute('/')({
 	loader: () => fetchExaminations({ data: {} }),
-	component: Overview,
+	component: OverviewPage,
 })
 
-function Overview() {
+function OverviewPage() {
 	const examinations = Route.useLoaderData()
-	const recent = examinations.slice(0, 5)
-	const flagged = examinations.reduce((sum, exam) => sum + countOutOfRange(exam.results), 0)
+	const recentExaminations = examinations.slice(0, RECENT_COUNT)
 	const isEmpty = examinations.length === 0
 
 	return (
-		<div className="page">
+		<article className="page">
 			<section className="hero">
 				<p className="eyebrow">Your lab notebook</p>
 				<h1 className="page-title mt-3 max-w-2xl">
@@ -28,7 +29,7 @@ function Overview() {
 					Keep your blood work and other examinations, compare them with reference ranges and see what changed
 					over time.
 				</p>
-				<div className="actions mt-8">
+				<nav className="actions mt-8" aria-label="Quick actions">
 					<Button asChild size="lg">
 						<Link to="/results/new">
 							<Plus /> Add result
@@ -39,23 +40,10 @@ function Overview() {
 							<FileUp /> Import from file
 						</Link>
 					</Button>
-				</div>
+				</nav>
 			</section>
 
-			<section className="card-grid" aria-label="Summary">
-				<article className="stat">
-					<span className="stat-value">{examinations.length}</span>
-					<span className="stat-label">Examinations</span>
-				</article>
-				<article className="stat">
-					<span className="stat-value text-flag-high">{flagged}</span>
-					<span className="stat-label">Values out of range</span>
-				</article>
-				<article className="stat">
-					<span className="stat-value">{new Set(examinations.map((e) => e.examType.id)).size}</span>
-					<span className="stat-label">Kinds of tests</span>
-				</article>
-			</section>
+			<OverviewStats examinations={examinations} />
 
 			<section className="flex flex-col gap-4">
 				<h2 className="section-title">Recent</h2>
@@ -65,9 +53,9 @@ function Overview() {
 						description="Add your first examination by hand or import it from a text file."
 					/>
 				) : (
-					<ExaminationList examinations={recent} />
+					<ExaminationList examinations={recentExaminations} />
 				)}
 			</section>
-		</div>
+		</article>
 	)
 }

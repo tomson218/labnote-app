@@ -1,13 +1,10 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { AppFooter } from '@/components/layout/app-footer'
+import { AppHeader } from '@/components/layout/app-header'
 import appCss from '@/styles/app.css?url'
 
-const navigation = [
-	{ to: '/', label: 'Overview' },
-	{ to: '/results', label: 'Results' },
-	{ to: '/import', label: 'Import' },
-	{ to: '/catalog', label: 'Catalogue' },
-] as const
+type RootDocumentProps = { children: ReactNode }
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -23,7 +20,7 @@ export const Route = createRootRoute({
 	component: RootLayout,
 })
 
-function RootDocument({ children }: { children: ReactNode }) {
+function RootDocument({ children }: RootDocumentProps) {
 	return (
 		<html lang="en" className="dark">
 			<head>
@@ -40,28 +37,11 @@ function RootDocument({ children }: { children: ReactNode }) {
 function RootLayout() {
 	return (
 		<div className="app-shell">
-			<header className="app-header">
-				<Link to="/" className="brand">
-					labnote<span className="brand-dot">.</span>
-				</Link>
-				<nav aria-label="Main">
-					<ul className="flex gap-1">
-						{navigation.map((item) => (
-							<li key={item.to}>
-								<Link to={item.to} className="nav-link" activeOptions={{ exact: item.to === '/' }}>
-									{item.label}
-								</Link>
-							</li>
-						))}
-					</ul>
-				</nav>
-			</header>
+			<AppHeader />
 			<main className="flex-1">
 				<Outlet />
 			</main>
-			<footer className="py-8 text-xs text-muted-foreground">
-				Stored only in your local database. Not medical advice — talk to your doctor about results.
-			</footer>
+			<AppFooter />
 		</div>
 	)
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { examinationInputSchema } from '@/features/exams/schema'
+import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
 
 const valid = {
 	examTypeId: '65a1b2c3d4e5f60718293a4b',

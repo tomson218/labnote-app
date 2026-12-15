@@ -136,6 +136,10 @@
 		@apply bg-secondary text-foreground;
 	}
 
+	.app-footer {
+		@apply py-8 text-xs text-muted-foreground;
+	}
+
 	.page {
 		@apply flex flex-col gap-8 pb-16;
 	}

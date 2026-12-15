@@ -1,6 +1,6 @@
-// Seeds the exam catalogue. Run with `npm run db:seed` (Node strips the TS types natively).
+// Seeds the exam catalogue. Run with `pnpm db:seed`.
 import { PrismaClient } from '@prisma/client'
-import { seedCatalog } from '../src/features/exams/seed-catalog.ts'
+import { seedCatalog } from '@/features/exams/lib/seed-catalog'
 
 const prisma = new PrismaClient()
 
