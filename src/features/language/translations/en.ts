@@ -189,6 +189,13 @@ export const en = {
 		printForVisit: 'Print for the doctor',
 		footer: 'Generated with Labnote from results entered by the patient. Values and reference ranges come from the original lab reports.',
 	},
+	explanation: {
+		title: 'Explain with AI',
+		explain: 'Explain my results',
+		thinking: 'Reading your results…',
+		disclaimer:
+			'Claude (Anthropic) explains the values in plain words. Your results are sent to the Claude API for this. It is not a doctor and not medical advice — talk to your doctor about your results.',
+	},
 	auth: {
 		account: 'Account',
 		name: 'Name',
@@ -229,6 +236,10 @@ export const en = {
 		unsupportedFile: 'This file type is not supported.',
 		nothingFound: 'No known parameters found. Each line should start with a parameter name.',
 		readFailed: 'Could not read the file.',
+		explanationDisabled: 'AI explanations are switched off on this server.',
+		explanationRefused: 'The AI could not explain these results. Please ask your doctor.',
+		explanationBusy: 'The AI is busy right now. Try again in a minute.',
+		explanationFailed: 'Could not get an explanation. Try again later.',
 		unexpected: 'Unexpected error.',
 	},
 }

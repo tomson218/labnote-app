@@ -202,6 +202,13 @@ export const pl: Translations = {
 		printForVisit: 'Drukuj dla lekarza',
 		footer: 'Wygenerowano w Labnote z wyników wpisanych przez pacjenta. Wartości i normy pochodzą z oryginalnych wyników laboratorium.',
 	},
+	explanation: {
+		title: 'Wyjaśnienie AI',
+		explain: 'Wyjaśnij moje wyniki',
+		thinking: 'Czytam Twoje wyniki…',
+		disclaimer:
+			'Claude (Anthropic) wyjaśnia wartości prostymi słowami. W tym celu Twoje wyniki są wysyłane do API Claude. To nie lekarz i nie porada medyczna — omów wyniki ze swoim lekarzem.',
+	},
 	auth: {
 		account: 'Konto',
 		name: 'Imię',
@@ -242,6 +249,10 @@ export const pl: Translations = {
 		unsupportedFile: 'Ten typ pliku nie jest obsługiwany.',
 		nothingFound: 'Nie znaleziono znanych parametrów. Każda linia powinna zaczynać się od nazwy parametru.',
 		readFailed: 'Nie udało się odczytać pliku.',
+		explanationDisabled: 'Wyjaśnienia AI są wyłączone na tym serwerze.',
+		explanationRefused: 'AI nie może wyjaśnić tych wyników. Zapytaj swojego lekarza.',
+		explanationBusy: 'AI jest teraz zajęte. Spróbuj ponownie za minutę.',
+		explanationFailed: 'Nie udało się uzyskać wyjaśnienia. Spróbuj później.',
 		unexpected: 'Nieoczekiwany błąd.',
 	},
 }

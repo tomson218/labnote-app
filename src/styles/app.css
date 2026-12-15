@@ -187,6 +187,10 @@
 		@apply flex break-inside-avoid flex-col gap-3;
 	}
 
+	.explanation-panel {
+		@apply flex flex-col gap-4 surface-pad;
+	}
+
 	.app-footer {
 		@apply py-8 text-xs text-muted-foreground;
 	}

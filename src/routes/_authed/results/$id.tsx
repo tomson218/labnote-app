@@ -7,10 +7,18 @@ import { DeleteExaminationButton } from '@/features/exams/components/delete-exam
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
 import { examinationQueryOptions } from '@/features/exams/api/examination-queries'
+import { ExplanationPanel } from '@/features/explanation/components/explanation-panel'
+import { fetchExplanationAvailability } from '@/features/explanation/server/explanation-functions'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export const Route = createFileRoute('/_authed/results/$id')({
-	loader: ({ context, params }) => context.queryClient.query(examinationQueryOptions(params.id)),
+	loader: async ({ context, params }) => {
+		const [, availability] = await Promise.all([
+			context.queryClient.query(examinationQueryOptions(params.id)),
+			fetchExplanationAvailability(),
+		])
+		return availability
+	},
 	component: ExaminationPage,
 })
 
@@ -19,6 +27,7 @@ function ExaminationPage() {
 	const { data: examination } = useSuspenseQuery(examinationQueryOptions(examinationId))
 	const { id, examType, results, notes } = examination
 	const { text } = useTranslation()
+	const { isEnabled: isExplanationEnabled } = Route.useLoaderData()
 
 	return (
 		<article className="page">
@@ -43,6 +52,8 @@ function ExaminationPage() {
 				<h2 className="section-title">{text.examination.results}</h2>
 				<ResultsTable results={results} />
 			</section>
+
+			{isExplanationEnabled && <ExplanationPanel examinationId={id} />}
 
 			{notes && (
 				<section className="surface-pad">
