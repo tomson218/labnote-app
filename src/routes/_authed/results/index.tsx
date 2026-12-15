@@ -9,8 +9,8 @@ import { Label } from '@/shared/ui/label'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ExaminationList } from '@/features/exams/components/examination-list'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
-import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
-import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
+import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
+import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })

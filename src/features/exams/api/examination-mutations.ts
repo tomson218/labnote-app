@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { examinationKeys } from '@/features/exams/queries/examination-queries'
+import { examinationKeys } from '@/features/exams/api/examination-queries'
 import { removeExamination, saveExamination } from '@/features/exams/server/examination-functions'
 import type { ExaminationPayload } from '@/features/exams/types/exam-types'
 

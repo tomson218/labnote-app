@@ -4,11 +4,11 @@ import { Plus } from 'lucide-react'
 import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
 import { Button } from '@/shared/ui/button'
-import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
+import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { VisitSection } from '@/features/visits/components/visit-section'
 import { splitVisits } from '@/features/visits/lib/visit-timeline'
-import { visitsQueryOptions } from '@/features/visits/queries/visit-queries'
+import { visitsQueryOptions } from '@/features/visits/api/visit-queries'
 
 export const Route = createFileRoute('/_authed/visits/')({
 	loader: ({ context }) =>

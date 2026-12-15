@@ -1,7 +1,7 @@
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { useDeleteVisit } from '@/features/visits/queries/visit-mutations'
+import { useDeleteVisit } from '@/features/visits/api/visit-mutations'
 
 type DeleteVisitButtonProps = { visitId: string }
 

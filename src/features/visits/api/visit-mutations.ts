@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { visitKeys } from '@/features/visits/queries/visit-queries'
+import { visitKeys } from '@/features/visits/api/visit-queries'
 import { changeVisit, removeVisit, saveVisit } from '@/features/visits/server/visit-functions'
 import type { VisitPayload, VisitUpdate } from '@/features/visits/types/visit-types'
 

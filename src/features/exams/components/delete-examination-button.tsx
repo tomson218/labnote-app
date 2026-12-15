@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
-import { useDeleteExamination } from '@/features/exams/queries/examination-mutations'
+import { useDeleteExamination } from '@/features/exams/api/examination-mutations'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 type DeleteExaminationButtonProps = { examinationId: string }

@@ -6,7 +6,7 @@ import { Button } from '@/shared/ui/button'
 import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
-import { examinationQueryOptions } from '@/features/exams/queries/examination-queries'
+import { examinationQueryOptions } from '@/features/exams/api/examination-queries'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 export const Route = createFileRoute('/_authed/results/$id')({
