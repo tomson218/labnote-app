@@ -9,7 +9,7 @@ test('adds a result by hand and flags values out of range', async ({ page }) => 
 
 	await expect(page.getByRole('heading', { level: 1, name: 'Glukoza na czczo' })).toBeVisible()
 	const row = page.getByTestId('result-GLU')
-	await expect(row).toContainText('104,5')
+	await expect(row).toContainText('104.5')
 	await expect(row.getByText('High')).toBeVisible()
 })
 
@@ -33,7 +33,7 @@ test('shows a validation message when no value is entered', async ({ page }) => 
 	await page.goto('/results/new')
 	await page.getByLabel('Examination').selectOption({ label: 'CRP' })
 	await page.getByRole('button', { name: 'Save examination' }).click()
-	await expect(page.getByRole('alert')).toHaveText('Enter at least one result')
+	await expect(page.getByRole('alert')).toHaveText('Enter at least one result.')
 })
 
 test('lists the catalogue', async ({ page }) => {
