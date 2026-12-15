@@ -22,7 +22,7 @@ export function UserMenu({ user }: UserMenuProps) {
 	}
 
 	return (
-		<section className="flex items-center gap-3" aria-label={text.auth.account}>
+		<section className="user-menu" aria-label={text.auth.account}>
 			<span className="text-sm text-muted-foreground">{user.name}</span>
 			<Button variant="ghost" size="sm" onClick={handleSignOut}>
 				<LogOut /> {text.auth.signOut}

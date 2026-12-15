@@ -15,7 +15,7 @@ export function MainNav() {
 	const { text } = useTranslation()
 	return (
 		<nav aria-label={text.nav.label}>
-			<ul className="flex flex-wrap gap-1">
+			<ul className="main-nav-list">
 				{navigation.map(({ to, key }) => (
 					<li key={to}>
 						<Link to={to} className="nav-link" activeOptions={{ exact: to === '/' }}>

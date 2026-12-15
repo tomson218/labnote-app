@@ -5,6 +5,8 @@ export const en = {
 	},
 	nav: {
 		label: 'Main',
+		openMenu: 'Open menu',
+		closeMenu: 'Close menu',
 		overview: 'Overview',
 		results: 'Results',
 		trends: 'Trends',

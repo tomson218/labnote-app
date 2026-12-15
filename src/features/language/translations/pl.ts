@@ -18,6 +18,8 @@ export const pl: Translations = {
 	},
 	nav: {
 		label: 'Główna',
+		openMenu: 'Otwórz menu',
+		closeMenu: 'Zamknij menu',
 		overview: 'Przegląd',
 		results: 'Wyniki',
 		trends: 'Trendy',

@@ -56,6 +56,31 @@ describe('<AppHeader />', () => {
 		expect(signOut).toHaveBeenCalled()
 	})
 
+	it('opens the menu with the hamburger, and closes it on Escape or when a page is picked', async () => {
+		const { router } = await renderWithProviders(<AppHeader user={user} />)
+		const toggle = screen.getByRole('button', { name: 'Open menu' })
+		const menu = document.getElementById('header-menu')
+		expect(toggle).toHaveAttribute('aria-controls', 'header-menu')
+		expect(menu).toHaveAttribute('data-open', 'false')
+
+		fireEvent.click(toggle)
+		expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true')
+		expect(menu).toHaveAttribute('data-open', 'true')
+
+		fireEvent.keyDown(menu!, { key: 'Escape' })
+		expect(menu).toHaveAttribute('data-open', 'false')
+
+		fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+		fireEvent.click(screen.getByRole('link', { name: 'Visits' }))
+		await vi.waitFor(() => expect(router.state.location.pathname).toBe('/visits'))
+		expect(menu).toHaveAttribute('data-open', 'false')
+	})
+
+	it('has no hamburger for guests', async () => {
+		await renderWithProviders(<AppHeader user={null} />)
+		expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument()
+	})
+
 	it('saves the chosen language', async () => {
 		saveLanguage.mockResolvedValueOnce('pl').mockRejectedValueOnce(new Error('offline'))
 		await renderWithProviders(<AppHeader user={null} />)
