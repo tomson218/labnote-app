@@ -1,0 +1,7 @@
+node_modules
+.output
+.tanstack
+package-lock.json
+src/routeTree.gen.ts
+test-results
+playwright-report

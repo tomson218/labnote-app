@@ -1,0 +1,13 @@
+node_modules
+.output
+.nitro
+.tanstack
+.vinxi
+dist
+coverage
+test-results
+playwright-report
+blob-report
+.env
+.env.local
+*.log
