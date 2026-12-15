@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { examinationId, visitId } from '@tests/setup/fixtures'
-import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
-import {
-	examinationKeys,
-	examinationQueryOptions,
-	examinationsQueryOptions,
-} from '@/features/exams/api/examination-queries'
-import { visitKeys, visitQueryOptions, visitsQueryOptions } from '@/features/visits/api/visit-queries'
+import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
+import { examinationKeys } from '@/features/exams/api/queries/examination-keys'
+import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
+import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
+import { visitKeys } from '@/features/visits/api/queries/visit-keys'
+import { visitQueryOptions } from '@/features/visits/api/queries/visit-query'
+import { visitsQueryOptions } from '@/features/visits/api/queries/visits-query'
 import { createQueryClient } from '@/shared/lib/query-client'
 
 const server = vi.hoisted(() => ({

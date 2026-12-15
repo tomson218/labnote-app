@@ -1,6 +1,6 @@
 import type { Examination } from '@prisma/client'
 import { Sparkles } from 'lucide-react'
-import { useExplainExamination } from '@/features/explanation/api/explanation-mutations'
+import { useExplainExamination } from '@/features/explanation/api/mutations/explain-examination-mutation'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { translateError } from '@/features/language/lib/translate-error'
 import { Button } from '@/shared/ui/button'

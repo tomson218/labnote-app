@@ -17,7 +17,9 @@ src/
     lib/                   db (Prisma client), format, query-client, router-context, validation, utils
   features/<feature>/
     components/            one component per file
-    api/                   TanStack Query: *-queries.ts (queryOptions + keys), *-mutations.ts (useCreate/useUpdate/useDelete…)
+    api/
+      queries/             one file per query: <thing>-keys.ts, <things>-query.ts, <thing>-query.ts (queryOptions)
+      mutations/           one file per mutation: create-/update-/delete-<thing>-mutation.ts (useCreate…/useUpdate…/useDelete…)
     server/                createServerFn wrappers: the only server API the UI calls
     data/                  Prisma repositories (server only)
     lib/                   pure functions
@@ -35,9 +37,9 @@ Features: `auth`, `exams`, `import`, `language`, `trends`, `visits`, `report`, `
 ## Data flow
 
 ```
-route loader ──queryClient.query(options)──────────▶ api/*-queries ─▶ server fn ─▶ data/*-repository ─▶ Prisma ─▶ MongoDB
+route loader ──queryClient.query(options)──────────▶ api/queries/* ─▶ server fn ─▶ data/*-repository ─▶ Prisma ─▶ MongoDB
 component     ──useSuspenseQuery(options)───────────▶ (same cache, no second request)
-component     ──useCreateX().mutateAsync(payload)───▶ api/*-mutations ─▶ server fn ─▶ repository
+component     ──useCreateX().mutateAsync(payload)───▶ api/mutations/* ─▶ server fn ─▶ repository
                                                      └─ onSuccess: invalidate the feature's query keys
 ```
 

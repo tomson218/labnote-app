@@ -10,7 +10,7 @@ import { ResultValuesEditor } from '@/features/exams/components/result-values-ed
 import { draftsWithResults, updateDraft, type NumericField } from '@/features/exams/lib/drafts'
 import { buildExaminationInput, parametersOf } from '@/features/exams/lib/examination-form'
 import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
-import { useCreateExamination } from '@/features/exams/api/examination-mutations'
+import { useCreateExamination } from '@/features/exams/api/mutations/create-examination-mutation'
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { translateError } from '@/features/language/lib/translate-error'

@@ -5,7 +5,7 @@ import { EmptyState } from '@/shared/components/empty-state'
 import { Button } from '@/shared/ui/button'
 import { ExaminationList } from '@/features/exams/components/examination-list'
 import { OverviewStats } from '@/features/exams/components/overview-stats'
-import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
+import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
 const RECENT_COUNT = 5

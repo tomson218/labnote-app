@@ -2,7 +2,7 @@ import type { DoctorVisit } from '@prisma/client'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { useTranslation } from '@/features/language/hooks/use-translation'
-import { useDeleteVisit } from '@/features/visits/api/visit-mutations'
+import { useDeleteVisit } from '@/features/visits/api/mutations/delete-visit-mutation'
 
 type DeleteVisitButtonProps = { visitId: DoctorVisit['id'] }
 

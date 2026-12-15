@@ -2,7 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '@/shared/components/page-header'
 import { ExamCategorySection } from '@/features/exams/components/exam-category-section'
-import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
+import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 

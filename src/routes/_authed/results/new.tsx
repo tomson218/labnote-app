@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { PageHeader } from '@/shared/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
-import { examTypesQueryOptions } from '@/features/exams/api/exam-type-queries'
+import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
 export const Route = createFileRoute('/_authed/results/new')({

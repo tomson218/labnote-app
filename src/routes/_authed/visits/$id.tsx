@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '@/shared/components/page-header'
-import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
+import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { VisitForm } from '@/features/visits/components/visit-form'
-import { visitQueryOptions } from '@/features/visits/api/visit-queries'
+import { visitQueryOptions } from '@/features/visits/api/queries/visit-query'
 
 export const Route = createFileRoute('/_authed/visits/$id')({
 	loader: ({ context, params }) =>

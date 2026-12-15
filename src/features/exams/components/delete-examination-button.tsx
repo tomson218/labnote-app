@@ -2,7 +2,7 @@ import type { Examination } from '@prisma/client'
 import { useNavigate } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
-import { useDeleteExamination } from '@/features/exams/api/examination-mutations'
+import { useDeleteExamination } from '@/features/exams/api/mutations/delete-examination-mutation'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type DeleteExaminationButtonProps = { examinationId: Examination['id'] }

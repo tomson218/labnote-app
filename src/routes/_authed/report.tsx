@@ -2,14 +2,14 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
-import { examinationsQueryOptions } from '@/features/exams/api/examination-queries'
+import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { PrintButton } from '@/features/report/components/print-button'
 import { ReportPicker } from '@/features/report/components/report-picker'
 import { ReportSheet } from '@/features/report/components/report-sheet'
 import { findVisit, pickExaminations } from '@/features/report/lib/report-selection'
 import { reportSearchSchema } from '@/features/report/schemas/report-search-schema'
-import { visitsQueryOptions } from '@/features/visits/api/visit-queries'
+import { visitsQueryOptions } from '@/features/visits/api/queries/visits-query'
 
 export const Route = createFileRoute('/_authed/report')({
 	validateSearch: reportSearchSchema,

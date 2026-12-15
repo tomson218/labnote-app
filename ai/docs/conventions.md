@@ -4,7 +4,7 @@ The code should read like it was written by a careful junior developer: small fu
 
 ## Structure
 
-- Each feature lives in `src/features/<feature>/` with these folders: `components/` (one component per file), `types/`, `schemas/` (zod), `lib/` (pure functions), `data/` (Prisma repositories, server only), `server/` (`createServerFn` wrappers), `api/` (TanStack Query: `*-queries.ts` and `*-mutations.ts`). Code used by several features lives in `src/shared/` (`ui`, `components`, `layout`, `lib`).
+- Each feature lives in `src/features/<feature>/` with these folders: `components/` (one component per file), `types/`, `schemas/` (zod), `lib/` (pure functions), `data/` (Prisma repositories, server only), `server/` (`createServerFn` wrappers), `api/queries/` and `api/mutations/` (TanStack Query, one file per query or mutation, e.g. `api/queries/visits-query.ts`, `api/mutations/delete-visit-mutation.ts`; query keys in `api/queries/<thing>-keys.ts`). Code used by several features lives in `src/shared/` (`ui`, `components`, `layout`, `lib`).
 - Routes in `src/routes/` stay thin: a loader and one page component.
 - No barrel files (`index.ts` that only re-exports). Import from the file that defines the thing.
 - 🔒 Imports always use the `@/` alias (`@tests/` inside tests), never `./` or `../`.

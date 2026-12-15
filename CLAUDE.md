@@ -14,12 +14,12 @@ Personal lab-results notebook: store examination results (blood work etc.) in a 
 
 ## Rules
 
-- **Folders:** `src/shared/{ui,components,layout,lib}` for shared code; `src/features/<feature>/{components,api,server,data,lib,schemas,types}`. `api/` holds TanStack Query `*-queries.ts` and `*-mutations.ts`.
+- **Folders:** `src/shared/{ui,components,layout,lib}` for shared code; `src/features/<feature>/{components,api,server,data,lib,schemas,types}`. `api/queries/` and `api/mutations/` hold one file per TanStack Query query or mutation (`visits-query.ts`, `delete-visit-mutation.ts`), keys in `api/queries/<thing>-keys.ts`.
 - **Types:** derive from Prisma models with `Pick`/`Omit` (`features/*/types/`); type ids as `User['id']`, `Examination['id']`. Don't declare new DTO shapes.
 - **Names:** readable whole words (`useTranslation`, not `i18n`/`t`). Destructure hooks: `const { mutateAsync: deleteVisit } = useDeleteVisit()`.
 - **JSX:** flat. One `cond && <X/>` or one `a ? <A/> : <B/>` per expression. Semantic HTML5 (`<time>`, `<data>`, `<meter>`, `<dl>`, `<hgroup>`); shadcn `Input`/`Label`/`Checkbox` for form controls.
 - **Styles:** reusable looks live in `src/styles/app.css`. Don't repeat long utility strings.
-- **Data access:** UI → `features/*/api` → `features/*/server` (server fns, `authMiddleware`, zod) → `data/*-repository` → Prisma. Never import a repository or `db` in components. Every query filters by `userId`.
+- **Data access:** UI → `features/*/api/{queries,mutations}` → `features/*/server` (server fns, `authMiddleware`, zod) → `data/*-repository` → Prisma. Never import a repository or `db` in components. Every query filters by `userId`.
 - **Secrets:** only in `.env` / `.env.docker` (git-ignored) or CI secrets; never in compose, workflows or code.
 - **Prisma:** stay on 6.19.x; Prisma 7 has no MongoDB support.
 - **Python edits on Windows:** set `PYTHONUTF8=1`, otherwise files get written as cp1250.
