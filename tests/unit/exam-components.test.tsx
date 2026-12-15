@@ -72,6 +72,20 @@ describe('<ExaminationForm />', () => {
 		expect(await screen.findByRole('alert')).toHaveTextContent('Enter at least one result.')
 	})
 
+	it('accepts only numbers in the value and range fields', async () => {
+		await renderWithProviders(
+			<ExaminationForm examTypes={[glucoseExamType]} source="MANUAL" defaultExamTypeId={glucoseExamType.id} />,
+		)
+		const value = screen.getByLabelText('Glukoza')
+		const highLimit = screen.getByLabelText('Glukoza reference high')
+
+		fireEvent.change(value, { target: { value: 'abc9x8,5,1' } })
+		fireEvent.change(highLimit, { target: { value: 'sto' } })
+
+		expect(value).toHaveValue('98,51')
+		expect(highLimit).toHaveValue('')
+	})
+
 	it('saves the typed values and opens the new examination', async () => {
 		addExamination.mockResolvedValueOnce({ id: examinationId })
 		const { router } = await renderWithProviders(

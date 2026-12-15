@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { findImporter } from '@/features/import/lib/file-importers'
-import { parseDecimal } from '@/shared/lib/format'
+import { keepDecimalText, parseDecimal } from '@/shared/lib/format'
 
 type Logger = (message: { status: string; progress: number }) => void
 
@@ -74,5 +74,17 @@ describe('parseDecimal', () => {
 		['abc', null],
 	])('%s → %s', (raw, expected) => {
 		expect(parseDecimal(raw)).toBe(expected)
+	})
+})
+
+describe('keepDecimalText', () => {
+	it.each([
+		['13,4', '13,4'],
+		['12a.5x', '12.5'],
+		['1,2.3', '1,23'],
+		['mg/dl', ''],
+		['-5', '5'],
+	])('%s → %s', (typed, expected) => {
+		expect(keepDecimalText(typed)).toBe(expected)
 	})
 })
