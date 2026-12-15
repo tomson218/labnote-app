@@ -1,7 +1,9 @@
 import type { User } from '@prisma/client'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
+import { ReportComparison } from '@/features/report/components/report-comparison'
 import { ReportExamination } from '@/features/report/components/report-examination'
+import { buildComparisons } from '@/features/report/lib/comparison'
 import { ReportVisit } from '@/features/report/components/report-visit'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 import { formatDate } from '@/shared/lib/format'
@@ -16,6 +18,7 @@ type ReportSheetProps = {
 /** What lands on paper. Everything else on the page is hidden when printing. */
 export function ReportSheet({ patientName, examinations, visit, generatedAt }: ReportSheetProps) {
 	const { text, language } = useTranslation()
+	const comparisons = buildComparisons(examinations)
 	return (
 		<article className="report-sheet" aria-label={text.report.sheetTitle}>
 			<header className="flex flex-wrap items-end justify-between gap-4 border-b pb-4">
@@ -33,6 +36,9 @@ export function ReportSheet({ patientName, examinations, visit, generatedAt }: R
 				</dl>
 			</header>
 			{visit && <ReportVisit visit={visit} />}
+			{comparisons.map((comparison) => (
+				<ReportComparison key={comparison.examType.id} comparison={comparison} />
+			))}
 			{examinations.map((examination) => (
 				<ReportExamination key={examination.id} examination={examination} />
 			))}

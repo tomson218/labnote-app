@@ -214,6 +214,12 @@ export const en = {
 		forVisit: 'Visit',
 		questions: 'Notes for the doctor',
 		printForVisit: 'Print for the doctor',
+		compareTitle: 'Changes over time',
+		change: 'Change',
+		compareOverTime: 'Compare one examination over time',
+		compareHint: 'Picks every result of that examination. Pick at least two of a kind to get the comparison table.',
+		compareChoose: 'Choose an examination…',
+		comparePick: 'Pick all',
 		footer: 'Generated with Labnote from results entered by the patient. Values and reference ranges come from the original lab reports.',
 	},
 	explanation: {

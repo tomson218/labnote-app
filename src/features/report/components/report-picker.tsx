@@ -4,7 +4,10 @@ import { Button } from '@/shared/ui/button'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
+import type { ExamType } from '@prisma/client'
+import { CompareOverTime } from '@/features/report/components/compare-over-time'
 import { VisitSelect } from '@/features/report/components/visit-select'
+import { comparableExamTypes, idsOfExamType } from '@/features/report/lib/comparison'
 import { reportFormDefaults, toReportSearch, type ReportFormValues } from '@/features/report/lib/report-selection'
 import type { ReportSearch } from '@/features/report/schemas/report-search-schema'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
@@ -19,7 +22,13 @@ type ReportPickerProps = {
 export function ReportPicker({ examinations, visits, search }: ReportPickerProps) {
 	const { text } = useTranslation()
 	const navigate = useNavigate()
-	const { register, control, handleSubmit } = useForm({ defaultValues: reportFormDefaults(search) })
+	const { register, control, handleSubmit, setValue } = useForm({ defaultValues: reportFormDefaults(search) })
+	const examTypesToCompare = comparableExamTypes(examinations)
+	const canCompare = examTypesToCompare.length > 0
+
+	function pickAllOf(examTypeId: ExamType['id']) {
+		setValue('ids', idsOfExamType(examinations, examTypeId), { shouldDirty: true })
+	}
 
 	async function showReport(values: ReportFormValues) {
 		await navigate({ to: '/report', search: toReportSearch(values) })
@@ -28,6 +37,7 @@ export function ReportPicker({ examinations, visits, search }: ReportPickerProps
 	return (
 		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit(showReport)}>
 			<InteractiveFieldset>
+				{canCompare && <CompareOverTime examTypes={examTypesToCompare} onPick={pickAllOf} />}
 				<Controller
 					control={control}
 					name="ids"

@@ -226,6 +226,13 @@ export const pl: Translations = {
 		generated: 'Wygenerowano',
 		forVisit: 'Wizyta',
 		questions: 'Notatki dla lekarza',
+		compareTitle: 'Zmiany w czasie',
+		change: 'Zmiana',
+		compareOverTime: 'Porównaj jedno badanie w czasie',
+		compareHint:
+			'Zaznacza wszystkie wyniki tego badania. Zaznacz co najmniej dwa tego samego rodzaju, aby dostać tabelę porównania.',
+		compareChoose: 'Wybierz badanie…',
+		comparePick: 'Zaznacz wszystkie',
 		printForVisit: 'Drukuj dla lekarza',
 		footer: 'Wygenerowano w Labnote z wyników wpisanych przez pacjenta. Wartości i normy pochodzą z oryginalnych wyników laboratorium.',
 	},
