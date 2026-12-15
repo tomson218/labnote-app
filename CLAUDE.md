@@ -6,11 +6,11 @@ Personal lab-results notebook: store examination results (blood work etc.) in a 
 
 ## Commands
 
-- `npm run db:up`: dev Mongo (:27017) and test Mongo (:27018) in Docker
-- `npm run db:push && npm run db:seed`: sync the schema and seed the exam catalogue
-- `npm run dev`: app on :3000
-- `npm run check`: format, lint, typecheck, knip, unit tests (run before finishing)
-- `npm run test:integration` / `npm run test:e2e`: need `db:up`
+- `pnpm db:up`: dev Mongo (:27017) and test Mongo (:27018) in Docker
+- `pnpm db:push && pnpm db:seed`: sync the schema and seed the exam catalogue
+- `pnpm dev`: app on :3000
+- `pnpm check`: format, lint, typecheck, knip, unit tests (run before finishing)
+- `pnpm test:integration` / `pnpm test:e2e`: need `db:up`
 
 ## Rules
 

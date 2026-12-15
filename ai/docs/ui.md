@@ -15,7 +15,7 @@ Rule: if a utility string would appear in more than one place, make it a class h
 
 ## Components
 
-- `src/components/ui/*`: shadcn (new-york, `radix-ui`). Add more with `npx shadcn@latest add <name>`. The CLI may write `from "cn"`; fix it to `@/lib/utils`.
+- `src/components/ui/*`: shadcn (new-york, `radix-ui`). Add more with `pnpm dlx shadcn@latest add <name>`. The CLI may write `from "cn"`; fix it to `@/lib/utils`.
 - `components/exam/flag-badge.tsx`: the single map from flag to label and colour.
 - `components/page-header.tsx`, `empty-state.tsx`: page scaffolding.
 

@@ -2,11 +2,11 @@
 
 | Layer       | Command                    | Where                | DB                                   |
 | ----------- | -------------------------- | -------------------- | ------------------------------------ |
-| Unit        | `npm test`                 | `tests/unit/`        | none (jsdom)                         |
-| Integration | `npm run test:integration` | `tests/integration/` | `mongo-test` :27018 / `labnote_test` |
-| E2E         | `npm run test:e2e`         | `tests/e2e/`         | `mongo-test` :27018 / `labnote_e2e`  |
+| Unit        | `pnpm test`                 | `tests/unit/`        | none (jsdom)                         |
+| Integration | `pnpm test:integration` | `tests/integration/` | `mongo-test` :27018 / `labnote_test` |
+| E2E         | `pnpm test:e2e`         | `tests/e2e/`         | `mongo-test` :27018 / `labnote_e2e`  |
 
-Start the databases first with `npm run db:up`.
+Start the databases first with `pnpm db:up`.
 
 ## Unit (Vitest projects: `unit`)
 
@@ -21,9 +21,9 @@ Pure logic: flags, parser, drafts, schema, importers, plus component rendering w
 
 ## E2E (Playwright)
 
-`tests/setup/e2e-global.ts` pushes the schema, wipes data and seeds the catalogue in `labnote_e2e`. `npm run test:e2e` builds first; Playwright's `webServer` then runs `.output/server/index.mjs` on :3100 against that DB. Locally, an already running :3100 server is reused.
+`tests/setup/e2e-global.ts` pushes the schema, wipes data and seeds the catalogue in `labnote_e2e`. `pnpm test:e2e` builds first; Playwright's `webServer` then runs `.output/server/index.mjs` on :3100 against that DB. Locally, an already running :3100 server is reused.
 
-On Windows, Playwright needs about 3 minutes to stop its own web server after the run. The faster local loop is to run `npm run e2e:serve` (build, then serve on :3100 against `labnote_e2e`, see `tests/e2e/e2e.env`) in one terminal and `npx playwright test` in another; the running server is reused.
+On Windows, Playwright needs about 3 minutes to stop its own web server after the run. The faster local loop is to run `pnpm e2e:serve` (build, then serve on :3100 against `labnote_e2e`, see `tests/e2e/e2e.env`) in one terminal and `pnpm exec playwright test` in another; the running server is reused.
 
 Override the test Mongo with `DATABASE_URL_TEST`. The database name in it is replaced per suite.
 

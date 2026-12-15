@@ -19,7 +19,7 @@ export function assertTestDatabase(url: string) {
 /** Creates collections + indexes (Mongo has no migrations; `db push` syncs the schema). */
 export function pushSchema(url: string) {
   assertTestDatabase(url)
-  execSync('npx prisma db push --skip-generate', {
+  execSync('pnpm exec prisma db push --skip-generate', {
     stdio: 'inherit',
     env: { ...process.env, DATABASE_URL: url },
   })

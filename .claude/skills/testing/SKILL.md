@@ -9,9 +9,9 @@ Read `ai/docs/testing.md` for details.
 
 ## Run
 
-1. Always: `npm run check` (format, lint, types, knip, unit).
-2. Data or repository changes: `npm run db:up`, then `npm run test:integration`.
-3. UI flow changes: `npm run db:up`, then `npm run test:e2e`.
+1. Always: `pnpm check` (format, lint, types, knip, unit).
+2. Data or repository changes: `pnpm db:up`, then `pnpm test:integration`.
+3. UI flow changes: `pnpm db:up`, then `pnpm test:e2e`.
 
 If Docker is not running, say so; do not skip silently.
 
