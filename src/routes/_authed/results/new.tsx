@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 export const Route = createFileRoute('/_authed/results/new')({
 	validateSearch: z.object({ type: objectIdSchema.optional().catch(undefined) }),
@@ -15,14 +16,11 @@ export const Route = createFileRoute('/_authed/results/new')({
 function NewResultPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const { type } = Route.useSearch()
+	const { t } = useI18n()
 
 	return (
 		<article className="page">
-			<PageHeader
-				eyebrow="New entry"
-				title="Add result"
-				description="Copy the values from your lab report. Reference ranges are prefilled — adjust them if your lab prints different ones."
-			/>
+			<PageHeader eyebrow={t.newResult.eyebrow} title={t.newResult.title} description={t.newResult.description} />
 			<ExaminationForm examTypes={examTypes} source="MANUAL" defaultExamTypeId={type} />
 		</article>
 	)

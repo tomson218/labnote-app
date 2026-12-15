@@ -1,20 +1,22 @@
 import { Link } from '@tanstack/react-router'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 const navigation = [
-	{ to: '/', label: 'Overview' },
-	{ to: '/results', label: 'Results' },
-	{ to: '/import', label: 'Import' },
-	{ to: '/catalog', label: 'Catalogue' },
+	{ to: '/', key: 'overview' },
+	{ to: '/results', key: 'results' },
+	{ to: '/import', key: 'import' },
+	{ to: '/catalog', key: 'catalog' },
 ] as const
 
 export function MainNav() {
+	const { t } = useI18n()
 	return (
-		<nav aria-label="Main">
+		<nav aria-label={t.nav.label}>
 			<ul className="flex flex-wrap gap-1">
-				{navigation.map(({ to, label }) => (
+				{navigation.map(({ to, key }) => (
 					<li key={to}>
 						<Link to={to} className="nav-link" activeOptions={{ exact: to === '/' }}>
-							{label}
+							{t.nav[key]}
 						</Link>
 					</li>
 				))}

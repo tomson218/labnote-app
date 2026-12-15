@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { authClient } from '@/features/auth/lib/auth-client'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 type GoogleSignInButtonProps = { redirectTo: string }
 
 export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
+	const { t } = useI18n()
 	const [isRedirecting, setIsRedirecting] = useState(false)
 
 	async function handleClick() {
@@ -19,7 +21,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
 
 	return (
 		<Button type="button" variant="outline" size="lg" onClick={handleClick} disabled={isRedirecting}>
-			Continue with Google
+			{t.auth.google}
 		</Button>
 	)
 }

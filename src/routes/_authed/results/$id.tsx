@@ -5,6 +5,7 @@ import { DeleteExaminationButton } from '@/features/exams/components/delete-exam
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
 import { examinationQueryOptions } from '@/features/exams/queries/examination-queries'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 export const Route = createFileRoute('/_authed/results/$id')({
 	loader: ({ context, params }) => context.queryClient.query(examinationQueryOptions(params.id)),
@@ -15,6 +16,7 @@ function ExaminationPage() {
 	const { id: examinationId } = Route.useParams()
 	const { data: examination } = useSuspenseQuery(examinationQueryOptions(examinationId))
 	const { id, examType, results, notes } = examination
+	const { t } = useI18n()
 
 	return (
 		<article className="page">
@@ -27,13 +29,13 @@ function ExaminationPage() {
 			<ExaminationFacts examination={examination} />
 
 			<section className="flex flex-col gap-4 surface-pad">
-				<h2 className="section-title">Results</h2>
+				<h2 className="section-title">{t.examination.results}</h2>
 				<ResultsTable results={results} />
 			</section>
 
 			{notes && (
 				<section className="surface-pad">
-					<h2 className="section-title mb-2">Notes</h2>
+					<h2 className="section-title mb-2">{t.examination.notes}</h2>
 					<p className="whitespace-pre-line text-muted-foreground">{notes}</p>
 				</section>
 			)}

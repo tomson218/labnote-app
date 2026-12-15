@@ -1,4 +1,5 @@
 import type { ExamSource } from '@prisma/client'
+import type { ErrorCode } from '@/features/i18n/types/i18n-types'
 
 type FileInfo = Pick<File, 'name' | 'type'>
 
@@ -12,7 +13,8 @@ type FileImporter = {
 	extractText: (file: File) => Promise<string>
 }
 
-export const OCR_NOT_AVAILABLE = 'ocrNotAvailable'
+// Typed as an error code, so the message for it must exist in every language.
+const OCR_NOT_AVAILABLE: ErrorCode = 'ocrNotAvailable'
 
 const textImporter: FileImporter = {
 	source: 'TEXT',

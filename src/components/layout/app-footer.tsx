@@ -1,7 +1,6 @@
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
+
 export function AppFooter() {
-	return (
-		<footer className="app-footer">
-			Stored only in your local database. Not medical advice — talk to your doctor about results.
-		</footer>
-	)
+	const { t } = useI18n()
+	return <footer className="app-footer">{t.app.footer}</footer>
 }

@@ -11,6 +11,7 @@ import { ExaminationList } from '@/features/exams/components/examination-list'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
 import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })
 
@@ -30,6 +31,7 @@ function ResultsPage() {
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions({ examTypeId: type }))
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const navigate = Route.useNavigate()
+	const { t } = useI18n()
 	const isEmpty = examinations.length === 0
 
 	function handleFilterChange(examTypeId: string) {
@@ -39,31 +41,31 @@ function ResultsPage() {
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow="History"
-				title="Results"
-				description="All your examinations, newest first."
+				eyebrow={t.results.eyebrow}
+				title={t.results.title}
+				description={t.results.description}
 				actions={
 					<Button asChild>
 						<Link to="/results/new" search={{ type }}>
-							<Plus /> Add result
+							<Plus /> {t.common.addResult}
 						</Link>
 					</Button>
 				}
 			/>
 
 			<p className="field max-w-sm">
-				<Label htmlFor="filter">Filter by examination</Label>
+				<Label htmlFor="filter">{t.results.filter}</Label>
 				<ExamTypeSelect
 					id="filter"
 					examTypes={examTypes}
 					value={type ?? ''}
-					placeholder="All examinations"
+					placeholder={t.results.allExaminations}
 					onChange={handleFilterChange}
 				/>
 			</p>
 
 			{isEmpty ? (
-				<EmptyState title="Nothing here yet" description="No examinations match this filter." />
+				<EmptyState title={t.results.emptyTitle} description={t.results.emptyDescription} />
 			) : (
 				<ExaminationList examinations={examinations} />
 			)}

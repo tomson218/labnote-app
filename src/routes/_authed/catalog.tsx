@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/page-header'
 import { ExamCategorySection } from '@/features/exams/components/exam-category-section'
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 export const Route = createFileRoute('/_authed/catalog')({
 	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
@@ -16,14 +17,11 @@ function groupByCategory(examTypes: ExamTypeWithParameters[]) {
 
 function CatalogPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
+	const { t } = useI18n()
 
 	return (
 		<article className="page">
-			<PageHeader
-				eyebrow="Catalogue"
-				title="Examinations"
-				description="Common lab tests with generic adult reference ranges. Your lab report's ranges always take precedence."
-			/>
+			<PageHeader eyebrow={t.catalog.eyebrow} title={t.catalog.title} description={t.catalog.description} />
 			{groupByCategory(examTypes).map(([category, items]) => (
 				<ExamCategorySection key={category} category={category} examTypes={items} />
 			))}

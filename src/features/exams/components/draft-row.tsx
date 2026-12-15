@@ -1,6 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { TableCell, TableRow } from '@/components/ui/table'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 type DraftRowProps = {
 	draft: ResultDraft
@@ -10,6 +11,7 @@ type DraftRowProps = {
 const numberInputProps = { inputMode: 'decimal', autoComplete: 'off', className: 'num h-8' } as const
 
 export function DraftRow({ draft, onChange }: DraftRowProps) {
+	const { t } = useI18n()
 	const { key, name, unit, value, refLow, refHigh } = draft
 	const valueId = `value-${key}`
 
@@ -23,7 +25,7 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 					{...numberInputProps}
 					id={valueId}
 					value={value}
-					placeholder="—"
+					placeholder={t.common.noValue}
 					onChange={({ target }) => onChange(key, 'value', target.value)}
 				/>
 			</TableCell>
@@ -31,7 +33,7 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 			<TableCell>
 				<Input
 					{...numberInputProps}
-					aria-label={`${name} reference low`}
+					aria-label={t.form.refLowOf(name)}
 					value={refLow}
 					onChange={({ target }) => onChange(key, 'refLow', target.value)}
 				/>
@@ -39,7 +41,7 @@ export function DraftRow({ draft, onChange }: DraftRowProps) {
 			<TableCell>
 				<Input
 					{...numberInputProps}
-					aria-label={`${name} reference high`}
+					aria-label={t.form.refHighOf(name)}
 					value={refHigh}
 					onChange={({ target }) => onChange(key, 'refHigh', target.value)}
 				/>

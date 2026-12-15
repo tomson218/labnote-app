@@ -5,9 +5,11 @@ import { useState } from 'react'
 import { PageHeader } from '@/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { errorText } from '@/features/i18n/lib/error-text'
 import { ImportPanel } from '@/features/import/components/import-panel'
 import { detectExamType } from '@/features/import/lib/detect-exam-type'
-import { OCR_NOT_AVAILABLE, findImporter } from '@/features/import/lib/file-importers'
+import { findImporter } from '@/features/import/lib/file-importers'
 
 export const Route = createFileRoute('/_authed/import')({
 	loader: ({ context }) => context.queryClient.query(examTypesQueryOptions()),
@@ -16,28 +18,18 @@ export const Route = createFileRoute('/_authed/import')({
 
 type Detection = { attempt: number; examTypeId: string; results: ResultValue[] }
 
-const errorMessages: Record<string, string> = {
-	[OCR_NOT_AVAILABLE]: 'Reading photos is not available yet — paste the text instead.',
-	unsupportedFile: 'This file type is not supported.',
-	nothingFound: 'No known parameters found. Each line should start with a parameter name.',
-	readFailed: 'Could not read the file.',
-}
-
 function errorCodeOf(error: unknown) {
 	if (error instanceof Error) return error.message
 	return 'readFailed'
 }
 
-function messageFor(errorCode: string | null) {
-	if (!errorCode) return null
-	return errorMessages[errorCode] ?? errorCode
-}
-
 function ImportPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
+	const { t } = useI18n()
 	const [text, setText] = useState('')
 	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [detection, setDetection] = useState<Detection | null>(null)
+	const errorMessage = errorCode && errorText(t, errorCode)
 
 	async function handleFile(file: File) {
 		const importer = findImporter(file)
@@ -71,13 +63,13 @@ function ImportPage() {
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow="Import"
-				title="From a file"
-				description="Upload a .txt export or paste the text of your lab report. We recognise the parameters, you check them, then save."
+				eyebrow={t.importPage.eyebrow}
+				title={t.importPage.title}
+				description={t.importPage.description}
 			/>
 			<ImportPanel
 				text={text}
-				errorMessage={messageFor(errorCode)}
+				errorMessage={errorMessage}
 				onTextChange={setText}
 				onFileChange={handleFile}
 				onRead={handleRead}

@@ -4,13 +4,15 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { authClient } from '@/features/auth/lib/auth-client'
-import { authErrorMessage } from '@/features/auth/lib/auth-messages'
 import { readSignUpForm } from '@/features/auth/lib/credentials-form'
 import { signUpSchema, type SignUpValues } from '@/features/auth/schemas/credentials-schema'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { errorText } from '@/features/i18n/lib/error-text'
 import { firstIssueMessage } from '@/lib/validation'
 
 export function SignUpForm() {
 	const router = useRouter()
+	const { t } = useI18n()
 	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [isPending, setIsPending] = useState(false)
 
@@ -42,15 +44,15 @@ export function SignUpForm() {
 	return (
 		<form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
 			<p className="field">
-				<Label htmlFor="name">Name</Label>
+				<Label htmlFor="name">{t.auth.name}</Label>
 				<Input id="name" name="name" autoComplete="name" required />
 			</p>
 			<p className="field">
-				<Label htmlFor="email">E-mail</Label>
+				<Label htmlFor="email">{t.auth.email}</Label>
 				<Input id="email" name="email" type="email" autoComplete="email" required />
 			</p>
 			<p className="field">
-				<Label htmlFor="password">Password</Label>
+				<Label htmlFor="password">{t.auth.password}</Label>
 				<Input
 					id="password"
 					name="password"
@@ -59,15 +61,15 @@ export function SignUpForm() {
 					minLength={8}
 					required
 				/>
-				<small className="field-hint">At least 8 characters.</small>
+				<small className="field-hint">{t.auth.passwordHint}</small>
 			</p>
 			{errorCode && (
 				<p role="alert" className="field-error">
-					{authErrorMessage(errorCode)}
+					{errorText(t, errorCode)}
 				</p>
 			)}
 			<Button type="submit" size="lg" disabled={isPending}>
-				{isPending ? 'Creating account…' : 'Create account'}
+				{isPending ? t.auth.signingUp : t.auth.signUp}
 			</Button>
 		</form>
 	)
