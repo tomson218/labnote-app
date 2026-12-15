@@ -1,0 +1,62 @@
+// MongoDB is not supported by Prisma 7 yet — stay on 6.19.x. See ai/docs/data-model.md.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum ExamSource {
+  MANUAL
+  TEXT
+  IMAGE
+}
+
+/// One measured parameter definition inside an exam type (e.g. "Hemoglobina" in "Morfologia").
+type ParameterDef {
+  key     String
+  name    String
+  unit    String
+  refLow  Float?
+  refHigh Float?
+  aliases String[]
+}
+
+/// A single measured value stored with the examination (snapshot of the definition at that time).
+type ResultValue {
+  key     String
+  name    String
+  value   Float
+  unit    String
+  refLow  Float?
+  refHigh Float?
+}
+
+/// Catalogue entry — what can be examined (diag.pl-style test codes).
+model ExamType {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  code         String         @unique
+  name         String
+  category     String
+  description  String?
+  parameters   ParameterDef[]
+  examinations Examination[]
+}
+
+/// One performed examination with its results.
+model Examination {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  examTypeId String        @db.ObjectId
+  examType   ExamType      @relation(fields: [examTypeId], references: [id])
+  takenAt    DateTime
+  lab        String?
+  notes      String?
+  source     ExamSource    @default(MANUAL)
+  results    ResultValue[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([examTypeId, takenAt])
+}
