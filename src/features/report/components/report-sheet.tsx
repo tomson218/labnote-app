@@ -1,3 +1,4 @@
+import type { User } from '@prisma/client'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { ReportExamination } from '@/features/report/components/report-examination'
@@ -6,7 +7,7 @@ import type { VisitListItem } from '@/features/visits/types/visit-types'
 import { formatDate } from '@/shared/lib/format'
 
 type ReportSheetProps = {
-	patientName: string
+	patientName: User['name']
 	examinations: ExaminationListItem[]
 	visit: VisitListItem | null
 	generatedAt: Date

@@ -1,9 +1,10 @@
+import type { ResultValue } from '@prisma/client'
 import type { TooltipContentProps } from 'recharts'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import type { TrendChartRow } from '@/features/trends/types/trend-types'
 import { formatDate, formatNumber } from '@/shared/lib/format'
 
-type TrendTooltipProps = Pick<TooltipContentProps, 'active' | 'payload'> & { unit: string }
+type TrendTooltipProps = Pick<TooltipContentProps, 'active' | 'payload'> & Pick<ResultValue, 'unit'>
 
 function rowValue({ value, projected }: TrendChartRow) {
 	return value ?? projected ?? 0

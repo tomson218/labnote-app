@@ -1,3 +1,4 @@
+import type { ExamType } from '@prisma/client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
@@ -34,7 +35,7 @@ function ResultsPage() {
 	const { text } = useTranslation()
 	const isEmpty = examinations.length === 0
 
-	function handleFilterChange(examTypeId: string) {
+	function handleFilterChange(examTypeId: ExamType['id']) {
 		navigate({ search: { type: examTypeId || undefined } })
 	}
 

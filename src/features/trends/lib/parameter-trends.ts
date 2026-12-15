@@ -10,7 +10,7 @@ function byOldestFirst(first: Pick<TrendSource, 'takenAt'>, second: Pick<TrendSo
 }
 
 /** Every result of one parameter, oldest first. */
-function measuredResults(key: string, examinations: TrendSource[]): MeasuredResult[] {
+function measuredResults(key: ResultValue['key'], examinations: TrendSource[]): MeasuredResult[] {
 	return examinations
 		.flatMap(({ takenAt, results }) =>
 			results.filter((result) => result.key === key).map((result) => ({ takenAt, result })),

@@ -1,4 +1,4 @@
-import type { ExamSource, ResultValue } from '@prisma/client'
+import type { ExamSource, ExamType, ResultValue } from '@prisma/client'
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/shared/ui/button'
@@ -20,7 +20,7 @@ import { firstIssueMessage } from '@/shared/lib/validation'
 type ExaminationFormProps = {
 	examTypes: ExamTypeWithParameters[]
 	source: ExamSource
-	defaultExamTypeId?: string
+	defaultExamTypeId?: ExamType['id']
 	/** Values we already know, for example parsed from an imported file. */
 	knownResults?: ResultValue[]
 }
@@ -42,12 +42,12 @@ export function ExaminationForm({
 	const hasExamType = examTypeId.length > 0
 	const today = toDateInputValue(new Date())
 
-	function handleExamTypeChange(newExamTypeId: string) {
+	function handleExamTypeChange(newExamTypeId: ExamType['id']) {
 		setExamTypeId(newExamTypeId)
 		setDrafts(draftsWithResults(parametersOf(examTypes, newExamTypeId), knownResults))
 	}
 
-	function handleDraftChange(key: string, field: NumericField, typedValue: string) {
+	function handleDraftChange(key: ResultValue['key'], field: NumericField, typedValue: string) {
 		setDrafts((current) => updateDraft(current, key, field, typedValue))
 	}
 

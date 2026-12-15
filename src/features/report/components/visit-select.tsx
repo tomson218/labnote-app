@@ -1,10 +1,11 @@
+import type { DoctorVisit } from '@prisma/client'
 import { Label } from '@/shared/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/shared/ui/native-select'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 import { formatDateTime } from '@/shared/lib/format'
 
-type VisitSelectProps = { visits: VisitListItem[]; defaultVisitId?: string }
+type VisitSelectProps = { visits: VisitListItem[]; defaultVisitId?: DoctorVisit['id'] }
 
 export function VisitSelect({ visits, defaultVisitId = '' }: VisitSelectProps) {
 	const { text, language } = useTranslation()

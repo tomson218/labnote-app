@@ -1,3 +1,4 @@
+import type { ResultValue } from '@prisma/client'
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { DraftRow } from '@/features/exams/components/draft-row'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
@@ -5,7 +6,7 @@ import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type ResultValuesEditorProps = {
 	drafts: ResultDraft[]
-	onChange: (key: string, field: NumericField, typedValue: string) => void
+	onChange: (key: ResultValue['key'], field: NumericField, typedValue: string) => void
 }
 
 /** Editable grid of values. Reference ranges come prefilled but can be copied from the report. */

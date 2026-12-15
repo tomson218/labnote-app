@@ -1,10 +1,10 @@
-import type { ExamSource, ParameterDef } from '@prisma/client'
+import type { ExamSource, ExamType, ParameterDef } from '@prisma/client'
 import { resultsFromDrafts, type ResultDraft } from '@/features/exams/lib/drafts'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 
 type FormValues = {
 	form: FormData
-	examTypeId: string
+	examTypeId: ExamType['id']
 	source: ExamSource
 	drafts: ResultDraft[]
 }
@@ -25,6 +25,6 @@ export function buildExaminationInput({ form, examTypeId, source, drafts }: Form
 	}
 }
 
-export function parametersOf(examTypes: ExamTypeWithParameters[], examTypeId: string): ParameterDef[] {
+export function parametersOf(examTypes: ExamTypeWithParameters[], examTypeId: ExamType['id']): ParameterDef[] {
 	return examTypes.find(({ id }) => id === examTypeId)?.parameters ?? []
 }

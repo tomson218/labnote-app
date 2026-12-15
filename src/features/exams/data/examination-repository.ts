@@ -1,12 +1,13 @@
 // Database access for examinations. Server only. Every query is limited to one user's data.
+import type { Examination, User } from '@prisma/client'
 import { db } from '@/shared/lib/db'
 import type { ExaminationInput } from '@/features/exams/types/exam-types'
 
 const examTypeSummary = { id: true, code: true, name: true, category: true } as const
 
-type ExaminationFilter = { examTypeId?: string }
+type ExaminationFilter = Partial<Pick<Examination, 'examTypeId'>>
 
-export function listExaminations(userId: string, { examTypeId }: ExaminationFilter = {}) {
+export function listExaminations(userId: User['id'], { examTypeId }: ExaminationFilter = {}) {
 	return db.examination.findMany({
 		where: { userId, examTypeId },
 		select: {
@@ -21,7 +22,7 @@ export function listExaminations(userId: string, { examTypeId }: ExaminationFilt
 	})
 }
 
-export function getExamination(userId: string, id: string) {
+export function getExamination(userId: User['id'], id: Examination['id']) {
 	return db.examination.findFirst({
 		where: { id, userId },
 		include: { examType: { select: examTypeSummary } },
@@ -33,7 +34,7 @@ export function createExamination(input: ExaminationInput) {
 }
 
 /** Returns how many examinations were deleted (0 when the id belongs to someone else). */
-export async function deleteExamination(userId: string, id: string) {
+export async function deleteExamination(userId: User['id'], id: Examination['id']) {
 	const { count } = await db.examination.deleteMany({ where: { id, userId } })
 	return count
 }

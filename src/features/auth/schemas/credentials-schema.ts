@@ -1,4 +1,4 @@
-import type { User } from '@prisma/client'
+import type { Account, User } from '@prisma/client'
 import { z } from 'zod'
 
 const MIN_PASSWORD_LENGTH = 8
@@ -12,6 +12,6 @@ export const signUpSchema = signInSchema.extend({
 	name: z.string().trim().min(1, 'nameRequired').max(80),
 })
 
-export type SignInValues = Pick<User, 'email'> & { password: string }
+export type SignInValues = Pick<User, 'email'> & { password: NonNullable<Account['password']> }
 
 export type SignUpValues = SignInValues & Pick<User, 'name'>

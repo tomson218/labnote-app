@@ -1,3 +1,4 @@
+import type { ExamType } from '@prisma/client'
 import type { ChangeEvent } from 'react'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/shared/ui/native-select'
 import type { ExamTypeSummary } from '@/features/exams/types/exam-types'
@@ -6,7 +7,7 @@ type ExamTypeSelectProps = {
 	id: string
 	examTypes: ExamTypeSummary[]
 	value: string
-	onChange: (examTypeId: string) => void
+	onChange: (examTypeId: ExamType['id']) => void
 	placeholder: string
 }
 

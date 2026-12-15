@@ -1,3 +1,4 @@
+import type { Examination } from '@prisma/client'
 import { ExaminationOption } from '@/features/exams/components/examination-option'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 
@@ -7,7 +8,7 @@ type ExaminationPickerProps = {
 	examinations: ExaminationListItem[]
 	/** Form field name; every checked box sends one examination id. */
 	name: string
-	defaultSelectedIds?: string[]
+	defaultSelectedIds?: Examination['id'][]
 }
 
 /** Checkboxes for the user's examinations, read with `FormData.getAll(name)`. */

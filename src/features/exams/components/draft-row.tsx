@@ -1,3 +1,4 @@
+import type { ResultValue } from '@prisma/client'
 import { Input } from '@/shared/ui/input'
 import { TableCell, TableRow } from '@/shared/ui/table'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
@@ -5,7 +6,7 @@ import { useTranslation } from '@/features/language/hooks/use-translation'
 
 type DraftRowProps = {
 	draft: ResultDraft
-	onChange: (key: string, field: NumericField, typedValue: string) => void
+	onChange: (key: ResultValue['key'], field: NumericField, typedValue: string) => void
 }
 
 const numberInputProps = { inputMode: 'decimal', autoComplete: 'off', className: 'num h-8' } as const

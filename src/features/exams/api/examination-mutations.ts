@@ -1,3 +1,4 @@
+import type { Examination } from '@prisma/client'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { examinationKeys } from '@/features/exams/api/examination-queries'
 import { removeExamination, saveExamination } from '@/features/exams/server/examination-functions'
@@ -14,7 +15,7 @@ export function useSaveExamination() {
 export function useDeleteExamination() {
 	const queryClient = useQueryClient()
 	return useMutation({
-		mutationFn: (id: string) => removeExamination({ data: id }),
+		mutationFn: (id: Examination['id']) => removeExamination({ data: id }),
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: examinationKeys.all }),
 	})
 }

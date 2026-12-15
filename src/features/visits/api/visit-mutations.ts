@@ -1,3 +1,4 @@
+import type { DoctorVisit } from '@prisma/client'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { visitKeys } from '@/features/visits/api/visit-queries'
 import { changeVisit, removeVisit, saveVisit } from '@/features/visits/server/visit-functions'
@@ -27,7 +28,7 @@ export function useChangeVisit() {
 export function useDeleteVisit() {
 	const invalidateVisits = useInvalidateVisits()
 	return useMutation({
-		mutationFn: (id: string) => removeVisit({ data: id }),
+		mutationFn: (id: DoctorVisit['id']) => removeVisit({ data: id }),
 		onSuccess: invalidateVisits,
 	})
 }

@@ -1,4 +1,5 @@
 // Server functions for doctor visits. `authMiddleware` puts the signed-in user's id into `context.userId`.
+import type { User } from '@prisma/client'
 import { notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { authMiddleware } from '@/features/auth/server/auth-middleware'
@@ -15,7 +16,7 @@ import { visitInputSchema, visitUpdateSchema } from '@/features/visits/schemas/v
 import type { VisitPayload } from '@/features/visits/types/visit-types'
 
 /** A visit may only link the user's own examinations. */
-async function withOwnExaminations(userId: string, visit: VisitPayload) {
+async function withOwnExaminations(userId: User['id'], visit: VisitPayload) {
 	return { ...visit, examinationIds: await ownExaminationIds(userId, visit.examinationIds) }
 }
 

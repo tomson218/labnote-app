@@ -1,8 +1,9 @@
+import type { ExamType } from '@prisma/client'
 import { ExamTypeCard } from '@/features/exams/components/exam-type-card'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 
 type ExamCategorySectionProps = {
-	category: string
+	category: ExamType['category']
 	examTypes: ExamTypeWithParameters[]
 }
 

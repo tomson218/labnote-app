@@ -22,10 +22,10 @@ export type TrendOutlook = 'outOfRange' | 'leavingRange' | 'stable'
 export type WatchEntry = { examType: ExamTypeWithParameters; trend: ParameterTrend; outlook: TrendOutlook }
 
 /** A row for the chart. `projected` draws the dashed line from the last value to the projection. */
-export type TrendChartRow = {
+export type TrendChartRow = Pick<TrendPoint, 'flag'> & {
+	/** `takenAt` in milliseconds, so Recharts can use a numeric time axis. */
 	time: number
-	value: number | null
-	projected: number | null
-	flag: ResultFlag
+	value: ResultValue['value'] | null
+	projected: ResultValue['value'] | null
 	isProjection: boolean
 }

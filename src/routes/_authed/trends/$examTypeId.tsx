@@ -1,3 +1,4 @@
+import type { ExamType } from '@prisma/client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { EmptyState } from '@/shared/components/empty-state'
@@ -9,7 +10,7 @@ import { useTranslation } from '@/features/language/hooks/use-translation'
 import { ParameterTrendCard } from '@/features/trends/components/parameter-trend-card'
 import { buildParameterTrends } from '@/features/trends/lib/parameter-trends'
 
-function findExamType(examTypes: ExamTypeWithParameters[], examTypeId: string) {
+function findExamType(examTypes: ExamTypeWithParameters[], examTypeId: ExamType['id']) {
 	const examType = examTypes.find(({ id }) => id === examTypeId)
 	if (!examType) throw notFound()
 	return examType

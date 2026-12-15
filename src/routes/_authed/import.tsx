@@ -1,4 +1,4 @@
-import type { ResultValue } from '@prisma/client'
+import type { Examination } from '@prisma/client'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/_authed/import')({
 	component: ImportPage,
 })
 
-type Detection = { attempt: number; examTypeId: string; results: ResultValue[] }
+type Detection = Pick<Examination, 'examTypeId' | 'results'> & { attempt: number }
 
 function errorCodeOf(error: unknown) {
 	if (error instanceof Error) return error.message

@@ -1,3 +1,4 @@
+import type { ResultValue } from '@prisma/client'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FlagBadge } from '@/features/exams/components/flag-badge'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -6,7 +7,7 @@ import { formatDate, formatNumber } from '@/shared/lib/format'
 
 type TrendTableProps = { trend: ParameterTrend }
 
-type TrendTableRowProps = { point: TrendPoint; unit: string; isProjection: boolean }
+type TrendTableRowProps = { point: TrendPoint; unit: ResultValue['unit']; isProjection: boolean }
 
 function TrendTableRow({ point, unit, isProjection }: TrendTableRowProps) {
 	const { text, language } = useTranslation()
