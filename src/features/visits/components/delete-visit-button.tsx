@@ -8,12 +8,12 @@ type DeleteVisitButtonProps = { visitId: DoctorVisit['id'] }
 
 export function DeleteVisitButton({ visitId }: DeleteVisitButtonProps) {
 	const { text } = useTranslation()
-	const deleteMutation = useDeleteVisit()
+	const { mutateAsync: deleteVisit, isPending, isError } = useDeleteVisit()
 
 	async function handleClick() {
 		if (!window.confirm(text.visits.deleteConfirm)) return
 		try {
-			await deleteMutation.mutateAsync(visitId)
+			await deleteVisit(visitId)
 		} catch {
 			// The error below explains what happened.
 		}
@@ -21,10 +21,10 @@ export function DeleteVisitButton({ visitId }: DeleteVisitButtonProps) {
 
 	return (
 		<>
-			<Button variant="ghost" size="sm" onClick={handleClick} disabled={deleteMutation.isPending}>
+			<Button variant="ghost" size="sm" onClick={handleClick} disabled={isPending}>
 				<Trash2 /> {text.common.delete}
 			</Button>
-			{deleteMutation.isError && (
+			{isError && (
 				<p role="alert" className="field-error">
 					{text.errors.visitDeleteFailed}
 				</p>

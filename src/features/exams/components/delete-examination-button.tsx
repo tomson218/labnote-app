@@ -10,12 +10,12 @@ type DeleteExaminationButtonProps = { examinationId: Examination['id'] }
 export function DeleteExaminationButton({ examinationId }: DeleteExaminationButtonProps) {
 	const navigate = useNavigate()
 	const { text } = useTranslation()
-	const deleteMutation = useDeleteExamination()
+	const { mutateAsync: deleteExamination, isPending, isError } = useDeleteExamination()
 
 	async function handleClick() {
 		if (!window.confirm(text.examination.deleteConfirm)) return
 		try {
-			await deleteMutation.mutateAsync(examinationId)
+			await deleteExamination(examinationId)
 			await navigate({ to: '/results' })
 		} catch {
 			// The button becomes clickable again and the error below explains what happened.
@@ -24,10 +24,10 @@ export function DeleteExaminationButton({ examinationId }: DeleteExaminationButt
 
 	return (
 		<>
-			<Button variant="outline" onClick={handleClick} disabled={deleteMutation.isPending}>
+			<Button variant="outline" onClick={handleClick} disabled={isPending}>
 				<Trash2 /> {text.common.delete}
 			</Button>
-			{deleteMutation.isError && (
+			{isError && (
 				<p role="alert" className="field-error">
 					{text.errors.deleteFailed}
 				</p>

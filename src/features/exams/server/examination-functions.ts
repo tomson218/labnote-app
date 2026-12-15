@@ -29,7 +29,7 @@ export const fetchExamination = createServerFn({ method: 'GET' })
 		return examination
 	})
 
-export const saveExamination = createServerFn({ method: 'POST' })
+export const addExamination = createServerFn({ method: 'POST' })
 	.middleware([authMiddleware])
 	.validator(examinationInputSchema)
 	.handler(({ data, context }) => createExamination({ ...data, userId: context.userId }))

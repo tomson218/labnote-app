@@ -10,7 +10,7 @@ import { ResultValuesEditor } from '@/features/exams/components/result-values-ed
 import { draftsWithResults, updateDraft, type NumericField } from '@/features/exams/lib/drafts'
 import { buildExaminationInput, parametersOf } from '@/features/exams/lib/examination-form'
 import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
-import { useSaveExamination } from '@/features/exams/api/examination-mutations'
+import { useCreateExamination } from '@/features/exams/api/examination-mutations'
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { translateError } from '@/features/language/lib/translate-error'
@@ -38,7 +38,7 @@ export function ExaminationForm({
 		draftsWithResults(parametersOf(examTypes, defaultExamTypeId), knownResults),
 	)
 	const [errorCode, setErrorCode] = useState<string | null>(null)
-	const saveMutation = useSaveExamination()
+	const { mutateAsync: createExamination, isPending } = useCreateExamination()
 	const hasExamType = examTypeId.length > 0
 	const today = toDateInputValue(new Date())
 
@@ -53,7 +53,7 @@ export function ExaminationForm({
 
 	async function save(payload: ExaminationPayload) {
 		try {
-			const { id } = await saveMutation.mutateAsync(payload)
+			const { id } = await createExamination(payload)
 			await navigate({ to: '/results/$id', params: { id } })
 		} catch {
 			setErrorCode('saveFailed')
@@ -125,8 +125,8 @@ export function ExaminationForm({
 			)}
 
 			<footer className="actions justify-end">
-				<Button type="submit" size="lg" disabled={saveMutation.isPending}>
-					{saveMutation.isPending ? text.form.saving : text.form.save}
+				<Button type="submit" size="lg" disabled={isPending}>
+					{isPending ? text.form.saving : text.form.save}
 				</Button>
 			</footer>
 		</form>

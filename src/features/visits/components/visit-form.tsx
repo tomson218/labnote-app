@@ -10,7 +10,7 @@ import { useTranslation } from '@/features/language/hooks/use-translation'
 import { translateError } from '@/features/language/lib/translate-error'
 import { readVisitForm } from '@/features/visits/lib/visit-form'
 import { toDateTimeInputValue } from '@/features/visits/lib/visit-timeline'
-import { useChangeVisit, useSaveVisit } from '@/features/visits/api/visit-mutations'
+import { useUpdateVisit, useCreateVisit } from '@/features/visits/api/visit-mutations'
 import { visitInputSchema } from '@/features/visits/schemas/visit-schema'
 import type { VisitListItem, VisitPayload } from '@/features/visits/types/visit-types'
 import { firstIssueMessage } from '@/shared/lib/validation'
@@ -24,18 +24,18 @@ type VisitFormProps = {
 export function VisitForm({ examinations, visit }: VisitFormProps) {
 	const { text } = useTranslation()
 	const navigate = useNavigate()
-	const saveMutation = useSaveVisit()
-	const changeMutation = useChangeVisit()
+	const { mutateAsync: createVisit, isPending: isCreating } = useCreateVisit()
+	const { mutateAsync: updateVisit, isPending: isUpdating } = useUpdateVisit()
 	const [errorCode, setErrorCode] = useState<string | null>(null)
-	const isPending = saveMutation.isPending || changeMutation.isPending
+	const isPending = isCreating || isUpdating
 	const defaultDate = toDateTimeInputValue(visit?.visitedAt ?? new Date())
 
 	async function persist(payload: VisitPayload) {
 		if (visit) {
-			await changeMutation.mutateAsync({ id: visit.id, visit: payload })
+			await updateVisit({ id: visit.id, visit: payload })
 			return
 		}
-		await saveMutation.mutateAsync(payload)
+		await createVisit(payload)
 	}
 
 	async function save(payload: VisitPayload) {

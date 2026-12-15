@@ -1,7 +1,7 @@
 import type { DoctorVisit } from '@prisma/client'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { visitKeys } from '@/features/visits/api/visit-queries'
-import { changeVisit, removeVisit, saveVisit } from '@/features/visits/server/visit-functions'
+import { editVisit, removeVisit, addVisit } from '@/features/visits/server/visit-functions'
 import type { VisitPayload, VisitUpdate } from '@/features/visits/types/visit-types'
 
 function useInvalidateVisits() {
@@ -9,18 +9,18 @@ function useInvalidateVisits() {
 	return () => queryClient.invalidateQueries({ queryKey: visitKeys.all })
 }
 
-export function useSaveVisit() {
+export function useCreateVisit() {
 	const invalidateVisits = useInvalidateVisits()
 	return useMutation({
-		mutationFn: (payload: VisitPayload) => saveVisit({ data: payload }),
+		mutationFn: (payload: VisitPayload) => addVisit({ data: payload }),
 		onSuccess: invalidateVisits,
 	})
 }
 
-export function useChangeVisit() {
+export function useUpdateVisit() {
 	const invalidateVisits = useInvalidateVisits()
 	return useMutation({
-		mutationFn: (update: VisitUpdate) => changeVisit({ data: update }),
+		mutationFn: (update: VisitUpdate) => editVisit({ data: update }),
 		onSuccess: invalidateVisits,
 	})
 }

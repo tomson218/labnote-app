@@ -33,7 +33,7 @@ export const fetchVisit = createServerFn({ method: 'GET' })
 		return visit
 	})
 
-export const saveVisit = createServerFn({ method: 'POST' })
+export const addVisit = createServerFn({ method: 'POST' })
 	.middleware([authMiddleware])
 	.validator(visitInputSchema)
 	.handler(async ({ data, context }) => {
@@ -41,7 +41,7 @@ export const saveVisit = createServerFn({ method: 'POST' })
 		return createVisit({ ...visit, userId: context.userId })
 	})
 
-export const changeVisit = createServerFn({ method: 'POST' })
+export const editVisit = createServerFn({ method: 'POST' })
 	.middleware([authMiddleware])
 	.validator(visitUpdateSchema)
 	.handler(async ({ data, context }) => {
