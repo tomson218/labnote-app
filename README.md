@@ -1,22 +1,73 @@
 # labnote.
 
-Your personal lab notebook: keep examination results (blood work, hormones, vitamins…) in a local MongoDB, see what is out of range, and import results from report text files.
+Your personal lab notebook. Keep examination results (blood work, hormones, vitamins…) in your own MongoDB, see what is out of range, follow trends, prepare doctor visits and print a report for your doctor. English and Polish.
+
+> Not medical advice. Reference ranges are generic; always use the ones on your lab report and talk to your doctor.
+
+## Features
+
+- **Results**: enter by hand or import from a report's text; values are checked against reference ranges (low / normal / high).
+- **Trends**: a chart and a table per parameter, with a straight-line projection and a list of values that are, or are heading, out of range.
+- **Doctor visits**: date, doctor, notes and the examinations to discuss.
+- **Report / PDF**: pick examinations (and a visit), then print or "Save as PDF".
+- **AI explanation** (optional): Claude explains the values in plain words. It is not a doctor and the app says so. Off unless `ANTHROPIC_API_KEY` is set.
+- **Accounts**: e-mail + password (hashed with scrypt by Better Auth) or Google. Every page except login and register needs a session.
+- **Languages**: English and Polish, switch in the header.
 
 ## Quick start
 
-붿`붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿`붿`
+```bash
+pnpm install
+cp .env.example .env          # then set BETTER_AUTH_SECRET (openssl rand -base64 32)
+pnpm db:up                    # MongoDB for dev (:27017) and tests (:27018), bound to 127.0.0.1
+pnpm db:push && pnpm db:seed  # schema + exam catalogue
+pnpm dev                      # http://localhost:3000
+```
 
-Run the production build in Docker: 붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿`.
+Optional:
+
+- Google login: set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+- AI explanations: set `ANTHROPIC_API_KEY` (a key from the Claude Console). Without it the button is hidden.
+
+Production build in Docker: `cp .env.docker.example .env.docker`, fill it in, then `docker compose --profile app up app`. No secrets live in `docker-compose.yml` or the CI workflow.
 
 ## Scripts
 
-| Script                                                                        | What it does                                |
-| ----------------------------------------------------------------------------- | ------------------------------------------- |
-| 붿붿붿붿붿붿붿붿붿붿붿붿붿붿`                                   | prettier, eslint, tsc, knip, unit tests     |
-| 붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿`  | repository tests against the second MongoDB |
-| 붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿`                          | Playwright against a built app + test DB    |
-| 붿붿붿붿붿붿붿붿붿붿붿붿붿붿붿` / 붿붿붿붿붿붿붿붿붿` | auto-fix                                    |
+| Script                          | What it does                                                        |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `pnpm check`                    | prettier, eslint, tsc, knip, unit tests                             |
+| `pnpm test:coverage`            | unit + integration tests with the 80% coverage gate (needs `db:up`) |
+| `pnpm test:integration`         | repository tests against the second MongoDB                         |
+| `pnpm test:e2e`                 | Playwright against a production build and the test DB               |
+| `pnpm lint:fix` / `pnpm format` | auto-fix                                                            |
 
-Docs for contributors and AI agents: [CLAUDE.md](CLAUDE.md) and [ai/docs](ai/docs).
+## Tests and coverage
 
-> Not medical advice. Reference ranges are generic; always use the ones on your lab report and talk to your doctor.
+| Suite       | Tests | Runs against                               |
+| ----------- | ----: | ------------------------------------------ |
+| Unit        |   140 | jsdom; server functions and SDKs mocked    |
+| Integration |     9 | second MongoDB (`labnote_test`)            |
+| E2E         |    13 | production build + `labnote_e2e`, Chromium |
+
+Coverage of `src/features` and `src/shared` (unit + integration, `pnpm test:coverage`). CI fails under **80%** on any column.
+
+| Area                 | Statements |  Branches | Functions |     Lines |
+| -------------------- | ---------: | --------: | --------: | --------: |
+| features/auth        |      97.2% |     91.7% |    100.0% |     98.5% |
+| features/exams       |      99.5% |     93.5% |    100.0% |    100.0% |
+| features/explanation |      97.0% |     88.9% |    100.0% |     96.7% |
+| features/import      |      98.5% |     87.5% |    100.0% |    100.0% |
+| features/language    |      89.1% |     90.5% |     80.0% |     88.0% |
+| features/report      |     100.0% |     95.0% |    100.0% |    100.0% |
+| features/trends      |      98.1% |     94.0% |     96.8% |     98.5% |
+| features/visits      |     100.0% |     97.1% |    100.0% |    100.0% |
+| shared/components    |     100.0% |    100.0% |    100.0% |    100.0% |
+| shared/layout        |     100.0% |    100.0% |    100.0% |    100.0% |
+| shared/lib           |     100.0% |     80.0% |    100.0% |    100.0% |
+| **Total**            |  **98.1%** | **92.6%** | **97.5%** | **98.5%** |
+
+Not in that table: routes, server functions, the Better Auth server config and the generated shadcn components. They run only inside the real server, so the e2e suite covers them. Measured on 2026-12-15.
+
+## Docs
+
+For contributors and AI agents: [CLAUDE.md](CLAUDE.md) and [ai/docs](ai/docs). The plan for OCR, PDF import and Google Calendar reminders is in [ai/docs/roadmap.md](ai/docs/roadmap.md).
