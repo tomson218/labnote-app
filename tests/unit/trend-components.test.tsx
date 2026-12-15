@@ -49,7 +49,7 @@ describe('<ParameterTrendCard />', () => {
 		expect(card.getByText('Latest')).toBeInTheDocument()
 		expect(card.getByText('Next (projected)')).toBeInTheDocument()
 		expect(card.getByText('Heading out of range')).toBeInTheDocument()
-		expect(card.getByRole('figure', { name: 'Glukoza over time' })).toBeInTheDocument()
+		expect(card.getByRole('figure', { name: 'Glucose over time' })).toBeInTheDocument()
 		expect(card.getAllByRole('row')).toHaveLength(5)
 	})
 
