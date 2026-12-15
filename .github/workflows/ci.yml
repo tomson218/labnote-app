@@ -35,7 +35,7 @@ jobs:
       - run: pnpm build
 
   integration:
-    name: Integration tests (MongoDB)
+    name: Unit + integration tests with coverage (MongoDB)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -46,7 +46,8 @@ jobs:
           cache: pnpm
       - run: docker compose up -d mongo-test --wait
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test:integration
+      # Fails when lines, statements, functions or branches drop below 80%.
+      - run: pnpm test:coverage
         env:
           DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_TEST }}
 

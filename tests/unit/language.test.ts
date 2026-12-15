@@ -43,3 +43,21 @@ describe('format', () => {
 		expect(formatDate(date, 'en')).toContain('Mar')
 	})
 })
+
+describe('Polish plurals', () => {
+	const text = pl
+
+	it.each([
+		[1, '1 badanie'],
+		[3, '3 badania'],
+		[5, '5 badań'],
+		[13, '13 badań'],
+		[22, '22 badania'],
+	])('%i -> %s', (count, expected) => {
+		expect(text.trends.examinationsCount(count)).toBe(expected)
+	})
+
+	it('also counts parameters', () => {
+		expect(text.trends.parametersCount(2)).toBe('2 parametry')
+	})
+})

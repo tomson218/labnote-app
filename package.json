@@ -23,6 +23,7 @@
 		"test": "vitest run --project unit",
 		"test:watch": "vitest --project unit",
 		"test:integration": "vitest run --project integration",
+		"test:coverage": "vitest run --coverage",
 		"test:e2e": "vite build && playwright test",
 		"e2e:serve": "vite build && node --env-file-if-exists=.env --env-file=tests/e2e/e2e.env .output/server/index.mjs",
 		"check": "prettier --check . && eslint . && tsc --noEmit && knip && vitest run --project unit",
