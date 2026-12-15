@@ -26,7 +26,7 @@ describe('<VisitSection />', () => {
 		expect(card.getByRole('heading', { name: 'dr Anna Lis' })).toBeInTheDocument()
 		expect(card.getByText('Internist')).toBeInTheDocument()
 		expect(card.getByText('Ask about the glucose.')).toBeInTheDocument()
-		expect(card.getByRole('link', { name: /Glukoza na czczo/ })).toHaveAttribute(
+		expect(card.getByRole('link', { name: /Fasting glucose/ })).toHaveAttribute(
 			'href',
 			`/results/${examination.id}`,
 		)

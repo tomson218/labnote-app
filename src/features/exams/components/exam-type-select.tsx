@@ -2,6 +2,7 @@ import type { ExamType } from '@prisma/client'
 import type { ChangeEvent } from 'react'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/shared/ui/native-select'
 import type { ExamTypeSummary } from '@/features/exams/types/exam-types'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 type ExamTypeSelectProps = {
 	id: string
@@ -16,6 +17,7 @@ function groupByCategory(examTypes: ExamTypeSummary[]) {
 }
 
 export function ExamTypeSelect({ id, examTypes, value, onChange, placeholder }: ExamTypeSelectProps) {
+	const { examTypeName, categoryName } = useCatalogNames()
 	const groups = groupByCategory(examTypes)
 
 	function handleChange({ target }: ChangeEvent<HTMLSelectElement>) {
@@ -26,10 +28,10 @@ export function ExamTypeSelect({ id, examTypes, value, onChange, placeholder }: 
 		<NativeSelect id={id} className="min-w-64" value={value} onChange={handleChange}>
 			<NativeSelectOption value="">{placeholder}</NativeSelectOption>
 			{groups.map(([category, items]) => (
-				<NativeSelectOptGroup key={category} label={category}>
-					{items.map(({ id: examTypeId, name }) => (
-						<NativeSelectOption key={examTypeId} value={examTypeId}>
-							{name}
+				<NativeSelectOptGroup key={category} label={categoryName(category)}>
+					{items.map((examType) => (
+						<NativeSelectOption key={examType.id} value={examType.id}>
+							{examTypeName(examType)}
 						</NativeSelectOption>
 					))}
 				</NativeSelectOptGroup>

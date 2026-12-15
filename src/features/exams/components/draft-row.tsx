@@ -7,6 +7,7 @@ import type { ResultDraft } from '@/features/exams/lib/drafts'
 import type { ExaminationFormValues } from '@/features/exams/schemas/examination-form-schema'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { keepDecimalText } from '@/shared/lib/format'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 type DraftRowProps = {
 	/** Position in the form's `drafts` field array. */
@@ -25,7 +26,9 @@ export function DraftRow({ index, draft }: DraftRowProps) {
 		setValue,
 		formState: { isSubmitted },
 	} = useFormContext<ExaminationFormValues>()
-	const { key, name, unit } = draft
+	const { parameterName } = useCatalogNames()
+	const { key, unit } = draft
+	const name = parameterName(draft)
 	const valueId = `value-${key}`
 
 	/** Registers a number field that throws away anything typed or pasted that is not part of a number. */
