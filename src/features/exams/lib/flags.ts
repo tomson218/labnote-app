@@ -7,9 +7,12 @@ export function flagFor({ value, refLow, refHigh }: RangeInput): ResultFlag {
 	return 'normal'
 }
 
-export function isOutOfRange(result: RangeInput) {
-	const flag = flagFor(result)
+export function isOutsideRange(flag: ResultFlag) {
 	return flag === 'low' || flag === 'high'
+}
+
+export function isOutOfRange(result: RangeInput) {
+	return isOutsideRange(flagFor(result))
 }
 
 export function countOutOfRange(results: RangeInput[]) {
