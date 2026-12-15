@@ -64,6 +64,23 @@ model Examination {
   @@index([userId, examTypeId, takenAt])
 }
 
+// A visit to a doctor: planned (in the future) or done (in the past), with the user's own notes
+// and the examinations they want to show or discussed.
+model DoctorVisit {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitedAt      DateTime
+  doctor         String
+  specialty      String?
+  notes          String?
+  examinationIds String[] @db.ObjectId
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId, visitedAt])
+}
+
 // Better Auth models below — regenerate with `pnpm dlx auth@1.7.30 generate` after changing auth plugins.
 model User {
   id            String        @id @map("_id")
@@ -76,6 +93,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   examinations  Examination[]
+  doctorVisits  DoctorVisit[] // added by hand: keep it when regenerating the auth models
 
   @@unique([email])
   @@map("user")
