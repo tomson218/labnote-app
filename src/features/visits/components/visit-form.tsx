@@ -1,9 +1,9 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
+import { Textarea } from '@/shared/ui/textarea'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
@@ -13,7 +13,7 @@ import { toDateTimeInputValue } from '@/features/visits/lib/visit-timeline'
 import { useChangeVisit, useSaveVisit } from '@/features/visits/queries/visit-mutations'
 import { visitInputSchema } from '@/features/visits/schemas/visit-schema'
 import type { VisitListItem, VisitPayload } from '@/features/visits/types/visit-types'
-import { firstIssueMessage } from '@/lib/validation'
+import { firstIssueMessage } from '@/shared/lib/validation'
 
 type VisitFormProps = {
 	examinations: ExaminationListItem[]

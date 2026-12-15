@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import type { FormEvent } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'

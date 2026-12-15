@@ -1,7 +1,7 @@
 import type { TooltipContentProps } from 'recharts'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { TrendChartRow } from '@/features/trends/types/trend-types'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/shared/lib/format'
 
 type TrendTooltipProps = Pick<TooltipContentProps, 'active' | 'payload'> & { unit: string }
 

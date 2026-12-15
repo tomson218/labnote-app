@@ -1,8 +1,8 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FlagBadge } from '@/features/exams/components/flag-badge'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { ParameterTrend, TrendPoint } from '@/features/trends/types/trend-types'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/shared/lib/format'
 
 type TrendTableProps = { trend: ParameterTrend }
 

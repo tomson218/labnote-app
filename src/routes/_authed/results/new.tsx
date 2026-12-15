@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
-import { PageHeader } from '@/components/page-header'
+import { PageHeader } from '@/shared/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
 import { examTypesQueryOptions } from '@/features/exams/queries/exam-type-queries'

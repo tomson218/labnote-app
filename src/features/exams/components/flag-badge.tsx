@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/ui/badge'
 import type { ResultFlag } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 

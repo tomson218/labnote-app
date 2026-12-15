@@ -1,4 +1,4 @@
-// Runs in the test worker before any test file imports `@/lib/db`.
+// Runs in the test worker before any test file imports `@/shared/lib/db`.
 import { afterAll, beforeEach } from 'vitest'
 import { assertTestDatabase, testDatabaseUrl } from '@tests/setup/test-db'
 
@@ -6,7 +6,7 @@ const url = testDatabaseUrl('labnote_test')
 assertTestDatabase(url)
 process.env.DATABASE_URL = url
 
-const { db } = await import('@/lib/db')
+const { db } = await import('@/shared/lib/db')
 
 /** Every test starts from an empty database. Children are removed before their parents. */
 beforeEach(async () => {

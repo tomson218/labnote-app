@@ -1,12 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { Pencil, Printer } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { DeleteVisitButton } from '@/features/visits/components/delete-visit-button'
 import { LinkedExaminations } from '@/features/visits/components/linked-examinations'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
-import { formatDateTime } from '@/lib/format'
+import { formatDateTime } from '@/shared/lib/format'
 
 type VisitCardProps = { visit: VisitListItem; linkedExaminations: ExaminationListItem[] }
 

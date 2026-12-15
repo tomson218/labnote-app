@@ -1,5 +1,5 @@
-import { Input } from '@/components/ui/input'
-import { TableCell, TableRow } from '@/components/ui/table'
+import { Input } from '@/shared/ui/input'
+import { TableCell, TableRow } from '@/shared/ui/table'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 

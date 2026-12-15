@@ -1,5 +1,5 @@
 import { useRouter } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { LOCALES, localeNames } from '@/features/i18n/lib/locales'
 import { saveLocale } from '@/features/i18n/server/locale-functions'

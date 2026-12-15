@@ -1,11 +1,11 @@
 import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { AppFooter } from '@/components/layout/app-footer'
-import { AppHeader } from '@/components/layout/app-header'
+import { AppFooter } from '@/shared/layout/app-footer'
+import { AppHeader } from '@/shared/layout/app-header'
 import { fetchSessionUser } from '@/features/auth/server/session-functions'
 import { I18nProvider } from '@/features/i18n/components/i18n-provider'
 import { fetchLocale } from '@/features/i18n/server/locale-functions'
-import type { RouterContext } from '@/lib/router-context'
+import type { RouterContext } from '@/shared/lib/router-context'
 import appCss from '@/styles/app.css?url'
 
 type RootDocumentProps = { children: ReactNode }

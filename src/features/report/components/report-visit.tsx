@@ -1,6 +1,6 @@
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
-import { formatDateTime } from '@/lib/format'
+import { formatDateTime } from '@/shared/lib/format'
 
 type ReportVisitProps = { visit: VisitListItem }
 

@@ -4,7 +4,7 @@ import { buildChartRows, chartScale } from '@/features/trends/lib/chart-rows'
 import { TrendDot } from '@/features/trends/components/trend-dot'
 import { TrendTooltip } from '@/features/trends/components/trend-tooltip'
 import type { ParameterTrend } from '@/features/trends/types/trend-types'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/shared/lib/format'
 
 type ParameterTrendChartProps = { trend: ParameterTrend }
 

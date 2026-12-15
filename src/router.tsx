@@ -1,9 +1,9 @@
 import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
-import { RouteError } from '@/components/route-error'
-import { RouteNotFound } from '@/components/route-not-found'
+import { RouteError } from '@/shared/components/route-error'
+import { RouteNotFound } from '@/shared/components/route-not-found'
 import { DEFAULT_LOCALE } from '@/features/i18n/lib/locales'
-import { createQueryClient } from '@/lib/query-client'
+import { createQueryClient } from '@/shared/lib/query-client'
 import { routeTree } from '@/routeTree.gen'
 
 export function getRouter() {

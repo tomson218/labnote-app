@@ -1,5 +1,5 @@
 import type { ParameterDef, ResultValue } from '@prisma/client'
-import { parseDecimal } from '@/lib/format'
+import { parseDecimal } from '@/shared/lib/format'
 
 export type NumericField = 'value' | 'refLow' | 'refHigh'
 

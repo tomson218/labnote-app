@@ -1,5 +1,5 @@
 import { CircleCheck, TrendingUp, TriangleAlert, type LucideIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { Badge } from '@/shared/ui/badge'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { TrendOutlook } from '@/features/trends/types/trend-types'
 

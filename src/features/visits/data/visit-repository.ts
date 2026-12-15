@@ -1,5 +1,5 @@
 // Database access for doctor visits. Server only. Every query is limited to one user's data.
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 import type { VisitInput, VisitPayload } from '@/features/visits/types/visit-types'
 
 const visitListFields = {

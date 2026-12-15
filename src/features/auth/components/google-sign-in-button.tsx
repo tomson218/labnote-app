@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { authClient } from '@/features/auth/lib/auth-client'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 

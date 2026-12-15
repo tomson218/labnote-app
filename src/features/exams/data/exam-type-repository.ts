@@ -1,5 +1,5 @@
 // Database access for the exam catalogue. Server only.
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 
 export function listExamTypes() {
 	return db.examType.findMany({

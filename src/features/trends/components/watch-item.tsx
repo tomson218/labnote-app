@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { OutlookBadge } from '@/features/trends/components/outlook-badge'
 import type { WatchEntry } from '@/features/trends/types/trend-types'
-import { formatNumber } from '@/lib/format'
+import { formatNumber } from '@/shared/lib/format'
 
 type WatchItemProps = { item: WatchEntry }
 

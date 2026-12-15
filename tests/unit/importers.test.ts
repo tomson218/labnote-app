@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { findImporter } from '@/features/import/lib/file-importers'
-import { parseDecimal } from '@/lib/format'
+import { parseDecimal } from '@/shared/lib/format'
 
 describe('findImporter', () => {
 	it('reads text files', async () => {

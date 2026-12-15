@@ -3,7 +3,7 @@ import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { ReportExamination } from '@/features/report/components/report-examination'
 import { ReportVisit } from '@/features/report/components/report-visit'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
-import { formatDate } from '@/lib/format'
+import { formatDate } from '@/shared/lib/format'
 
 type ReportSheetProps = {
 	patientName: string

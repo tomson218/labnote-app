@@ -1,7 +1,7 @@
 import { FlagBadge } from '@/features/exams/components/flag-badge'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { TrendPoint } from '@/features/trends/types/trend-types'
-import { formatNumber } from '@/lib/format'
+import { formatNumber } from '@/shared/lib/format'
 
 type TrendFigureProps = { label: string; point: TrendPoint; unit: string }
 

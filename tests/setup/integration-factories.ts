@@ -2,7 +2,7 @@
 import { listExamTypes } from '@/features/exams/data/exam-type-repository'
 import { seedCatalog } from '@/features/exams/lib/seed-catalog'
 import type { ExaminationInput } from '@/features/exams/types/exam-types'
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 
 export async function createUser(name = 'Anna') {
 	const id = `user-${name.toLowerCase()}-${Date.now()}`

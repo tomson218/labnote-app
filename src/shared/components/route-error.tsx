@@ -1,6 +1,6 @@
 import type { ErrorComponentProps } from '@tanstack/react-router'
-import { BackHomeButton } from '@/components/back-home-button'
-import { EmptyState } from '@/components/empty-state'
+import { BackHomeButton } from '@/shared/components/back-home-button'
+import { EmptyState } from '@/shared/components/empty-state'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
 function errorMessage(error: unknown, fallback: string) {

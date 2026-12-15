@@ -3,7 +3,7 @@ import { errorText } from '@/features/i18n/lib/error-text'
 import { pickLocale } from '@/features/i18n/lib/locales'
 import { en } from '@/features/i18n/messages/en'
 import { pl } from '@/features/i18n/messages/pl'
-import { formatDate, formatNumber } from '@/lib/format'
+import { formatDate, formatNumber } from '@/shared/lib/format'
 
 describe('pickLocale', () => {
 	it('prefers the language saved in the cookie', () => {

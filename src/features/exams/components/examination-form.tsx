@@ -1,10 +1,10 @@
 import type { ExamSource, ResultValue } from '@prisma/client'
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
+import { Textarea } from '@/shared/ui/textarea'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ResultValuesEditor } from '@/features/exams/components/result-values-editor'
 import { draftsWithResults, updateDraft, type NumericField } from '@/features/exams/lib/drafts'
@@ -14,8 +14,8 @@ import { useSaveExamination } from '@/features/exams/queries/examination-mutatio
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { errorText } from '@/features/i18n/lib/error-text'
-import { toDateInputValue } from '@/lib/format'
-import { firstIssueMessage } from '@/lib/validation'
+import { toDateInputValue } from '@/shared/lib/format'
+import { firstIssueMessage } from '@/shared/lib/validation'
 
 type ExaminationFormProps = {
 	examTypes: ExamTypeWithParameters[]

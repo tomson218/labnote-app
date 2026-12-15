@@ -9,7 +9,7 @@ import {
 } from '@/features/exams/data/examination-repository'
 import { examCatalog } from '@/features/exams/lib/catalog'
 import { seedCatalog } from '@/features/exams/lib/seed-catalog'
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 import { buildExamination, createUser, seedExamTypes } from '@tests/setup/integration-factories'
 
 describe('exam catalogue', () => {

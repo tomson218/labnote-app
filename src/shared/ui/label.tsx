@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { cn } from '@/lib/utils'
+import { cn } from '@/shared/lib/utils'
 import { Label as LabelPrimitive } from 'radix-ui'
 
 function Label({ className, ...props }: ComponentProps<typeof LabelPrimitive.Root>) {

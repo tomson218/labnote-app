@@ -4,7 +4,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { jwt } from 'better-auth/plugins'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
 import { googleProvider } from '@/features/auth/lib/google-provider'
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 
 const FIVE_MINUTES = 5 * 60
 

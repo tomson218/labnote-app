@@ -1,14 +1,14 @@
 import { useRouter } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
 import { authClient } from '@/features/auth/lib/auth-client'
 import { readSignInForm } from '@/features/auth/lib/credentials-form'
 import { signInSchema, type SignInValues } from '@/features/auth/schemas/credentials-schema'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { errorText } from '@/features/i18n/lib/error-text'
-import { firstIssueMessage } from '@/lib/validation'
+import { firstIssueMessage } from '@/shared/lib/validation'
 
 type SignInFormProps = { redirectTo: string }
 

@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/components/ui/native-select'
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@/shared/ui/native-select'
 import type { ExamTypeSummary } from '@/features/exams/types/exam-types'
 
 type ExamTypeSelectProps = {

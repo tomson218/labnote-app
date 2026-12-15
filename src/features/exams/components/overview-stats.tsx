@@ -1,4 +1,4 @@
-import { StatCard } from '@/components/stat-card'
+import { StatCard } from '@/shared/components/stat-card'
 import { countAllOutOfRange, countExamTypes } from '@/features/exams/lib/overview'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { ParameterLine } from '@/features/exams/components/parameter-line'
 import type { ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'

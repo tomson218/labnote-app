@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { formatDate } from '@/lib/format'
+import { formatDate } from '@/shared/lib/format'
 
 type LinkedExaminationsProps = { examinations: ExaminationListItem[] }
 

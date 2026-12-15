@@ -1,5 +1,5 @@
 import type { ResultValue } from '@prisma/client'
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { ResultRow } from '@/features/exams/components/result-row'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 

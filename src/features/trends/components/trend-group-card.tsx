@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import type { TrendGroup } from '@/features/trends/types/trend-types'
 

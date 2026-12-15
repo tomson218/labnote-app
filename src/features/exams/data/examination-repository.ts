@@ -1,5 +1,5 @@
 // Database access for examinations. Server only. Every query is limited to one user's data.
-import { db } from '@/lib/db'
+import { db } from '@/shared/lib/db'
 import type { ExaminationInput } from '@/features/exams/types/exam-types'
 
 const examTypeSummary = { id: true, code: true, name: true, category: true } as const

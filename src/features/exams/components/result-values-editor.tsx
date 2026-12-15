@@ -1,4 +1,4 @@
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { DraftRow } from '@/features/exams/components/draft-row'
 import type { NumericField, ResultDraft } from '@/features/exams/lib/drafts'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'

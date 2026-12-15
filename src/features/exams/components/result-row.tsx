@@ -1,11 +1,11 @@
 import type { ResultValue } from '@prisma/client'
-import { TableCell, TableRow } from '@/components/ui/table'
+import { TableCell, TableRow } from '@/shared/ui/table'
 import { FlagBadge } from '@/features/exams/components/flag-badge'
 import { RangeMeter } from '@/features/exams/components/range-meter'
 import { flagFor } from '@/features/exams/lib/flags'
 import { formatRange } from '@/features/exams/lib/range'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
-import { formatNumber } from '@/lib/format'
+import { formatNumber } from '@/shared/lib/format'
 
 type ResultRowProps = { result: ResultValue }
 

@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
 import { LogOut } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/shared/ui/button'
 import { authClient } from '@/features/auth/lib/auth-client'
 import type { SessionUser } from '@/features/auth/types/auth-types'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'

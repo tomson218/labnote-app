@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { PageHeader } from '@/components/page-header'
+import { PageHeader } from '@/shared/components/page-header'
 import { examinationsQueryOptions } from '@/features/exams/queries/examination-queries'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 import { VisitForm } from '@/features/visits/components/visit-form'

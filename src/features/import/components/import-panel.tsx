@@ -1,9 +1,9 @@
 import { ScanText } from 'lucide-react'
 import type { ChangeEvent } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Label } from '@/shared/ui/label'
+import { Textarea } from '@/shared/ui/textarea'
 import { acceptedFileTypes } from '@/features/import/lib/file-importers'
 import { useI18n } from '@/features/i18n/hooks/use-i18n'
 
