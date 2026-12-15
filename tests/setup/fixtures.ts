@@ -37,7 +37,7 @@ export function visitWith(overrides: Partial<VisitListItem> = {}): VisitListItem
 		id: visitId,
 		visitedAt: new Date('2026-04-10T09:30:00Z'),
 		doctor: 'dr Anna Lis',
-		specialty: 'Internist',
+		specialty: 'internist',
 		notes: 'Ask about the glucose.',
 		examinationIds: [examinationId],
 		...overrides,

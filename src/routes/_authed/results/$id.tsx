@@ -10,6 +10,7 @@ import { examinationQueryOptions } from '@/features/exams/api/queries/examinatio
 import { ExplanationPanel } from '@/features/explanation/components/explanation-panel'
 import { fetchExplanationAvailability } from '@/features/explanation/server/explanation-functions'
 import { useTranslation } from '@/features/language/hooks/use-translation'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 export const Route = createFileRoute('/_authed/results/$id')({
 	loader: async ({ context, params }) => {
@@ -27,13 +28,14 @@ function ExaminationPage() {
 	const { data: examination } = useSuspenseQuery(examinationQueryOptions(examinationId))
 	const { id, examType, results, notes } = examination
 	const { text } = useTranslation()
+	const { examTypeName, categoryName } = useCatalogNames()
 	const { isEnabled: isExplanationEnabled } = Route.useLoaderData()
 
 	return (
 		<article className="page">
 			<PageHeader
-				eyebrow={examType.category}
-				title={examType.name}
+				eyebrow={categoryName(examType.category)}
+				title={examTypeName(examType)}
 				actions={
 					<>
 						<Button asChild variant="secondary">

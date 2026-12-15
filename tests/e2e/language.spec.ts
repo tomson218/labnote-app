@@ -20,5 +20,8 @@ test.describe('with a Polish browser', () => {
 	test('shows Polish without asking', async ({ page }) => {
 		await page.goto('/catalog')
 		await expect(page.getByRole('heading', { name: 'Badania', level: 1 })).toBeVisible()
+		// Catalogue names stay Polish in the Polish UI.
+		await expect(page.getByRole('heading', { name: 'Hematologia' })).toBeVisible()
+		await expect(page.getByRole('heading', { name: 'Morfologia krwi' })).toBeVisible()
 	})
 })

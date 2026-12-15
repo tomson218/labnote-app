@@ -5,11 +5,13 @@ import { countOutOfRange } from '@/features/exams/lib/flags'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { formatDate } from '@/shared/lib/format'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 type ExaminationItemProps = { examination: ExaminationListItem }
 
 export function ExaminationItem({ examination }: ExaminationItemProps) {
 	const { text, language } = useTranslation()
+	const { examTypeName, categoryName } = useCatalogNames()
 	const { id, examType, takenAt, lab, results } = examination
 	const outOfRange = countOutOfRange(results)
 	const allInRange = outOfRange === 0
@@ -22,8 +24,8 @@ export function ExaminationItem({ examination }: ExaminationItemProps) {
 				className="group flex items-center gap-4 surface p-5 transition-colors hover:border-primary/40"
 			>
 				<article className="flex flex-1 flex-col gap-1">
-					<p className="eyebrow">{examType.category}</p>
-					<h3 className="text-2xl">{examType.name}</h3>
+					<p className="eyebrow">{categoryName(examType.category)}</p>
+					<h3 className="text-2xl">{examTypeName(examType)}</h3>
 					<p className="text-sm text-muted-foreground">
 						<time dateTime={takenAt.toISOString()}>{formatDate(takenAt, language)}</time>
 						{lab && <span> · {lab}</span>}

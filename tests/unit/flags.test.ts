@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOutOfRange, flagFor, isOutOfRange } from '@/features/exams/lib/flags'
+import { countOutOfRange, flagFor, isOutOfRange, percentBeyondRange } from '@/features/exams/lib/flags'
 import { formatRange, hasRange, meterBounds } from '@/features/exams/lib/range'
 
 describe('flagFor', () => {
@@ -59,5 +59,20 @@ describe('meterBounds', () => {
 
 	it('builds a range from a single upper limit', () => {
 		expect(meterBounds({ value: 3, refLow: null, refHigh: 5 })).toMatchObject({ low: 0, high: 5 })
+	})
+})
+
+describe('percentBeyondRange', () => {
+	it.each([
+		{ value: 120, refLow: null, refHigh: 100, expected: 20 },
+		{ value: 45, refLow: 50, refHigh: null, expected: 10 },
+		{ value: 11.2, refLow: 4, refHigh: 10, expected: 12 },
+		{ value: 13, refLow: 12, refHigh: 16, expected: null },
+		{ value: 5, refLow: null, refHigh: null, expected: null },
+		{ value: 0.5, refLow: null, refHigh: 0, expected: null },
+	])('$value with $refLow–$refHigh → $expected', ({ expected, ...result }) => {
+		const percent = percentBeyondRange(result)
+		if (expected === null) expect(percent).toBeNull()
+		else expect(percent).toBeCloseTo(expected)
 	})
 })

@@ -5,6 +5,7 @@ import { TrendDot } from '@/features/trends/components/trend-dot'
 import { TrendTooltip } from '@/features/trends/components/trend-tooltip'
 import type { ParameterTrend } from '@/features/trends/types/trend-types'
 import { formatDate, formatNumber } from '@/shared/lib/format'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 type ParameterTrendChartProps = { trend: ParameterTrend }
 
@@ -18,7 +19,9 @@ const chartMargin = { top: 16, right: 24, bottom: 8, left: 8 }
  */
 export function ParameterTrendChart({ trend }: ParameterTrendChartProps) {
 	const { text, language } = useTranslation()
-	const { name, refLow, refHigh } = trend
+	const { parameterName } = useCatalogNames()
+	const { refLow, refHigh } = trend
+	const name = parameterName(trend)
 	const { domain, ticks } = chartScale(trend)
 	const [domainMin, domainMax] = domain
 	const rows = buildChartRows(trend)

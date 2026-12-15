@@ -20,6 +20,13 @@ describe('<ResultsTable />', () => {
 		const wbc = within(screen.getByTestId('result-WBC'))
 		expect(wbc.getByText('High')).toHaveAttribute('data-flag', 'high')
 		expect(wbc.getByText('11.2')).toHaveAttribute('value', '11.2')
+		expect(wbc.getByText('12% above the norm')).toHaveAttribute('data-flag', 'high')
+		expect(hgb.getByText('—')).toBeInTheDocument()
+	})
+
+	it('says how far a low value is below the norm', () => {
+		render(<ResultsTable results={[{ ...results[0]!, value: 10.8 }]} />)
+		expect(screen.getByText('10% below the norm')).toHaveAttribute('data-flag', 'low')
 	})
 
 	it('speaks Polish inside a Polish provider', () => {
@@ -33,5 +40,6 @@ describe('<ResultsTable />', () => {
 		const wbc = within(screen.getByTestId('result-WBC'))
 		expect(wbc.getByText('Wysoki')).toBeInTheDocument()
 		expect(wbc.getByText('11,2')).toHaveAttribute('value', '11.2')
+		expect(wbc.getByText('12% powyżej normy')).toBeInTheDocument()
 	})
 })

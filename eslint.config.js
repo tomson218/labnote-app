@@ -57,6 +57,7 @@ export default tseslint.config(
 			'src/routeTree.gen.ts',
 			'test-results',
 			'playwright-report',
+			'public/ocr',
 		],
 	},
 	js.configs.recommended,

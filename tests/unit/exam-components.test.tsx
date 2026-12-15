@@ -72,14 +72,28 @@ describe('<ExaminationForm />', () => {
 		expect(await screen.findByRole('alert')).toHaveTextContent('Enter at least one result.')
 	})
 
+	it('accepts only numbers in the value and range fields', async () => {
+		await renderWithProviders(
+			<ExaminationForm examTypes={[glucoseExamType]} source="MANUAL" defaultExamTypeId={glucoseExamType.id} />,
+		)
+		const value = screen.getByLabelText('Glucose')
+		const highLimit = screen.getByLabelText('Glucose reference high')
+
+		fireEvent.change(value, { target: { value: 'abc9x8,5,1' } })
+		fireEvent.change(highLimit, { target: { value: 'sto' } })
+
+		expect(value).toHaveValue('98,51')
+		expect(highLimit).toHaveValue('')
+	})
+
 	it('saves the typed values and opens the new examination', async () => {
 		addExamination.mockResolvedValueOnce({ id: examinationId })
 		const { router } = await renderWithProviders(
 			<ExaminationForm examTypes={[glucoseExamType]} source="MANUAL" defaultExamTypeId={glucoseExamType.id} />,
 		)
 
-		fireEvent.change(screen.getByLabelText('Glukoza'), { target: { value: '104,5' } })
-		fireEvent.change(screen.getByLabelText('Glukoza reference high'), { target: { value: '100' } })
+		fireEvent.change(screen.getByLabelText('Glucose'), { target: { value: '104,5' } })
+		fireEvent.change(screen.getByLabelText('Glucose reference high'), { target: { value: '100' } })
 		fireEvent.click(screen.getByRole('button', { name: 'Save examination' }))
 
 		await vi.waitFor(() => expect(router.state.location.pathname).toBe(`/results/${examinationId}`))
@@ -101,8 +115,8 @@ describe('<ExaminationForm />', () => {
 				knownResults={known}
 			/>,
 		)
-		expect(screen.getByLabelText('Glukoza')).toHaveValue('91')
-		fireEvent.change(screen.getByLabelText('Glukoza reference low'), { target: { value: '60' } })
+		expect(screen.getByLabelText('Glucose')).toHaveValue('91')
+		fireEvent.change(screen.getByLabelText('Glucose reference low'), { target: { value: '60' } })
 		fireEvent.click(screen.getByRole('button', { name: 'Save examination' }))
 		expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the examination.')
 	})

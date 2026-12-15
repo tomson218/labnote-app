@@ -1,4 +1,5 @@
 import { useTranslation } from '@/features/language/hooks/use-translation'
+import { specialtyName } from '@/features/visits/lib/specialties'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 import { formatDateTime } from '@/shared/lib/format'
 
@@ -12,7 +13,7 @@ export function ReportVisit({ visit }: ReportVisitProps) {
 			<h3 className="stat-label">{text.report.forVisit}</h3>
 			<p>
 				{doctor}
-				{specialty && <span className="text-muted-foreground"> · {specialty}</span>}
+				{specialty && <span className="text-muted-foreground"> · {specialtyName(text, specialty)}</span>}
 				{' · '}
 				<time dateTime={visitedAt.toISOString()}>{formatDateTime(visitedAt, language)}</time>
 			</p>

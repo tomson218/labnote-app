@@ -1,13 +1,13 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 test('adds a result by hand and flags values out of range', async ({ page }) => {
 	await page.goto('/results/new')
-	await page.getByLabel('Examination').selectOption({ label: 'Glukoza na czczo' })
+	await page.getByLabel('Examination').selectOption({ label: 'Fasting glucose' })
 	await page.getByLabel('Laboratory').fill('Diagnostyka')
-	await page.getByLabel('Glukoza', { exact: true }).fill('104,5')
+	await page.getByLabel('Glucose', { exact: true }).fill('104,5')
 	await page.getByRole('button', { name: 'Save examination' }).click()
 
-	await expect(page.getByRole('heading', { level: 1, name: 'Glukoza na czczo' })).toBeVisible()
+	await expect(page.getByRole('heading', { level: 1, name: 'Fasting glucose' })).toBeVisible()
 	const row = page.getByTestId('result-GLU')
 	await expect(row).toContainText('104.5')
 	await expect(row.getByText('High')).toBeVisible()
@@ -23,11 +23,42 @@ test('imports results from pasted report text', async ({ page }) => {
 	await page.getByRole('button', { name: 'Read results' }).click()
 
 	await expect(page.getByLabel('Examination')).toHaveValue(/.+/)
-	await expect(page.getByLabel('Hemoglobina', { exact: true })).toHaveValue('13.4')
+	await expect(page.getByLabel('Hemoglobin', { exact: true })).toHaveValue('13.4')
 	await page.getByRole('button', { name: 'Save examination' }).click()
 
-	await expect(page.getByRole('heading', { level: 1, name: 'Morfologia krwi' })).toBeVisible()
+	await expect(page.getByRole('heading', { level: 1, name: 'Complete blood count' })).toBeVisible()
 	await expect(page.getByText('Imported from text')).toBeVisible()
+	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
+})
+
+/** A printed lab report drawn in the browser and saved as a PNG, like a phone photo of the paper. */
+async function photographReport(page: Page) {
+	await page.setViewportSize({ width: 900, height: 420 })
+	await page.setContent(`
+		<main style="font: 22px Arial, sans-serif; padding: 32px; background: white; color: black">
+			<h1 style="font-size: 26px">Morfologia krwi</h1>
+			<p>Hemoglobina 13,4 g/dl 12,0 - 16,0</p>
+			<p>Leukocyty 11,2 tys/µl 4,0 - 10,0</p>
+			<p>Płytki krwi 250 tys/µl 150 - 400</p>
+		</main>`)
+	return page.screenshot({ type: 'png' })
+}
+
+test('imports results from a photo of a printed report', async ({ page }) => {
+	const photo = await photographReport(page)
+	await page.setViewportSize({ width: 1280, height: 720 })
+	await page.goto('/import')
+	await page
+		.getByLabel('…or choose a file')
+		.setInputFiles({ name: 'wyniki.png', mimeType: 'image/png', buffer: photo })
+
+	// OCR runs in the browser; the first run also loads the Polish model.
+	await expect(page.getByLabel('Hemoglobin', { exact: true })).toHaveValue('13.4', { timeout: 60_000 })
+	await expect(page.getByLabel('Report text')).toHaveValue(/Leukocyty/)
+	await page.getByRole('button', { name: 'Save examination' }).click()
+
+	await expect(page.getByRole('heading', { level: 1, name: 'Complete blood count' })).toBeVisible()
+	await expect(page.getByText('Imported from photo')).toBeVisible()
 	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
 })
 
@@ -40,6 +71,6 @@ test('shows a validation message when no value is entered', async ({ page }) => 
 
 test('lists the catalogue', async ({ page }) => {
 	await page.goto('/catalog')
-	await expect(page.getByRole('heading', { name: 'Hematologia' })).toBeVisible()
-	await expect(page.getByRole('heading', { name: 'Lipidogram' })).toBeVisible()
+	await expect(page.getByRole('heading', { name: 'Hematology' })).toBeVisible()
+	await expect(page.getByRole('heading', { name: 'Lipid panel' })).toBeVisible()
 })

@@ -4,6 +4,7 @@ import { useTranslation } from '@/features/language/hooks/use-translation'
 import { formatDate } from '@/shared/lib/format'
 import { Checkbox } from '@/shared/ui/checkbox'
 import { Label } from '@/shared/ui/label'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
 
 type ExaminationOptionProps = {
 	examination: ExaminationListItem
@@ -14,6 +15,7 @@ type ExaminationOptionProps = {
 
 export function ExaminationOption({ examination, name, checked, onCheckedChange }: ExaminationOptionProps) {
 	const { text, language } = useTranslation()
+	const { examTypeName } = useCatalogNames()
 	const { id, examType, takenAt, results } = examination
 	const outOfRange = countOutOfRange(results)
 	const optionId = `${name}-${id}`
@@ -27,7 +29,7 @@ export function ExaminationOption({ examination, name, checked, onCheckedChange 
 		<li className="picker-option">
 			<Checkbox id={optionId} value={id} checked={checked} onCheckedChange={handleCheckedChange} />
 			<Label htmlFor={optionId} className="flex-1 flex-wrap justify-between font-normal">
-				<span>{examType.name}</span>
+				<span>{examTypeName(examType)}</span>
 				<span className="text-sm text-muted-foreground">
 					<time dateTime={takenAt.toISOString()}>{formatDate(takenAt, language)}</time>
 					{outOfRange > 0 && <span className="text-flag-high"> · {text.results.outOfRange(outOfRange)}</span>}

@@ -10,18 +10,21 @@ test('plans a visit with an examination, edits the notes and deletes it', async 
 
 	await page.goto('/visits/new')
 	await page.getByLabel('Date and time').fill('2099-03-01T09:30')
-	await page.getByLabel('Doctor').fill('dr Ewa Lis')
-	await page.getByLabel('Specialty').fill('internist')
+	await page.getByLabel('Doctor', { exact: true }).fill('dr Ewa Lis')
+	await page.getByLabel('Type of doctor').selectOption({ label: 'Internist' })
 	await page.getByLabel('Notes').fill('Ask about CRP')
 	await page.getByRole('checkbox', { name: /CRP/ }).first().check()
 	await page.getByRole('button', { name: 'Save visit' }).click()
 
 	const card = page.getByTestId('visit-card').filter({ hasText: 'dr Ewa Lis' })
 	await expect(page.getByRole('heading', { name: 'Upcoming' })).toBeVisible()
+	await expect(card.getByText('Internist')).toBeVisible()
 	await expect(card.getByText('Ask about CRP')).toBeVisible()
 	await expect(card.getByRole('link', { name: /CRP/ })).toBeVisible()
 
 	await card.getByRole('link', { name: 'Edit' }).click()
+	// The doctor from the visit is now suggested in the doctor field.
+	await expect(page.locator('#known-doctors option[value="dr Ewa Lis"]')).toHaveCount(1)
 	await page.getByLabel('Notes').fill('CRP is high — repeat in 2 weeks')
 	await page.getByRole('button', { name: 'Save visit' }).click()
 	await expect(card.getByText('CRP is high — repeat in 2 weeks')).toBeVisible()

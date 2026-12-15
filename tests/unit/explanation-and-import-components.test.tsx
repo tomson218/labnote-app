@@ -27,10 +27,19 @@ describe('<ExplanationPanel />', () => {
 })
 
 describe('<ImportPanel />', () => {
-	function renderPanel(reportText: string, errorMessage: string | null = null) {
+	function renderPanel(
+		reportText: string,
+		errorMessage: string | null = null,
+		readingProgress: number | null = null,
+	) {
 		const handlers = { onReportTextChange: vi.fn(), onFileChange: vi.fn(), onRead: vi.fn() }
 		const view = renderWithProviders(
-			<ImportPanel reportText={reportText} errorMessage={errorMessage} {...handlers} />,
+			<ImportPanel
+				reportText={reportText}
+				readingProgress={readingProgress}
+				errorMessage={errorMessage}
+				{...handlers}
+			/>,
 		)
 		return { ...handlers, view }
 	}
@@ -53,5 +62,13 @@ describe('<ImportPanel />', () => {
 		expect(onFileChange).toHaveBeenCalledWith(file)
 		expect(onRead).toHaveBeenCalled()
 		expect(screen.getByRole('alert')).toHaveTextContent('No luck')
+	})
+
+	it('shows how far a photo has been read and locks the controls meanwhile', async () => {
+		const { view } = renderPanel('', null, 0.42)
+		await view
+		expect(await screen.findByRole('progressbar', { name: 'Reading the image… 42%' })).toHaveValue(42)
+		expect(screen.getByLabelText('…or choose a file')).toBeDisabled()
+		expect(screen.getByRole('button', { name: /Read results/ })).toBeDisabled()
 	})
 })

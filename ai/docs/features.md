@@ -14,6 +14,12 @@
 - The choice is stored in the `labnote-language` cookie; without it, `Accept-Language` decides. Root `beforeLoad` reads it, so the server renders the right language.
 - In components: `const { text, language } = useTranslation()`. Server errors are short codes (`saveFailed`) that `translateError(text, code)` turns into a message.
 - Dates and numbers go through `formatDate` / `formatNumber` with the language (`11.2` vs `11,2`).
+- Catalogue names: the catalogue is stored in Polish. `useCatalogNames()` (`exams/lib/catalog-names.ts`) gives English exam, parameter and category names by `code` / `key` when the UI is English; anything not listed keeps its stored name. Add an English name there when you add a catalogue entry.
+
+## Results (`features/exams`)
+
+- `flagFor` gives low / normal / high / unknown against the result's own range. `percentBeyondRange` says how far outside: in % of the crossed limit (120 with ≤ 100 is 20% above). The result, report and trend tables show it in a "Beyond the norm" column.
+- Value and range inputs keep only digits and one decimal separator (`keepDecimalText` in `shared/lib/format.ts`) while typing or pasting; `parseDecimal` reads `12,5` and `12.5`.
 
 ## Trends (`features/trends`)
 
@@ -25,11 +31,14 @@
 ## Doctor visits (`features/visits`)
 
 - `DoctorVisit`: `visitedAt`, `doctor`, `specialty?`, `notes?`, `examinationIds`. The server keeps only ids of the user's own examinations.
+- Type of doctor: a select of `specialties` (`visits/lib/specialties.ts`). The key (`cardiologist`) is stored and `text.specialties` names it. Free text saved before the select existed is still shown and stays selectable.
+- Doctor: an input with a `<datalist>` of every doctor from earlier visits (`knownDoctors`), so you pick one or type a new full name.
 - `/visits` splits into upcoming and past. Each card links to edit, delete, and "Print for the doctor" (opens `/report` with the visit and its examinations picked).
 
 ## Report / PDF (`features/report`)
 
 - `/report?ids=…&visit=…`: the picker writes its choice into the URL (validated search params), so a report can be bookmarked or reloaded.
+- Changes over time (`report/lib/comparison.ts`): every examination type picked at least twice gets a table, parameters in rows and dates oldest → newest in columns, out-of-range values coloured, and the change first → last in units and %. "Compare one examination over time" in the picker ticks all results of one type.
 - Printing uses the browser (`window.print()` → "Save as PDF"). `@media print` in `app.css` switches to black on white and hides everything with `.no-print`, the header and the footer.
 
 ## AI explanation (`features/explanation`)
@@ -41,4 +50,4 @@
 
 ## Import (`features/import`)
 
-See [import.md](import.md).
+Paste a report's text or choose a text file, photo or scan. Photos are read by OCR in the browser (tesseract.js, no AI), with a progress bar. See [import.md](import.md).

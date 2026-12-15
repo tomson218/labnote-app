@@ -7,7 +7,8 @@
 		"tw-animate-css",
 		"@fontsource-variable/inter",
 		"@fontsource/cormorant-garamond",
-		"@better-auth/prisma-adapter"
+		"@better-auth/prisma-adapter",
+		"@tesseract.js-data/pol"
 	],
 	"ignoreIssues": {
 		"src/shared/ui/**": ["exports"]

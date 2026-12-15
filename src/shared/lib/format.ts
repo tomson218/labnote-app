@@ -42,3 +42,16 @@ export function parseDecimal(text: string) {
 	if (!Number.isFinite(value)) return null
 	return value
 }
+
+/**
+ * What a number field may hold while the user types: digits and one decimal separator (`.` or `,`).
+ * Letters and other characters are dropped, so `12a,5x` becomes `12,5`.
+ */
+export function keepDecimalText(text: string) {
+	const digitsAndSeparators = text.replace(/[^\d.,]/g, '')
+	const separatorIndex = digitsAndSeparators.search(/[.,]/)
+	if (separatorIndex === -1) return digitsAndSeparators
+	const wholePart = digitsAndSeparators.slice(0, separatorIndex + 1)
+	const fractionPart = digitsAndSeparators.slice(separatorIndex + 1).replace(/[.,]/g, '')
+	return wholePart + fractionPart
+}

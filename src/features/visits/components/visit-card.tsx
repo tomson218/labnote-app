@@ -5,6 +5,7 @@ import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { DeleteVisitButton } from '@/features/visits/components/delete-visit-button'
 import { LinkedExaminations } from '@/features/visits/components/linked-examinations'
+import { specialtyName } from '@/features/visits/lib/specialties'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
 import { formatDateTime } from '@/shared/lib/format'
 
@@ -23,7 +24,7 @@ export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 						<time dateTime={visitedAt.toISOString()}>{formatDateTime(visitedAt, language)}</time>
 					</p>
 					<h3 className="text-2xl">{doctor}</h3>
-					{specialty && <p className="text-sm text-muted-foreground">{specialty}</p>}
+					{specialty && <p className="text-sm text-muted-foreground">{specialtyName(text, specialty)}</p>}
 				</hgroup>
 				<nav className="flex gap-1" aria-label={doctor}>
 					<Button asChild variant="ghost" size="sm">
