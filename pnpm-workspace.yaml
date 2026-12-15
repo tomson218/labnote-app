@@ -21,3 +21,4 @@ minimumReleaseAgeExclude:
   - lucide-react@1.92.0
   - tw-animate-css@1.5.0
   - typescript-eslint@8.76.0
+  - '@anthropic-ai/sdk@1.21.0'
