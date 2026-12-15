@@ -11,6 +11,8 @@ test('adds a result by hand and flags values out of range', async ({ page }) => 
 	const row = page.getByTestId('result-GLU')
 	await expect(row).toContainText('104.5')
 	await expect(row.getByText('High')).toBeVisible()
+	// Without ANTHROPIC_API_KEY on the server the AI panel is not offered at all.
+	await expect(page.getByRole('button', { name: 'Explain my results' })).toHaveCount(0)
 })
 
 test('imports results from pasted report text', async ({ page }) => {

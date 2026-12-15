@@ -41,6 +41,8 @@ export default defineConfig({
 			PORT: '3100',
 			BETTER_AUTH_URL: BASE_URL,
 			BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET ?? '',
+			// E2E never calls the paid Claude API: the AI panel stays hidden.
+			ANTHROPIC_API_KEY: '',
 		},
 	},
 })
