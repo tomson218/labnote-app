@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ChartLine } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
+import { Button } from '@/components/ui/button'
 import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ResultsTable } from '@/features/exams/components/results-table'
@@ -23,7 +25,16 @@ function ExaminationPage() {
 			<PageHeader
 				eyebrow={examType.category}
 				title={examType.name}
-				actions={<DeleteExaminationButton examinationId={id} />}
+				actions={
+					<>
+						<Button asChild variant="secondary">
+							<Link to="/trends/$examTypeId" params={{ examTypeId: examType.id }}>
+								<ChartLine /> {t.trends.seeTrends}
+							</Link>
+						</Button>
+						<DeleteExaminationButton examinationId={id} />
+					</>
+				}
 			/>
 
 			<ExaminationFacts examination={examination} />

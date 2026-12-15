@@ -1,5 +1,17 @@
 import type { Messages } from '@/features/i18n/types/i18n-types'
 
+type PolishForms = { one: string; few: string; many: string }
+
+/** 1 badanie, 2–4 badania, 5+ badań (but 12–14 badań, 22 badania). */
+function polishPlural(count: number, { one, few, many }: PolishForms) {
+	const lastDigit = count % 10
+	const lastTwoDigits = count % 100
+	const isTeen = lastTwoDigits >= 12 && lastTwoDigits <= 14
+	if (count === 1) return `${count} ${one}`
+	if (lastDigit >= 2 && lastDigit <= 4 && !isTeen) return `${count} ${few}`
+	return `${count} ${many}`
+}
+
 export const pl: Messages = {
 	app: {
 		footer: 'Dane zapisane tylko w Twojej lokalnej bazie. To nie jest porada medyczna — omów wyniki z lekarzem.',
@@ -8,6 +20,7 @@ export const pl: Messages = {
 		label: 'Główna',
 		overview: 'Przegląd',
 		results: 'Wyniki',
+		trends: 'Trendy',
 		import: 'Import',
 		catalog: 'Katalog',
 	},
@@ -110,6 +123,36 @@ export const pl: Messages = {
 		title: 'Badania',
 		description:
 			'Popularne badania z ogólnymi normami dla dorosłych. Normy z Twojego wyniku zawsze mają pierwszeństwo.',
+	},
+	trends: {
+		eyebrow: 'Historia i prognoza',
+		title: 'Trendy',
+		description: 'Jak zmieniały się Twoje wyniki i dokąd zmierzają.',
+		disclaimer:
+			'Prognoza to prosta linia przez Twoje poprzednie wyniki, a nie diagnoza. Każdą zmianę omów z lekarzem.',
+		watchTitle: 'Wymaga uwagi',
+		watchEmpty: 'Nic nie jest poza normą ani do niej nie zmierza. Super.',
+		historyTitle: 'Historia według badań',
+		emptyTitle: 'Brak historii',
+		emptyDescription: 'Dodaj wyniki badania, aby śledzić, jak się zmieniają.',
+		latest: 'Ostatni',
+		next: 'Następny (prognoza)',
+		needsMoreResults: (count: number) => `Prognoza wymaga co najmniej ${count} wyników.`,
+		referenceLow: 'Norma od',
+		referenceHigh: 'Norma do',
+		showTable: 'Pokaż wartości w tabeli',
+		date: 'Data',
+		projected: 'Prognoza',
+		seeTrends: 'Zobacz trendy',
+		chartLabel: (name: string) => `${name} w czasie`,
+		examinationsCount: (count: number) => polishPlural(count, { one: 'badanie', few: 'badania', many: 'badań' }),
+		parametersCount: (count: number) =>
+			polishPlural(count, { one: 'parametr', few: 'parametry', many: 'parametrów' }),
+		outlook: {
+			outOfRange: 'Teraz poza normą',
+			leavingRange: 'Zmierza poza normę',
+			stable: 'W normie',
+		},
 	},
 	auth: {
 		account: 'Konto',

@@ -4,6 +4,7 @@ import { useI18n } from '@/features/i18n/hooks/use-i18n'
 const navigation = [
 	{ to: '/', key: 'overview' },
 	{ to: '/results', key: 'results' },
+	{ to: '/trends', key: 'trends' },
 	{ to: '/import', key: 'import' },
 	{ to: '/catalog', key: 'catalog' },
 ] as const

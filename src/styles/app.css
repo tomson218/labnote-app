@@ -39,6 +39,14 @@
 	--flag-normal: oklch(0.8 0.1 160);
 	--flag-unknown: var(--muted-foreground);
 
+	/* Charts. Low/high steps are validated for the dark surface (dataviz validator, CVD ΔE 18.9). */
+	--chart-line: oklch(0.88 0.02 80);
+	--chart-low: oklch(0.62 0.14 250);
+	--chart-high: oklch(0.65 0.19 22);
+	--chart-band: var(--flag-normal);
+	--chart-grid: oklch(1 0 0 / 8%);
+	--chart-reference: var(--muted-foreground);
+
 	/* Glossy "black hair" sheen used on hero + cards */
 	--sheen: linear-gradient(
 		135deg,
@@ -140,6 +148,26 @@
 	}
 	.locale-button[aria-pressed='true'] {
 		@apply bg-secondary text-foreground;
+	}
+
+	.trend-card {
+		@apply flex flex-col gap-5 surface-pad;
+	}
+	.trend-figures {
+		@apply flex flex-wrap gap-x-10 gap-y-3;
+	}
+	.chart-frame {
+		@apply h-64 w-full;
+	}
+	.chart-tooltip {
+		@apply flex flex-col gap-1 rounded-md border bg-popover px-3 py-2 text-sm shadow-lg;
+	}
+	.chart-axis {
+		@apply text-xs;
+		font-variant-numeric: tabular-nums;
+	}
+	.table-toggle {
+		@apply cursor-pointer text-sm text-muted-foreground hover:text-foreground;
 	}
 
 	.app-footer {
