@@ -29,7 +29,7 @@ Optional:
 - Google login: set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 - AI explanations: set `ANTHROPIC_API_KEY` (a key from the Claude Console). Without it the button is hidden.
 
-Production build in Docker: `cp .env.docker.example .env.docker`, fill it in, then `docker compose --profile app up app`. No secrets live in `docker-compose.yml` or the CI workflow.
+Production build in Docker: `cp .env.docker.example .env.docker`, fill it in (use the **same** `BETTER_AUTH_SECRET` as in `.env`, because both use the `labnote` database), then `docker compose --profile app up -d app`. Stop it before `pnpm dev`; both use port 3000. No secrets live in `docker-compose.yml` or the CI workflow.
 
 ## Scripts
 
