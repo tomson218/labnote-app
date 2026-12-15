@@ -107,7 +107,7 @@ export const en = {
 		eyebrow: 'Import',
 		title: 'From a file',
 		description:
-			'Upload a .txt export or paste the text of your lab report. We recognise the parameters, you check them, then save.',
+			'Paste the text of your lab report, or choose a text file or a photo of the printed report. We recognise the parameters, you check them, then save.',
 		reportText: 'Report text',
 		chooseFile: '…or choose a file',
 		fileHint: 'A text file, or a photo or scan of a printed report. Photos are read on this computer.',

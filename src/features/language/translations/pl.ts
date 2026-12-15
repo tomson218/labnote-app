@@ -119,7 +119,8 @@ export const pl: Translations = {
 	importPage: {
 		eyebrow: 'Import',
 		title: 'Z pliku',
-		description: 'Wgraj plik .txt albo wklej tekst wyniku. Rozpoznamy parametry, Ty je sprawdzisz i zapiszesz.',
+		description:
+			'Wklej tekst wyniku albo wybierz plik tekstowy lub zdjęcie wydruku. Rozpoznamy parametry, Ty je sprawdzisz i zapiszesz.',
 		reportText: 'Tekst wyniku',
 		chooseFile: '…albo wybierz plik',
 		fileHint: 'Plik tekstowy albo zdjęcie lub skan wydruku. Zdjęcia są odczytywane na tym komputerze.',
