@@ -42,7 +42,9 @@ export function ParameterTrendChart({ trend }: ParameterTrendChartProps) {
 					scale="time"
 					domain={['dataMin', 'dataMax']}
 					tickFormatter={formatTick}
-					padding={{ left: 16, right: 16 }}
+					// Keeps the first date clear of the lowest value label on the y-axis.
+					tickMargin={12}
+					padding={{ left: 24, right: 16 }}
 				/>
 				<YAxis {...axisProps} domain={domain} ticks={ticks} tickFormatter={formatValue} width={48} />
 				<ReferenceArea
