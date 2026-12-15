@@ -14,6 +14,7 @@ import { useUpdateVisit } from '@/features/visits/api/mutations/update-visit-mut
 import { visitFormDefaults } from '@/features/visits/lib/visit-form'
 import { visitFormSchema } from '@/features/visits/schemas/visit-form-schema'
 import type { VisitListItem, VisitPayload } from '@/features/visits/types/visit-types'
+import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
 
 type VisitFormProps = {
 	examinations: ExaminationListItem[]
@@ -53,72 +54,74 @@ export function VisitForm({ examinations, visit }: VisitFormProps) {
 
 	return (
 		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit(save)} noValidate>
-			<fieldset className="form-grid">
-				<legend className="sr-only">{text.visits.newTitle}</legend>
-				<p className="field">
-					<Label htmlFor="visitedAt">{text.visits.date}</Label>
-					<Input
-						id="visitedAt"
-						type="datetime-local"
-						aria-invalid={Boolean(errors.visitedAt)}
-						{...register('visitedAt')}
-					/>
-					<FormError code={errors.visitedAt?.message} />
-				</p>
-				<p className="field">
-					<Label htmlFor="doctor">{text.visits.doctor}</Label>
-					<Input
-						id="doctor"
-						maxLength={120}
-						placeholder={text.visits.doctorPlaceholder}
-						aria-invalid={Boolean(errors.doctor)}
-						{...register('doctor')}
-					/>
-					<FormError code={errors.doctor?.message} />
-				</p>
-				<p className="field">
-					<Label htmlFor="specialty">{text.visits.specialty}</Label>
-					<Input
-						id="specialty"
-						maxLength={120}
-						placeholder={text.visits.specialtyPlaceholder}
-						{...register('specialty')}
-					/>
-				</p>
-				<p className="field sm:col-span-2">
-					<Label htmlFor="notes">{text.visits.notes}</Label>
-					<Textarea
-						id="notes"
-						rows={5}
-						maxLength={5000}
-						placeholder={text.visits.notesPlaceholder}
-						{...register('notes')}
-					/>
-				</p>
-			</fieldset>
+			<InteractiveFieldset>
+				<fieldset className="form-grid">
+					<legend className="sr-only">{text.visits.newTitle}</legend>
+					<p className="field">
+						<Label htmlFor="visitedAt">{text.visits.date}</Label>
+						<Input
+							id="visitedAt"
+							type="datetime-local"
+							aria-invalid={Boolean(errors.visitedAt)}
+							{...register('visitedAt')}
+						/>
+						<FormError code={errors.visitedAt?.message} />
+					</p>
+					<p className="field">
+						<Label htmlFor="doctor">{text.visits.doctor}</Label>
+						<Input
+							id="doctor"
+							maxLength={120}
+							placeholder={text.visits.doctorPlaceholder}
+							aria-invalid={Boolean(errors.doctor)}
+							{...register('doctor')}
+						/>
+						<FormError code={errors.doctor?.message} />
+					</p>
+					<p className="field">
+						<Label htmlFor="specialty">{text.visits.specialty}</Label>
+						<Input
+							id="specialty"
+							maxLength={120}
+							placeholder={text.visits.specialtyPlaceholder}
+							{...register('specialty')}
+						/>
+					</p>
+					<p className="field sm:col-span-2">
+						<Label htmlFor="notes">{text.visits.notes}</Label>
+						<Textarea
+							id="notes"
+							rows={5}
+							maxLength={5000}
+							placeholder={text.visits.notesPlaceholder}
+							{...register('notes')}
+						/>
+					</p>
+				</fieldset>
 
-			<Controller
-				control={control}
-				name="examinationIds"
-				render={({ field }) => (
-					<ExaminationPicker
-						legend={text.visits.examinations}
-						emptyText={text.visits.noExaminations}
-						examinations={examinations}
-						name="examinationIds"
-						selectedIds={field.value}
-						onSelectedIdsChange={field.onChange}
-					/>
-				)}
-			/>
+				<Controller
+					control={control}
+					name="examinationIds"
+					render={({ field }) => (
+						<ExaminationPicker
+							legend={text.visits.examinations}
+							emptyText={text.visits.noExaminations}
+							examinations={examinations}
+							name="examinationIds"
+							selectedIds={field.value}
+							onSelectedIdsChange={field.onChange}
+						/>
+					)}
+				/>
 
-			<FormError code={errors.root?.message} />
+				<FormError code={errors.root?.message} />
 
-			<footer className="actions justify-end">
-				<Button type="submit" size="lg" disabled={isSubmitting}>
-					{isSubmitting ? text.visits.saving : text.visits.save}
-				</Button>
-			</footer>
+				<footer className="actions justify-end">
+					<Button type="submit" size="lg" disabled={isSubmitting}>
+						{isSubmitting ? text.visits.saving : text.visits.save}
+					</Button>
+				</footer>
+			</InteractiveFieldset>
 		</form>
 	)
 }

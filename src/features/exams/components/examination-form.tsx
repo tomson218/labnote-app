@@ -16,6 +16,7 @@ import { examinationFormSchema } from '@/features/exams/schemas/examination-form
 import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { toDateInputValue } from '@/shared/lib/format'
+import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
 
 type ExaminationFormProps = {
 	examTypes: ExamTypeWithParameters[]
@@ -69,62 +70,69 @@ export function ExaminationForm({
 	return (
 		<FormProvider {...form}>
 			<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit(save)} noValidate>
-				<fieldset className="form-grid">
-					<legend className="sr-only">{text.form.details}</legend>
-					<p className="field">
-						<Label htmlFor="examTypeId">{text.form.examination}</Label>
-						<ExamTypeSelect
-							id="examTypeId"
-							examTypes={examTypes}
-							value={examTypeId}
-							onChange={handleExamTypeChange}
-							placeholder={text.form.chooseExamination}
-						/>
-						<FormError code={errors.examTypeId?.message} />
-					</p>
-					<p className="field">
-						<Label htmlFor="takenAt">{text.examination.dateTaken}</Label>
-						<Input
-							id="takenAt"
-							type="date"
-							max={today}
-							aria-invalid={Boolean(errors.takenAt)}
-							{...register('takenAt')}
-						/>
-						<FormError code={errors.takenAt?.message} />
-					</p>
-					<p className="field">
-						<Label htmlFor="lab">{text.examination.laboratory}</Label>
-						<Input id="lab" placeholder={text.form.labPlaceholder} maxLength={120} {...register('lab')} />
-					</p>
-					<p className="field">
-						<Label htmlFor="notes">{text.examination.notes}</Label>
-						<Textarea
-							id="notes"
-							rows={1}
-							maxLength={2000}
-							placeholder={text.form.notesPlaceholder}
-							{...register('notes')}
-						/>
-					</p>
-				</fieldset>
-
-				{hasExamType && (
-					<fieldset className="flex flex-col gap-3">
-						<legend className="section-title mb-2">{text.examination.results}</legend>
-						<ResultValuesEditor drafts={drafts} />
-						<small className="field-hint">{text.form.skipHint}</small>
-						<FormError code={draftsErrorCode} />
+				<InteractiveFieldset>
+					<fieldset className="form-grid">
+						<legend className="sr-only">{text.form.details}</legend>
+						<p className="field">
+							<Label htmlFor="examTypeId">{text.form.examination}</Label>
+							<ExamTypeSelect
+								id="examTypeId"
+								examTypes={examTypes}
+								value={examTypeId}
+								onChange={handleExamTypeChange}
+								placeholder={text.form.chooseExamination}
+							/>
+							<FormError code={errors.examTypeId?.message} />
+						</p>
+						<p className="field">
+							<Label htmlFor="takenAt">{text.examination.dateTaken}</Label>
+							<Input
+								id="takenAt"
+								type="date"
+								max={today}
+								aria-invalid={Boolean(errors.takenAt)}
+								{...register('takenAt')}
+							/>
+							<FormError code={errors.takenAt?.message} />
+						</p>
+						<p className="field">
+							<Label htmlFor="lab">{text.examination.laboratory}</Label>
+							<Input
+								id="lab"
+								placeholder={text.form.labPlaceholder}
+								maxLength={120}
+								{...register('lab')}
+							/>
+						</p>
+						<p className="field">
+							<Label htmlFor="notes">{text.examination.notes}</Label>
+							<Textarea
+								id="notes"
+								rows={1}
+								maxLength={2000}
+								placeholder={text.form.notesPlaceholder}
+								{...register('notes')}
+							/>
+						</p>
 					</fieldset>
-				)}
 
-				<FormError code={errors.root?.message} />
+					{hasExamType && (
+						<fieldset className="flex flex-col gap-3">
+							<legend className="section-title mb-2">{text.examination.results}</legend>
+							<ResultValuesEditor drafts={drafts} />
+							<small className="field-hint">{text.form.skipHint}</small>
+							<FormError code={draftsErrorCode} />
+						</fieldset>
+					)}
 
-				<footer className="actions justify-end">
-					<Button type="submit" size="lg" disabled={isSubmitting}>
-						{isSubmitting ? text.form.saving : text.form.save}
-					</Button>
-				</footer>
+					<FormError code={errors.root?.message} />
+
+					<footer className="actions justify-end">
+						<Button type="submit" size="lg" disabled={isSubmitting}>
+							{isSubmitting ? text.form.saving : text.form.save}
+						</Button>
+					</footer>
+				</InteractiveFieldset>
 			</form>
 		</FormProvider>
 	)

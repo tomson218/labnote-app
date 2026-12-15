@@ -8,6 +8,7 @@ import { VisitSelect } from '@/features/report/components/visit-select'
 import { reportFormDefaults, toReportSearch, type ReportFormValues } from '@/features/report/lib/report-selection'
 import type { ReportSearch } from '@/features/report/schemas/report-search-schema'
 import type { VisitListItem } from '@/features/visits/types/visit-types'
+import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
 
 type ReportPickerProps = {
 	examinations: ExaminationListItem[]
@@ -26,26 +27,28 @@ export function ReportPicker({ examinations, visits, search }: ReportPickerProps
 
 	return (
 		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit(showReport)}>
-			<Controller
-				control={control}
-				name="ids"
-				render={({ field }) => (
-					<ExaminationPicker
-						legend={text.report.pickExaminations}
-						emptyText={text.visits.noExaminations}
-						examinations={examinations}
-						name="ids"
-						selectedIds={field.value}
-						onSelectedIdsChange={field.onChange}
-					/>
-				)}
-			/>
-			<VisitSelect visits={visits} registration={register('visit')} />
-			<footer className="actions justify-end">
-				<Button type="submit" variant="secondary">
-					{text.report.show}
-				</Button>
-			</footer>
+			<InteractiveFieldset>
+				<Controller
+					control={control}
+					name="ids"
+					render={({ field }) => (
+						<ExaminationPicker
+							legend={text.report.pickExaminations}
+							emptyText={text.visits.noExaminations}
+							examinations={examinations}
+							name="ids"
+							selectedIds={field.value}
+							onSelectedIdsChange={field.onChange}
+						/>
+					)}
+				/>
+				<VisitSelect visits={visits} registration={register('visit')} />
+				<footer className="actions justify-end">
+					<Button type="submit" variant="secondary">
+						{text.report.show}
+					</Button>
+				</footer>
+			</InteractiveFieldset>
 		</form>
 	)
 }
