@@ -10,6 +10,7 @@ const { db } = await import('@/lib/db')
 
 /** Every test starts from an empty database. Children are removed before their parents. */
 beforeEach(async () => {
+	await db.doctorVisit.deleteMany()
 	await db.examination.deleteMany()
 	await db.examType.deleteMany()
 	await db.session.deleteMany()

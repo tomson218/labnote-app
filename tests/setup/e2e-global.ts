@@ -3,6 +3,7 @@ import { seedCatalog } from '@/features/exams/lib/seed-catalog'
 import { pushSchema, testDatabaseUrl } from '@tests/setup/test-db'
 
 async function wipeUserData(prisma: PrismaClient) {
+	await prisma.doctorVisit.deleteMany()
 	await prisma.examination.deleteMany()
 	await prisma.session.deleteMany()
 	await prisma.account.deleteMany()
