@@ -1,0 +1,124 @@
+import { useNavigate } from '@tanstack/react-router'
+import { useState, type FormEvent } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { ExaminationPicker } from '@/features/exams/components/examination-picker'
+import type { ExaminationListItem } from '@/features/exams/types/exam-types'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { errorText } from '@/features/i18n/lib/error-text'
+import { readVisitForm } from '@/features/visits/lib/visit-form'
+import { toDateTimeInputValue } from '@/features/visits/lib/visit-timeline'
+import { useChangeVisit, useSaveVisit } from '@/features/visits/queries/visit-mutations'
+import { visitInputSchema } from '@/features/visits/schemas/visit-schema'
+import type { VisitListItem, VisitPayload } from '@/features/visits/types/visit-types'
+import { firstIssueMessage } from '@/lib/validation'
+
+type VisitFormProps = {
+	examinations: ExaminationListItem[]
+	/** Filled when editing an existing visit. */
+	visit?: VisitListItem
+}
+
+export function VisitForm({ examinations, visit }: VisitFormProps) {
+	const { t } = useI18n()
+	const navigate = useNavigate()
+	const saveMutation = useSaveVisit()
+	const changeMutation = useChangeVisit()
+	const [errorCode, setErrorCode] = useState<string | null>(null)
+	const isPending = saveMutation.isPending || changeMutation.isPending
+	const defaultDate = toDateTimeInputValue(visit?.visitedAt ?? new Date())
+
+	async function persist(payload: VisitPayload) {
+		if (visit) {
+			await changeMutation.mutateAsync({ id: visit.id, visit: payload })
+			return
+		}
+		await saveMutation.mutateAsync(payload)
+	}
+
+	async function save(payload: VisitPayload) {
+		try {
+			await persist(payload)
+			await navigate({ to: '/visits' })
+		} catch {
+			setErrorCode('visitSaveFailed')
+		}
+	}
+
+	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault()
+		const parsed = visitInputSchema.safeParse(readVisitForm(new FormData(event.currentTarget)))
+		if (!parsed.success) {
+			setErrorCode(firstIssueMessage(parsed.error))
+			return
+		}
+		setErrorCode(null)
+		await save(parsed.data)
+	}
+
+	return (
+		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit} noValidate>
+			<fieldset className="form-grid">
+				<legend className="sr-only">{t.visits.newTitle}</legend>
+				<p className="field">
+					<Label htmlFor="visitedAt">{t.visits.date}</Label>
+					<Input id="visitedAt" name="visitedAt" type="datetime-local" defaultValue={defaultDate} required />
+				</p>
+				<p className="field">
+					<Label htmlFor="doctor">{t.visits.doctor}</Label>
+					<Input
+						id="doctor"
+						name="doctor"
+						maxLength={120}
+						placeholder={t.visits.doctorPlaceholder}
+						defaultValue={visit?.doctor}
+						required
+					/>
+				</p>
+				<p className="field">
+					<Label htmlFor="specialty">{t.visits.specialty}</Label>
+					<Input
+						id="specialty"
+						name="specialty"
+						maxLength={120}
+						placeholder={t.visits.specialtyPlaceholder}
+						defaultValue={visit?.specialty ?? ''}
+					/>
+				</p>
+				<p className="field sm:col-span-2">
+					<Label htmlFor="notes">{t.visits.notes}</Label>
+					<Textarea
+						id="notes"
+						name="notes"
+						rows={5}
+						maxLength={5000}
+						placeholder={t.visits.notesPlaceholder}
+						defaultValue={visit?.notes ?? ''}
+					/>
+				</p>
+			</fieldset>
+
+			<ExaminationPicker
+				legend={t.visits.examinations}
+				emptyText={t.visits.noExaminations}
+				examinations={examinations}
+				name="examinationIds"
+				defaultSelectedIds={visit?.examinationIds}
+			/>
+
+			{errorCode && (
+				<p role="alert" className="field-error">
+					{errorText(t, errorCode)}
+				</p>
+			)}
+
+			<footer className="actions justify-end">
+				<Button type="submit" size="lg" disabled={isPending}>
+					{isPending ? t.visits.saving : t.visits.save}
+				</Button>
+			</footer>
+		</form>
+	)
+}

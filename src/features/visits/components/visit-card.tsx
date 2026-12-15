@@ -1,0 +1,41 @@
+import { Link } from '@tanstack/react-router'
+import { Pencil } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import type { ExaminationListItem } from '@/features/exams/types/exam-types'
+import { useI18n } from '@/features/i18n/hooks/use-i18n'
+import { DeleteVisitButton } from '@/features/visits/components/delete-visit-button'
+import { LinkedExaminations } from '@/features/visits/components/linked-examinations'
+import type { VisitListItem } from '@/features/visits/types/visit-types'
+import { formatDateTime } from '@/lib/format'
+
+type VisitCardProps = { visit: VisitListItem; linkedExaminations: ExaminationListItem[] }
+
+export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
+	const { t, locale } = useI18n()
+	const { id, visitedAt, doctor, specialty, notes } = visit
+	const hasLinkedExaminations = linkedExaminations.length > 0
+
+	return (
+		<article className="visit-card" data-testid="visit-card">
+			<header className="flex flex-wrap items-start justify-between gap-3">
+				<hgroup className="flex flex-col gap-1">
+					<p className="eyebrow">
+						<time dateTime={visitedAt.toISOString()}>{formatDateTime(visitedAt, locale)}</time>
+					</p>
+					<h3 className="text-2xl">{doctor}</h3>
+					{specialty && <p className="text-sm text-muted-foreground">{specialty}</p>}
+				</hgroup>
+				<nav className="flex gap-1" aria-label={doctor}>
+					<Button asChild variant="ghost" size="sm">
+						<Link to="/visits/$id" params={{ id }}>
+							<Pencil /> {t.visits.edit}
+						</Link>
+					</Button>
+					<DeleteVisitButton visitId={id} />
+				</nav>
+			</header>
+			{notes && <p className="whitespace-pre-line text-muted-foreground">{notes}</p>}
+			{hasLinkedExaminations && <LinkedExaminations examinations={linkedExaminations} />}
+		</article>
+	)
+}

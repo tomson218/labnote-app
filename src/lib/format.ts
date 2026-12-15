@@ -7,6 +7,11 @@ const dateFormatters: Record<Locale, Intl.DateTimeFormat> = {
 	en: new Intl.DateTimeFormat(intlLocales.en, { dateStyle: 'medium' }),
 }
 
+const dateTimeFormatters: Record<Locale, Intl.DateTimeFormat> = {
+	pl: new Intl.DateTimeFormat(intlLocales.pl, { dateStyle: 'medium', timeStyle: 'short' }),
+	en: new Intl.DateTimeFormat(intlLocales.en, { dateStyle: 'medium', timeStyle: 'short' }),
+}
+
 const numberFormatters: Record<Locale, Intl.NumberFormat> = {
 	pl: new Intl.NumberFormat(intlLocales.pl, { maximumFractionDigits: 3 }),
 	en: new Intl.NumberFormat(intlLocales.en, { maximumFractionDigits: 3 }),
@@ -14,6 +19,10 @@ const numberFormatters: Record<Locale, Intl.NumberFormat> = {
 
 export function formatDate(date: Date, locale: Locale) {
 	return dateFormatters[locale].format(date)
+}
+
+export function formatDateTime(date: Date, locale: Locale) {
+	return dateTimeFormatters[locale].format(date)
 }
 
 export function formatNumber(value: number, locale: Locale) {

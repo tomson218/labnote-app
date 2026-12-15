@@ -5,6 +5,7 @@ const navigation = [
 	{ to: '/', key: 'overview' },
 	{ to: '/results', key: 'results' },
 	{ to: '/trends', key: 'trends' },
+	{ to: '/visits', key: 'visits' },
 	{ to: '/import', key: 'import' },
 	{ to: '/catalog', key: 'catalog' },
 ] as const
