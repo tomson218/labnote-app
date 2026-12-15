@@ -2,6 +2,7 @@ import { createRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
 import { RouteError } from '@/components/route-error'
 import { RouteNotFound } from '@/components/route-not-found'
+import { DEFAULT_LOCALE } from '@/features/i18n/lib/locales'
 import { createQueryClient } from '@/lib/query-client'
 import { routeTree } from '@/routeTree.gen'
 
@@ -9,7 +10,7 @@ export function getRouter() {
 	const queryClient = createQueryClient()
 	const router = createRouter({
 		routeTree,
-		context: { queryClient, user: null },
+		context: { queryClient, user: null, locale: DEFAULT_LOCALE },
 		scrollRestoration: true,
 		defaultPreload: 'intent',
 		defaultErrorComponent: RouteError,

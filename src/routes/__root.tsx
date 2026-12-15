@@ -3,10 +3,17 @@ import type { ReactNode } from 'react'
 import { AppFooter } from '@/components/layout/app-footer'
 import { AppHeader } from '@/components/layout/app-header'
 import { fetchSessionUser } from '@/features/auth/server/session-functions'
+import { I18nProvider } from '@/features/i18n/components/i18n-provider'
+import { fetchLocale } from '@/features/i18n/server/locale-functions'
 import type { RouterContext } from '@/lib/router-context'
 import appCss from '@/styles/app.css?url'
 
 type RootDocumentProps = { children: ReactNode }
+
+async function loadRootContext() {
+	const [user, locale] = await Promise.all([fetchSessionUser(), fetchLocale()])
+	return { user, locale }
+}
 
 export const Route = createRootRouteWithContext<RouterContext>()({
 	head: () => ({
@@ -14,23 +21,24 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 			{ charSet: 'utf-8' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
 			{ name: 'theme-color', content: '#0d0d12' },
-			{ title: 'Labnote — your lab results' },
+			{ title: 'Labnote' },
 		],
 		links: [{ rel: 'stylesheet', href: appCss }],
 	}),
-	beforeLoad: async () => ({ user: await fetchSessionUser() }),
+	beforeLoad: loadRootContext,
 	shellComponent: RootDocument,
 	component: RootLayout,
 })
 
 function RootDocument({ children }: RootDocumentProps) {
+	const { locale } = Route.useRouteContext()
 	return (
-		<html lang="en" className="dark">
+		<html lang={locale} className="dark">
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<I18nProvider locale={locale}>{children}</I18nProvider>
 				<Scripts />
 			</body>
 		</html>
