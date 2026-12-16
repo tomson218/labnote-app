@@ -48,6 +48,27 @@ Dummy data for a demo patient, taken from the production build with `pnpm screen
 | **15. Polish**                                                                                                                |                                                                                                               |
 | ![Overview in Polish](docs/screenshots/15-overview-polish.png)                                                                |                                                                                                               |
 
+### On a phone
+
+Below the `xl` breakpoint the navigation, language switch and account fold into a hamburger menu. Taken at 390 × 844 (iPhone 13 / 14 size).
+
+<table>
+	<tr>
+		<th>16. Overview</th>
+		<th>17. Menu open</th>
+		<th>18. Result</th>
+		<th>19. Trend</th>
+		<th>20. Visits</th>
+	</tr>
+	<tr>
+		<td><img src="docs/screenshots/16-phone-overview.png" width="180" alt="Overview on a phone, with the hamburger button in the header"></td>
+		<td><img src="docs/screenshots/17-phone-menu-open.png" width="180" alt="Hamburger menu open: pages, language switch and sign out"></td>
+		<td><img src="docs/screenshots/18-phone-result-detail.png" width="180" alt="Blood count on a phone with See trends, Edit and Delete"></td>
+		<td><img src="docs/screenshots/19-phone-trend-glucose.png" width="180" alt="Glucose trend chart with its projection on a phone"></td>
+		<td><img src="docs/screenshots/20-phone-visits.png" width="180" alt="Upcoming visit card on a phone, its actions wrapped onto two lines"></td>
+	</tr>
+</table>
+
 ## Quick start
 
 ```bash
