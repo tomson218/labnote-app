@@ -15,6 +15,16 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 - **Languages**: English and Polish, switch in the header. Examination and parameter names follow the language.
 - **Coming next**: doctor visits in Google Calendar, with its e-mail and phone reminders (see the [roadmap](ai/docs/roadmap.md)).
 
+## Architecture
+
+![Labnote architecture: routes and components use TanStack Query, which calls server functions over RPC; server functions check the session with Better Auth, validate with zod and call repositories, which reach MongoDB through Prisma, always filtered by userId](docs/architecture.svg)
+
+- **Browser:** file routes prefetch data in their loaders; components read it with TanStack Query (`api/queries`) and change it with mutations (`api/mutations`), which refresh the cache afterwards. Import and OCR run in the browser.
+- **Server:** server functions are the only API. Each one checks the session (`authMiddleware`), validates input with zod and calls a repository; every repository query filters by the signed-in user's id.
+- **Data:** Prisma 6.19 on a MongoDB replica set. The optional Claude API is called only from the server.
+
+More in [ai/docs/architecture.md](ai/docs/architecture.md).
+
 ## Screenshots
 
 Dummy data for a demo patient, taken from the production build with `pnpm screenshots`, in the order you would use the app: create an account, sign in, then add and follow results.
