@@ -20,12 +20,12 @@ export function ExamTypeSelect({ id, examTypes, value, onChange, placeholder }: 
 	const { examTypeName, categoryName } = useCatalogNames()
 	const groups = groupByCategory(examTypes)
 
-	function handleChange({ target }: ChangeEvent<HTMLSelectElement>) {
+	function handleExamTypeChange({ target }: ChangeEvent<HTMLSelectElement>) {
 		onChange(target.value)
 	}
 
 	return (
-		<NativeSelect id={id} className="min-w-64" value={value} onChange={handleChange}>
+		<NativeSelect id={id} className="min-w-64" value={value} onChange={handleExamTypeChange}>
 			<NativeSelectOption value="">{placeholder}</NativeSelectOption>
 			{groups.map(([category, items]) => (
 				<NativeSelectOptGroup key={category} label={categoryName(category)}>

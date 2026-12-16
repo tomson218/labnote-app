@@ -8,12 +8,14 @@ import {
 	deleteExamination,
 	getExamination,
 	listExaminations,
+	updateExamination,
 } from '@/features/exams/data/examination-repository'
 import {
 	examinationFilterSchema,
 	examinationInputSchema,
-	objectIdSchema,
+	examinationUpdateSchema,
 } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 
 export const fetchExaminations = createServerFn({ method: 'GET' })
 	.middleware([authMiddleware])
@@ -33,6 +35,15 @@ export const addExamination = createServerFn({ method: 'POST' })
 	.middleware([authMiddleware])
 	.validator(examinationInputSchema)
 	.handler(({ data, context }) => createExamination({ ...data, userId: context.userId }))
+
+export const editExamination = createServerFn({ method: 'POST' })
+	.middleware([authMiddleware])
+	.validator(examinationUpdateSchema)
+	.handler(async ({ data, context }) => {
+		const updatedCount = await updateExamination(context.userId, data.id, data.examination)
+		if (updatedCount === 0) throw notFound()
+		return { id: data.id }
+	})
 
 export const removeExamination = createServerFn({ method: 'POST' })
 	.middleware([authMiddleware])

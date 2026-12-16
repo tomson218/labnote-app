@@ -50,7 +50,7 @@ function ImportPage() {
 		}))
 	}
 
-	async function handleFile(file: File) {
+	async function handleFileChange(file: File) {
 		const importer = findImporter(file)
 		if (!importer) {
 			setErrorCode('unsupportedFile')
@@ -75,7 +75,7 @@ function ImportPage() {
 		setSource('TEXT')
 	}
 
-	function handleRead() {
+	function handleReadClick() {
 		readReport(reportText, source)
 	}
 
@@ -91,8 +91,8 @@ function ImportPage() {
 				readingProgress={readingProgress}
 				errorMessage={errorMessage}
 				onReportTextChange={handleReportTextChange}
-				onFileChange={handleFile}
-				onRead={handleRead}
+				onFileChange={handleFileChange}
+				onRead={handleReadClick}
 			/>
 			{detection && (
 				<ExaminationForm

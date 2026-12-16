@@ -24,6 +24,7 @@ export const en = {
 		notFoundTitle: 'Not found',
 		notFoundDescription: 'This page or result does not exist.',
 		addResult: 'Add result',
+		edit: 'Edit',
 		delete: 'Delete',
 		noValue: '—',
 	},
@@ -60,6 +61,10 @@ export const en = {
 		title: 'Add result',
 		description:
 			'Copy the values from your lab report. Reference ranges are prefilled — adjust them if your lab prints different ones.',
+	},
+	editResult: {
+		eyebrow: 'Edit result',
+		description: 'Correct the date, the values or the reference ranges. Saving replaces the stored values.',
 	},
 	examination: {
 		results: 'Results',

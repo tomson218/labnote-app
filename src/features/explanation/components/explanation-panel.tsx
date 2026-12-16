@@ -15,7 +15,7 @@ export function ExplanationPanel({ examinationId }: ExplanationPanelProps) {
 	const { text, language } = useTranslation()
 	const { mutate: explain, data, error, isPending, isError } = useExplainExamination()
 
-	function handleClick() {
+	function handleExplainClick() {
 		explain({ examinationId, language })
 	}
 
@@ -25,7 +25,7 @@ export function ExplanationPanel({ examinationId }: ExplanationPanelProps) {
 				<h2 id="explanation-title" className="section-title">
 					{text.explanation.title}
 				</h2>
-				<Button variant="secondary" onClick={handleClick} disabled={isPending}>
+				<Button variant="secondary" onClick={handleExplainClick} disabled={isPending}>
 					<Sparkles /> {isPending ? text.explanation.thinking : text.explanation.explain}
 				</Button>
 			</header>

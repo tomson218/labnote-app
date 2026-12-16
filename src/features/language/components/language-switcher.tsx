@@ -9,7 +9,7 @@ export function LanguageSwitcher() {
 	const router = useRouter()
 	const { language: currentLanguage, text } = useTranslation()
 
-	async function changeLanguage(language: Language) {
+	async function handleLanguageClick(language: Language) {
 		try {
 			await saveLanguage({ data: language })
 			// Root `beforeLoad` reads the cookie again and the whole page switches language.
@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
 					aria-label={languageNames[language]}
 					aria-pressed={language === currentLanguage}
 					className="language-button"
-					onClick={() => changeLanguage(language)}
+					onClick={() => handleLanguageClick(language)}
 				>
 					{language}
 				</Button>

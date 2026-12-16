@@ -3,7 +3,7 @@ import type { User } from '@prisma/client'
 import { notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { authMiddleware } from '@/features/auth/server/auth-middleware'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 import {
 	createVisit,
 	deleteVisit,

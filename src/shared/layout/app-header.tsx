@@ -16,20 +16,20 @@ export function AppHeader({ user }: AppHeaderProps) {
 	const [openedOn, setOpenedOn] = useState<string | null>(null)
 	const isMenuOpen = openedOn === pathname
 
-	function toggleMenu() {
+	function handleMenuToggleClick() {
 		setOpenedOn(isMenuOpen ? null : pathname)
 	}
 
-	function closeOnEscape({ key }: KeyboardEvent) {
+	function handleHeaderKeyDown({ key }: KeyboardEvent) {
 		if (key === 'Escape') setOpenedOn(null)
 	}
 
 	return (
-		<header className="app-header" onKeyDown={closeOnEscape}>
+		<header className="app-header" onKeyDown={handleHeaderKeyDown}>
 			<Link to="/" className="brand">
 				labnote<span className="brand-dot">.</span>
 			</Link>
-			{user && <MenuToggle isOpen={isMenuOpen} controls={MENU_ID} onToggle={toggleMenu} />}
+			{user && <MenuToggle isOpen={isMenuOpen} controls={MENU_ID} onToggle={handleMenuToggleClick} />}
 			{user ? (
 				<div id={MENU_ID} className="header-menu" data-open={isMenuOpen}>
 					<MainNav />

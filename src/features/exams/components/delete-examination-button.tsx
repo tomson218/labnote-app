@@ -1,22 +1,24 @@
 import type { Examination } from '@prisma/client'
-import { useNavigate } from '@tanstack/react-router'
 import { Trash2 } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { useDeleteExamination } from '@/features/exams/api/mutations/delete-examination-mutation'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
-type DeleteExaminationButtonProps = { examinationId: Examination['id'] }
+type DeleteExaminationButtonProps = {
+	examinationId: Examination['id']
+	/** Runs after a successful delete, for example to leave the deleted examination's page. */
+	onDeleted: () => Promise<void> | void
+}
 
-export function DeleteExaminationButton({ examinationId }: DeleteExaminationButtonProps) {
-	const navigate = useNavigate()
+export function DeleteExaminationButton({ examinationId, onDeleted }: DeleteExaminationButtonProps) {
 	const { text } = useTranslation()
 	const { mutateAsync: deleteExamination, isPending, isError } = useDeleteExamination()
 
-	async function handleClick() {
+	async function handleDeleteExaminationClick() {
 		if (!window.confirm(text.examination.deleteConfirm)) return
 		try {
 			await deleteExamination(examinationId)
-			await navigate({ to: '/results' })
+			await onDeleted()
 		} catch {
 			// The button becomes clickable again and the error below explains what happened.
 		}
@@ -24,7 +26,7 @@ export function DeleteExaminationButton({ examinationId }: DeleteExaminationButt
 
 	return (
 		<>
-			<Button variant="outline" onClick={handleClick} disabled={isPending}>
+			<Button variant="outline" onClick={handleDeleteExaminationClick} disabled={isPending}>
 				<Trash2 /> {text.common.delete}
 			</Button>
 			{isError && (

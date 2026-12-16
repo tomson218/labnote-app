@@ -1,3 +1,4 @@
+import type { Examination } from '@prisma/client'
 import { countOutOfRange } from '@/features/exams/lib/flags'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -10,7 +11,7 @@ type ExaminationOptionProps = {
 	examination: ExaminationListItem
 	name: string
 	checked: boolean
-	onCheckedChange: (isChecked: boolean) => void
+	onCheckedChange: (id: Examination['id'], isChecked: boolean) => void
 }
 
 export function ExaminationOption({ examination, name, checked, onCheckedChange }: ExaminationOptionProps) {
@@ -21,13 +22,13 @@ export function ExaminationOption({ examination, name, checked, onCheckedChange 
 	const optionId = `${name}-${id}`
 
 	/** Radix reports `true`, `false` or `'indeterminate'`; only `true` means checked. */
-	function handleCheckedChange(state: boolean | 'indeterminate') {
-		onCheckedChange(state === true)
+	function handleExaminationCheckedChange(state: boolean | 'indeterminate') {
+		onCheckedChange(id, state === true)
 	}
 
 	return (
 		<li className="picker-option">
-			<Checkbox id={optionId} value={id} checked={checked} onCheckedChange={handleCheckedChange} />
+			<Checkbox id={optionId} value={id} checked={checked} onCheckedChange={handleExaminationCheckedChange} />
 			<Label htmlFor={optionId} className="flex-1 flex-wrap justify-between font-normal">
 				<span>{examTypeName(examType)}</span>
 				<span className="text-sm text-muted-foreground">

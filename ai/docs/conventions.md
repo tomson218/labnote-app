@@ -32,6 +32,20 @@ The code should read like it was written by a careful junior developer: small fu
 
 Readable, whole words: `useTranslation`, `LanguageSwitcher`, `translateError`, not `i18n`, `t`, `msg`. Verbs per layer are listed in [architecture.md](architecture.md#naming). Destructure hooks: `const { mutateAsync: deleteVisit, isPending } = useDeleteVisit()`.
 
+### Event handlers
+
+- 🔒 A handler is named `handle<Subject><Event>`: what it is about, then the event. `handleAddExaminationClick`, `handleDeleteVisitClick`, `handleExamTypeChange`, `handleVisitSubmit`, `handleExaminationDeleted`. Not `handleClick`, `save`, `onSubmit`.
+- 🔒 JSX `on…` props get a `handle…` function or an `on…` prop passed down from the parent, never inline logic. An arrow is allowed only to bind an argument: `onClick={() => handleLanguageClick(language)}`.
+- 🔒 react-hook-form submits through `handleSubmit(handle<Subject>Submit)`.
+- Props a component exposes are named `on<Event>` (`onDeleted`, `onCheckedChange`). Helpers a handler calls keep plain verbs (`saveVisit`, `saveExamination`).
+
+## SOLID in this codebase
+
+- **Single responsibility:** a component renders and reacts to events; persistence lives in `api/mutations`, rules in `lib/`, validation in `schemas/`. A form only switches between create and update (`saveVisit`, `saveExamination`).
+- **Open/closed, dependency inversion:** reusable pieces get behaviour from props instead of hard-coding it. `DeleteExaminationButton` / `DeleteVisitButton` call `onDeleted` and the page decides where to go.
+- **Interface segregation:** props and types take only the fields they use (`Pick<…>`), e.g. `EditableExamination`, `ExaminationFacts`.
+- **Shared, not borrowed:** code several features need lives in `src/shared/` (`objectIdSchema` in `shared/lib/validation.ts`), so features do not depend on each other's schemas.
+
 ## JSX
 
 - 🔒 One `&&` or one ternary per expression, never nested. 🔒 Use `cond && <X />`, not `cond ? <X /> : null`.

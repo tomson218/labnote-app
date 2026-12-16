@@ -6,6 +6,10 @@ import tseslint from 'typescript-eslint'
 
 const MUTATING_ARRAY_METHODS = '/^(push|pop|shift|unshift|splice|sort|reverse)$/'
 
+// handle + what it is about + the event: handleAddExaminationClick, handleVisitSubmit, handleExamTypeChange.
+const HANDLER_NAME =
+	'/^handle[A-Z][A-Za-z]*(Click|Change|Submit|KeyDown|Pick|Deleted|Request|Select|Toggle|Blur|Focus|Input)$/'
+
 const conventions = [
 	{
 		selector: 'ForStatement, ForInStatement, ForOfStatement, WhileStatement, DoWhileStatement',
@@ -38,6 +42,25 @@ const conventions = [
 	{
 		selector: 'JSXExpressionContainer ConditionalExpression ConditionalExpression',
 		message: 'No nested ternaries in JSX: extract a component or a const.',
+	},
+	{
+		selector: `FunctionDeclaration[id.name=/^handle/]:not([id.name=${HANDLER_NAME}])`,
+		message: 'Name handlers handle<Subject><Event>, e.g. handleAddExaminationClick or handleVisitSubmit.',
+	},
+	{
+		selector:
+			'JSXAttribute[name.name=/^on[A-Z]/] > JSXExpressionContainer > Identifier:not([name=/^(handle|on)[A-Z]/])',
+		message:
+			'Pass a handler named handle<Subject><Event> (or a received on… prop), e.g. handleAddExaminationClick.',
+	},
+	{
+		selector:
+			'JSXAttribute[name.name=/^on[A-Z]/] > JSXExpressionContainer > ArrowFunctionExpression:not([body.callee.name=/^handle[A-Z]/])',
+		message: 'Move inline event logic into a named handler, e.g. handleAddExaminationClick.',
+	},
+	{
+		selector: `CallExpression[callee.name='handleSubmit'] > Identifier:not([name='handleSubmit']):not([name=${HANDLER_NAME}])`,
+		message: 'Name form submit handlers handle<Subject>Submit, e.g. handleVisitSubmit.',
 	},
 	{
 		selector: 'TSInterfaceDeclaration[id.name=/^(Create|Update).*(Input|Dto)$/]',

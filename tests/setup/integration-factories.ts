@@ -1,7 +1,7 @@
 // Small helpers that create test data in the integration database.
 import { listExamTypes } from '@/features/exams/data/exam-type-repository'
 import { seedCatalog } from '@/features/exams/lib/seed-catalog'
-import type { ExaminationInput } from '@/features/exams/types/exam-types'
+import type { ExaminationInput, ExaminationPayload } from '@/features/exams/types/exam-types'
 import { db } from '@/shared/lib/db'
 
 export async function createUser(name = 'Anna') {
@@ -21,13 +21,12 @@ export async function seedExamTypes() {
 	}
 }
 
-export function buildExamination(
-	userId: string,
+/** What the browser sends: an examination without its owner. */
+export function buildExaminationPayload(
 	examTypeId: string,
-	overrides: Partial<ExaminationInput> = {},
-): ExaminationInput {
+	overrides: Partial<ExaminationPayload> = {},
+): ExaminationPayload {
 	return {
-		userId,
 		examTypeId,
 		takenAt: new Date('2026-10-01'),
 		lab: 'Diagnostyka',
@@ -36,4 +35,12 @@ export function buildExamination(
 		results: [{ key: 'GLU', name: 'Glukoza', value: 104, unit: 'mg/dl', refLow: 70, refHigh: 99 }],
 		...overrides,
 	}
+}
+
+export function buildExamination(
+	userId: string,
+	examTypeId: string,
+	overrides: Partial<ExaminationInput> = {},
+): ExaminationInput {
+	return { ...buildExaminationPayload(examTypeId), userId, ...overrides }
 }

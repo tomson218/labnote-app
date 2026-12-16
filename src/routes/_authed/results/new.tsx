@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { PageHeader } from '@/shared/components/page-header'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 

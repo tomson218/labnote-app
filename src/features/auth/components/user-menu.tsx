@@ -13,7 +13,7 @@ export function UserMenu({ user }: UserMenuProps) {
 	const queryClient = useQueryClient()
 	const { text } = useTranslation()
 
-	async function handleSignOut() {
+	async function handleSignOutClick() {
 		await authClient.signOut()
 		// Forget the previous user's cached data before anyone else signs in.
 		queryClient.clear()
@@ -24,7 +24,7 @@ export function UserMenu({ user }: UserMenuProps) {
 	return (
 		<section className="user-menu" aria-label={text.auth.account}>
 			<span className="text-sm text-muted-foreground">{user.name}</span>
-			<Button variant="ghost" size="sm" onClick={handleSignOut}>
+			<Button variant="ghost" size="sm" onClick={handleSignOutClick}>
 				<LogOut /> {text.auth.signOut}
 			</Button>
 		</section>

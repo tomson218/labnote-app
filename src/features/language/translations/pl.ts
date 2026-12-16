@@ -37,6 +37,7 @@ export const pl: Translations = {
 		notFoundTitle: 'Nie znaleziono',
 		notFoundDescription: 'Ta strona lub wynik nie istnieje.',
 		addResult: 'Dodaj wynik',
+		edit: 'Edytuj',
 		delete: 'Usuń',
 		noValue: '—',
 	},
@@ -73,6 +74,10 @@ export const pl: Translations = {
 		title: 'Dodaj wynik',
 		description:
 			'Przepisz wartości z wyniku laboratoryjnego. Normy są wypełnione — popraw je, jeśli Twoje laboratorium podaje inne.',
+	},
+	editResult: {
+		eyebrow: 'Edycja wyniku',
+		description: 'Popraw datę, wartości lub normy. Zapisanie zastąpi zapisane wartości.',
 	},
 	examination: {
 		results: 'Wyniki',

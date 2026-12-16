@@ -13,6 +13,16 @@ export type ExaminationInput = Omit<Examination, 'id' | 'createdAt' | 'updatedAt
 /** What the browser sends — the server adds the owner (`userId`) from the session. */
 export type ExaminationPayload = Omit<ExaminationInput, 'userId'>
 
+export type ExaminationUpdate = { id: Examination['id']; examination: ExaminationPayload }
+
+/** The stored examination the edit form starts from. */
+export type EditableExamination = Pick<
+	Examination,
+	'id' | 'examTypeId' | 'takenAt' | 'lab' | 'notes' | 'source' | 'results'
+>
+
+export type ExaminationFilter = Partial<Pick<Examination, 'examTypeId'>>
+
 export type ExaminationListItem = Pick<Examination, 'id' | 'takenAt' | 'lab' | 'source' | 'results'> & {
 	examType: ExamTypeSummary
 }

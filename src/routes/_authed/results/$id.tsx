@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ChartLine } from 'lucide-react'
+import { ChartLine, Pencil } from 'lucide-react'
 import { PageHeader } from '@/shared/components/page-header'
 import { Button } from '@/shared/ui/button'
 import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
@@ -30,6 +30,11 @@ function ExaminationPage() {
 	const { text } = useTranslation()
 	const { examTypeName, categoryName } = useCatalogNames()
 	const { isEnabled: isExplanationEnabled } = Route.useLoaderData()
+	const navigate = Route.useNavigate()
+
+	async function handleExaminationDeleted() {
+		await navigate({ to: '/results' })
+	}
 
 	return (
 		<article className="page">
@@ -43,7 +48,12 @@ function ExaminationPage() {
 								<ChartLine /> {text.trends.seeTrends}
 							</Link>
 						</Button>
-						<DeleteExaminationButton examinationId={id} />
+						<Button asChild variant="secondary">
+							<Link to="/results/$id/edit" params={{ id }}>
+								<Pencil /> {text.common.edit}
+							</Link>
+						</Button>
+						<DeleteExaminationButton examinationId={id} onDeleted={handleExaminationDeleted} />
 					</>
 				}
 			/>

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 
 /** `/report?ids=[…]&visit=…`: the picked examinations live in the URL, so a report can be bookmarked. */
 export const reportSearchSchema = z.object({

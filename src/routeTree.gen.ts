@@ -25,6 +25,7 @@ import { Route as AuthedVisitsIndexRouteImport } from './routes/_authed/visits/i
 import { Route as AuthedVisitsIdRouteImport } from './routes/_authed/visits/$id'
 import { Route as AuthedVisitsNewRouteImport } from './routes/_authed/visits/new'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AuthedResultsIdEditRouteImport } from './routes/_authed/results/$id_.edit'
 
 const AuthedRoute = AuthedRouteImport.update({
   id: '/_authed',
@@ -105,6 +106,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthedResultsIdEditRoute = AuthedResultsIdEditRouteImport.update({
+  id: '/results/$id_/edit',
+  path: '/results/$id/edit',
+  getParentRoute: () => AuthedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/results/': typeof AuthedResultsIndexRoute
   '/trends/': typeof AuthedTrendsIndexRoute
   '/visits/': typeof AuthedVisitsIndexRoute
+  '/results/$id/edit': typeof AuthedResultsIdEditRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -139,6 +146,7 @@ export interface FileRoutesByTo {
   '/results': typeof AuthedResultsIndexRoute
   '/trends': typeof AuthedTrendsIndexRoute
   '/visits': typeof AuthedVisitsIndexRoute
+  '/results/$id/edit': typeof AuthedResultsIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/_authed/results/': typeof AuthedResultsIndexRoute
   '/_authed/trends/': typeof AuthedTrendsIndexRoute
   '/_authed/visits/': typeof AuthedVisitsIndexRoute
+  '/_authed/results/$id_/edit': typeof AuthedResultsIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/results/'
     | '/trends/'
     | '/visits/'
+    | '/results/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/results'
     | '/trends'
     | '/visits'
+    | '/results/$id/edit'
   id:
     | '__root__'
     | '/_authed'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/_authed/results/'
     | '/_authed/trends/'
     | '/_authed/visits/'
+    | '/_authed/results/$id_/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -335,6 +347,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authed/results/$id_/edit': {
+      id: '/_authed/results/$id_/edit'
+      path: '/results/$id/edit'
+      fullPath: '/results/$id/edit'
+      preLoaderRoute: typeof AuthedResultsIdEditRouteImport
+      parentRoute: typeof AuthedRoute
+    }
   }
 }
 
@@ -351,6 +370,7 @@ interface AuthedRouteChildren {
   AuthedResultsIndexRoute: typeof AuthedResultsIndexRoute
   AuthedTrendsIndexRoute: typeof AuthedTrendsIndexRoute
   AuthedVisitsIndexRoute: typeof AuthedVisitsIndexRoute
+  AuthedResultsIdEditRoute: typeof AuthedResultsIdEditRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
@@ -366,6 +386,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedResultsIndexRoute: AuthedResultsIndexRoute,
   AuthedTrendsIndexRoute: AuthedTrendsIndexRoute,
   AuthedVisitsIndexRoute: AuthedVisitsIndexRoute,
+  AuthedResultsIdEditRoute: AuthedResultsIdEditRoute,
 }
 
 const AuthedRouteWithChildren =

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 import type { VisitPayload, VisitUpdate } from '@/features/visits/types/visit-types'
 
 function emptyToNull(value: string | null) {

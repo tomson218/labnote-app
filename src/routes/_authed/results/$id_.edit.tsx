@@ -1,0 +1,42 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { createFileRoute } from '@tanstack/react-router'
+import { PageHeader } from '@/shared/components/page-header'
+import { ExaminationForm } from '@/features/exams/components/examination-form'
+import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
+import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
+import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
+import { useTranslation } from '@/features/language/hooks/use-translation'
+
+// `$id_` keeps this page out of the `$id` page's layout: /results/$id/edit replaces it instead of nesting in it.
+export const Route = createFileRoute('/_authed/results/$id_/edit')({
+	loader: ({ context, params }) =>
+		Promise.all([
+			context.queryClient.query(examinationQueryOptions(params.id)),
+			context.queryClient.query(examTypesQueryOptions()),
+		]),
+	component: EditResultPage,
+})
+
+function EditResultPage() {
+	const { id } = Route.useParams()
+	const { data: examination } = useSuspenseQuery(examinationQueryOptions(id))
+	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
+	const { text } = useTranslation()
+	const { examTypeName } = useCatalogNames()
+
+	return (
+		<article className="page">
+			<PageHeader
+				eyebrow={text.editResult.eyebrow}
+				title={examTypeName(examination.examType)}
+				description={text.editResult.description}
+			/>
+			<ExaminationForm
+				key={examination.id}
+				examTypes={examTypes}
+				source={examination.source}
+				examination={examination}
+			/>
+		</article>
+	)
+}

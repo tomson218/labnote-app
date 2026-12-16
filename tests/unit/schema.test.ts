@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { examinationFormSchema } from '@/features/exams/schemas/examination-form-schema'
-import { examinationInputSchema } from '@/features/exams/schemas/examination-schema'
+import { examinationInputSchema, examinationUpdateSchema } from '@/features/exams/schemas/examination-schema'
 
 const valid = {
 	examTypeId: '65a1b2c3d4e5f60718293a4b',
@@ -26,6 +26,17 @@ describe('examinationInputSchema', () => {
 	it('rejects malformed ids and invalid dates', () => {
 		expect(examinationInputSchema.safeParse({ ...valid, examTypeId: 'nope' }).success).toBe(false)
 		expect(examinationInputSchema.safeParse({ ...valid, takenAt: new Date('x') }).success).toBe(false)
+	})
+})
+
+describe('examinationUpdateSchema', () => {
+	it('validates the id and the examination together', () => {
+		const parsed = examinationUpdateSchema.parse({ id: 'a'.repeat(24), examination: valid })
+		expect(parsed.examination.lab).toBe('Diagnostyka')
+		expect(examinationUpdateSchema.safeParse({ id: 'nope', examination: valid }).success).toBe(false)
+		expect(
+			examinationUpdateSchema.safeParse({ id: 'a'.repeat(24), examination: { ...valid, results: [] } }).success,
+		).toBe(false)
 	})
 })
 
