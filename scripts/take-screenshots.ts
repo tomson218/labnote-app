@@ -3,6 +3,7 @@
 //   pnpm e2e:serve      (terminal 1: build + serve on :3100 against the e2e test database)
 //   pnpm screenshots    (terminal 2)
 //
+// It also takes phone-sized shots (16–20) that show the hamburger menu.
 // It writes demo data for a demo patient into the e2e database only. No real data is involved.
 // No `@/` aliases here: tsx runs this file directly.
 import { mkdir } from 'node:fs/promises'
@@ -12,6 +13,8 @@ import { PrismaClient, type ExamType, type ParameterDef, type ResultValue } from
 const BASE_URL = process.env.SCREENSHOT_URL ?? 'http://localhost:3100'
 const OUTPUT_DIR = 'docs/screenshots'
 const VIEWPORT = { width: 1440, height: 900 }
+/** A typical phone (iPhone 13 / 14 size). Below the `xl` breakpoint the header collapses into the hamburger menu. */
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
 
 const demoPatient = { name: 'Demo Patient', email: 'demo.patient@example.com', password: 'demo-password-123' }
 
@@ -152,9 +155,9 @@ async function capture(page: Page, name: string, path: string) {
 	await shoot(page, name)
 }
 
-async function shoot(page: Page, name: string) {
+async function shoot(page: Page, name: string, { fullPage = true } = {}) {
 	await page.evaluate(() => document.fonts.ready)
-	await page.screenshot({ path: `${OUTPUT_DIR}/${name}.png`, fullPage: true })
+	await page.screenshot({ path: `${OUTPUT_DIR}/${name}.png`, fullPage })
 	console.log(`saved ${OUTPUT_DIR}/${name}.png`)
 }
 
@@ -166,6 +169,33 @@ async function newContext(browser: Awaited<ReturnType<typeof chromium.launch>>, 
 	})
 	await context.addCookies([{ name: 'labnote-language', value: language, url: BASE_URL }])
 	return context
+}
+
+type PhoneShots = { signedIn: BrowserContext; morphologyId: string | undefined; glucoseTypeId: string | undefined }
+
+/** One phone screen per shot (not the whole page), so they line up side by side in the README. */
+async function capturePhone(browser: Browser, { signedIn, morphologyId, glucoseTypeId }: PhoneShots) {
+	const phone = await browser.newContext({ ...PHONE, colorScheme: 'dark', locale: 'en-GB' })
+	await phone.addCookies(await signedIn.cookies())
+	const page = await phone.newPage()
+	const screen = { fullPage: false }
+
+	await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' })
+	await shoot(page, '16-phone-overview', screen)
+
+	await page.getByRole('button', { name: 'Open menu' }).click()
+	await page.getByRole('navigation', { name: 'Main' }).waitFor()
+	await shoot(page, '17-phone-menu-open', screen)
+
+	await page.goto(`${BASE_URL}/results/${morphologyId}`, { waitUntil: 'networkidle' })
+	await shoot(page, '18-phone-result-detail', screen)
+
+	await page.goto(`${BASE_URL}/trends/${glucoseTypeId}`, { waitUntil: 'networkidle' })
+	await shoot(page, '19-phone-trend-glucose', screen)
+
+	await page.goto(`${BASE_URL}/visits`, { waitUntil: 'networkidle' })
+	await shoot(page, '20-phone-visits', screen)
+	await phone.close()
 }
 
 async function main() {
@@ -232,6 +262,8 @@ async function main() {
 		await polish.addCookies(await context.cookies())
 		await polish.addCookies([{ name: 'labnote-language', value: 'pl', url: BASE_URL }])
 		await capture(await polish.newPage(), '15-overview-polish', '/')
+
+		await capturePhone(browser, { signedIn: context, morphologyId: morphology?.id, glucoseTypeId: glucoseType?.id })
 	} finally {
 		await browser.close()
 		await db.$disconnect()

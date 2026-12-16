@@ -26,7 +26,7 @@ export function VisitCard({ visit, linkedExaminations }: VisitCardProps) {
 					<h3 className="text-2xl">{doctor}</h3>
 					{specialty && <p className="text-sm text-muted-foreground">{specialtyName(text, specialty)}</p>}
 				</hgroup>
-				<nav className="flex gap-1" aria-label={doctor}>
+				<nav className="flex flex-wrap gap-1" aria-label={doctor}>
 					<Button asChild variant="ghost" size="sm">
 						<Link to="/report" search={{ ids: examinationIds, visit: id }}>
 							<Printer /> {text.report.printForVisit}

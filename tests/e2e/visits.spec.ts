@@ -42,6 +42,8 @@ test('deletes a visit from its edit page', async ({ page }) => {
 
 	const card = page.getByTestId('visit-card').filter({ hasText: 'dr Delete Me' })
 	await card.getByRole('link', { name: 'Edit' }).click()
+	// Wait for the edit page: until it loads, the list (with each card's own Delete button) is still on screen.
+	await expect(page.getByRole('heading', { level: 1, name: 'dr Delete Me' })).toBeVisible()
 	page.once('dialog', (dialog) => dialog.accept())
 	await page.getByRole('button', { name: 'Delete' }).click()
 
