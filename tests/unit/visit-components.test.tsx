@@ -125,6 +125,14 @@ describe('<DeleteVisitButton />', () => {
 		await vi.waitFor(() => expect(removeVisit).toHaveBeenCalledWith({ data: 'v1' }))
 	})
 
+	it('tells the page after a successful delete', async () => {
+		removeVisit.mockResolvedValueOnce({})
+		const onDeleted = vi.fn()
+		await renderWithProviders(<DeleteVisitButton visitId="v1" onDeleted={onDeleted} />)
+		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
+		await vi.waitFor(() => expect(onDeleted).toHaveBeenCalledOnce())
+	})
+
 	it('does nothing when the user cancels', async () => {
 		vi.spyOn(window, 'confirm').mockReturnValue(false)
 		await renderWithProviders(<DeleteVisitButton visitId="v1" />)

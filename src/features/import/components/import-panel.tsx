@@ -35,7 +35,11 @@ export function ImportPanel({
 	const canRead = reportText.trim().length > 0 && !isReading
 	const percent = Math.round((readingProgress ?? 0) * 100)
 
-	function handleFileInput({ target }: ChangeEvent<HTMLInputElement>) {
+	function handleReportTextChange({ target }: ChangeEvent<HTMLTextAreaElement>) {
+		onReportTextChange(target.value)
+	}
+
+	function handleFileChange({ target }: ChangeEvent<HTMLInputElement>) {
 		const [file] = target.files ?? []
 		if (file) onFileChange(file)
 	}
@@ -50,7 +54,7 @@ export function ImportPanel({
 						rows={8}
 						value={reportText}
 						placeholder={sampleReport}
-						onChange={({ target }) => onReportTextChange(target.value)}
+						onChange={handleReportTextChange}
 						className="font-mono text-sm"
 					/>
 				</p>
@@ -60,7 +64,7 @@ export function ImportPanel({
 						id="file"
 						type="file"
 						accept={acceptedFileTypes}
-						onChange={handleFileInput}
+						onChange={handleFileChange}
 						disabled={isReading}
 					/>
 					<small className="field-hint">{text.importPage.fileHint}</small>

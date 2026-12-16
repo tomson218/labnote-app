@@ -74,3 +74,27 @@ test('lists the catalogue', async ({ page }) => {
 	await expect(page.getByRole('heading', { name: 'Hematology' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'Lipid panel' })).toBeVisible()
 })
+
+test('edits a saved result and then deletes it', async ({ page }) => {
+	await page.goto('/results/new')
+	await page.getByLabel('Examination').selectOption({ label: 'Fasting glucose' })
+	await page.getByLabel('Laboratory').fill('Before edit')
+	await page.getByLabel('Glucose', { exact: true }).fill('130')
+	await page.getByRole('button', { name: 'Save examination' }).click()
+	await expect(page.getByTestId('result-GLU').getByText('High')).toBeVisible()
+
+	await page.getByRole('link', { name: 'Edit' }).click()
+	await expect(page.getByLabel('Glucose', { exact: true })).toHaveValue('130')
+	await page.getByLabel('Laboratory').fill('After edit')
+	await page.getByLabel('Glucose', { exact: true }).fill('88')
+	await page.getByRole('button', { name: 'Save examination' }).click()
+
+	await expect(page.getByText('After edit')).toBeVisible()
+	await expect(page.getByTestId('result-GLU')).toContainText('88')
+	await expect(page.getByTestId('result-GLU').getByText('In range')).toBeVisible()
+
+	page.once('dialog', (dialog) => dialog.accept())
+	await page.getByRole('button', { name: 'Delete' }).click()
+	await expect(page).toHaveURL(/\/results$/)
+	await expect(page.getByText('After edit')).toHaveCount(0)
+})

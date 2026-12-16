@@ -22,7 +22,7 @@ export function SignUpForm() {
 		formState: { errors, isSubmitting },
 	} = useForm({ resolver: zodResolver(signUpSchema), defaultValues: emptySignUp })
 
-	async function signUp(values: SignUpValues) {
+	async function handleSignUpSubmit(values: SignUpValues) {
 		try {
 			// Better Auth hashes the password (scrypt) on the server and signs the new user in.
 			const { error } = await authClient.signUp.email(values)
@@ -35,7 +35,7 @@ export function SignUpForm() {
 	}
 
 	return (
-		<form className="flex flex-col gap-5" onSubmit={handleSubmit(signUp)} noValidate>
+		<form className="flex flex-col gap-5" onSubmit={handleSubmit(handleSignUpSubmit)} noValidate>
 			<InteractiveFieldset>
 				<p className="field">
 					<Label htmlFor="name">{text.auth.name}</Label>

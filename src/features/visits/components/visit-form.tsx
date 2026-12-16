@@ -39,7 +39,7 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 		formState: { errors, isSubmitting },
 	} = useForm({ resolver: zodResolver(visitFormSchema), defaultValues: visitFormDefaults(visit) })
 
-	async function persist(payload: VisitPayload) {
+	async function saveVisit(payload: VisitPayload) {
 		if (visit) {
 			await updateVisit({ id: visit.id, visit: payload })
 			return
@@ -47,9 +47,9 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 		await createVisit(payload)
 	}
 
-	async function save(payload: VisitPayload) {
+	async function handleVisitSubmit(payload: VisitPayload) {
 		try {
-			await persist(payload)
+			await saveVisit(payload)
 			await navigate({ to: '/visits' })
 		} catch {
 			setError('root', { message: 'visitSaveFailed' })
@@ -57,7 +57,7 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 	}
 
 	return (
-		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit(save)} noValidate>
+		<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit(handleVisitSubmit)} noValidate>
 			<InteractiveFieldset>
 				<fieldset className="form-grid">
 					<legend className="sr-only">{text.visits.newTitle}</legend>

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { draftsFromParameters, draftsWithResults, resultsFromDrafts } from '@/features/exams/lib/drafts'
+import {
+	draftsForEditing,
+	draftsFromParameters,
+	draftsWithResults,
+	resultsFromDrafts,
+} from '@/features/exams/lib/drafts'
 
 const parameters = [
 	{ key: 'HGB', name: 'Hemoglobina', unit: 'g/dl', refLow: 12, refHigh: 16, aliases: [] },
@@ -21,6 +26,18 @@ describe('drafts', () => {
 			refLow: '11',
 			refHigh: '15',
 		})
+	})
+
+	it('keeps saved values the catalogue no longer lists when editing', () => {
+		const saved = [
+			{ key: 'PLT', name: 'Płytki krwi', unit: 'tys/µl', value: 250, refLow: 150, refHigh: 400 },
+			{ key: 'OLD', name: 'Retired', unit: 'U/l', value: 7, refLow: null, refHigh: null },
+		]
+		expect(draftsForEditing(parameters, saved).map(({ key, value }) => [key, value])).toEqual([
+			['HGB', ''],
+			['PLT', '250'],
+			['OLD', '7'],
+		])
 	})
 
 	it('converts drafts back to results, skipping empty values and accepting commas', () => {

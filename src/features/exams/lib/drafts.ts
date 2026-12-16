@@ -39,6 +39,13 @@ export function draftsWithResults(parameters: ParameterDef[], results: ResultVal
 	})
 }
 
+/** A saved examination's rows: the catalogue rows plus any stored value the catalogue no longer lists. */
+export function draftsForEditing(parameters: ParameterDef[], results: ResultValue[]) {
+	const isInCatalog = ({ key }: ResultValue) => parameters.some((parameter) => parameter.key === key)
+	const extraDrafts = results.filter((result) => !isInCatalog(result)).map(resultToDraft)
+	return [...draftsWithResults(parameters, results), ...extraDrafts]
+}
+
 function draftToResult({ value, refLow, refHigh, ...rest }: ResultDraft): ResultValue[] {
 	const parsedValue = parseDecimal(value)
 	if (parsedValue === null) return []

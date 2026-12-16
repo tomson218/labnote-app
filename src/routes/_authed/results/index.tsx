@@ -9,7 +9,7 @@ import { Button } from '@/shared/ui/button'
 import { Label } from '@/shared/ui/label'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ExaminationList } from '@/features/exams/components/examination-list'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -35,7 +35,7 @@ function ResultsPage() {
 	const { text } = useTranslation()
 	const isEmpty = examinations.length === 0
 
-	function handleFilterChange(examTypeId: ExamType['id']) {
+	function handleExamTypeFilterChange(examTypeId: ExamType['id']) {
 		navigate({ search: { type: examTypeId || undefined } })
 	}
 
@@ -61,7 +61,7 @@ function ResultsPage() {
 					examTypes={examTypes}
 					value={type ?? ''}
 					placeholder={text.results.allExaminations}
-					onChange={handleFilterChange}
+					onChange={handleExamTypeFilterChange}
 				/>
 			</p>
 

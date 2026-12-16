@@ -19,6 +19,7 @@
 ## Results (`features/exams`)
 
 - `flagFor` gives low / normal / high / unknown against the result's own range. `percentBeyondRange` says how far outside: in % of the crossed limit (120 with ≤ 100 is 20% above). The result, report and trend tables show it in a "Beyond the norm" column.
+- Create, read, update and delete: `/results/new` (or `/import`) creates, `/results/$id` shows and deletes, `/results/$id/edit` reuses `ExaminationForm` with the saved examination (`editExamination` → `updateExamination`, filtered by `userId`). Editing keeps stored values whose parameter the catalogue no longer lists (`draftsForEditing`).
 - Value and range inputs keep only digits and one decimal separator (`keepDecimalText` in `shared/lib/format.ts`) while typing or pasting; `parseDecimal` reads `12,5` and `12.5`.
 
 ## Trends (`features/trends`)
@@ -33,7 +34,7 @@
 - `DoctorVisit`: `visitedAt`, `doctor`, `specialty?`, `notes?`, `examinationIds`. The server keeps only ids of the user's own examinations.
 - Type of doctor: a select of `specialties` (`visits/lib/specialties.ts`). The key (`cardiologist`) is stored and `text.specialties` names it. Free text saved before the select existed is still shown and stays selectable.
 - Doctor: an input with a `<datalist>` of every doctor from earlier visits (`knownDoctors`), so you pick one or type a new full name.
-- `/visits` splits into upcoming and past. Each card links to edit, delete, and "Print for the doctor" (opens `/report` with the visit and its examinations picked).
+- `/visits` splits into upcoming and past. Each card links to edit, delete, and "Print for the doctor" (opens `/report` with the visit and its examinations picked). The edit page (`/visits/$id`) can delete the visit too.
 
 ## Report / PDF (`features/report`)
 

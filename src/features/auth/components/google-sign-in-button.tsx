@@ -9,7 +9,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
 	const { text } = useTranslation()
 	const [isRedirecting, setIsRedirecting] = useState(false)
 
-	async function handleClick() {
+	async function handleGoogleSignInClick() {
 		setIsRedirecting(true)
 		try {
 			// Leaves the page: Google signs the user in and sends them back to /api/auth/callback/google.
@@ -20,7 +20,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
 	}
 
 	return (
-		<Button type="button" variant="outline" size="lg" onClick={handleClick} disabled={isRedirecting}>
+		<Button type="button" variant="outline" size="lg" onClick={handleGoogleSignInClick} disabled={isRedirecting}>
 			{text.auth.google}
 		</Button>
 	)

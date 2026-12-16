@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { objectIdSchema } from '@/features/exams/schemas/examination-schema'
+import { objectIdSchema } from '@/shared/lib/validation'
 import { LANGUAGES } from '@/features/language/lib/languages'
 
 export const explanationRequestSchema = z.object({

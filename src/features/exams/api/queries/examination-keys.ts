@@ -1,6 +1,5 @@
 import type { Examination } from '@prisma/client'
-
-export type ExaminationFilter = Partial<Pick<Examination, 'examTypeId'>>
+import type { ExaminationFilter } from '@/features/exams/types/exam-types'
 
 /** Every examination query starts with `examinationKeys.all`, so one invalidation refreshes them all. */
 export const examinationKeys = {

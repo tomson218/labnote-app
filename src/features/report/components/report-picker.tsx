@@ -26,18 +26,18 @@ export function ReportPicker({ examinations, visits, search }: ReportPickerProps
 	const examTypesToCompare = comparableExamTypes(examinations)
 	const canCompare = examTypesToCompare.length > 0
 
-	function pickAllOf(examTypeId: ExamType['id']) {
+	function handleCompareExamTypePick(examTypeId: ExamType['id']) {
 		setValue('ids', idsOfExamType(examinations, examTypeId), { shouldDirty: true })
 	}
 
-	async function showReport(values: ReportFormValues) {
+	async function handleReportSubmit(values: ReportFormValues) {
 		await navigate({ to: '/report', search: toReportSearch(values) })
 	}
 
 	return (
-		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit(showReport)}>
+		<form className="no-print flex flex-col gap-6 surface-pad" onSubmit={handleSubmit(handleReportSubmit)}>
 			<InteractiveFieldset>
-				{canCompare && <CompareOverTime examTypes={examTypesToCompare} onPick={pickAllOf} />}
+				{canCompare && <CompareOverTime examTypes={examTypesToCompare} onPick={handleCompareExamTypePick} />}
 				<Controller
 					control={control}
 					name="ids"

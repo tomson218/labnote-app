@@ -2,7 +2,7 @@ import { Printer } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
-function printPage() {
+function handlePrintClick() {
 	window.print()
 }
 
@@ -10,7 +10,7 @@ function printPage() {
 export function PrintButton() {
 	const { text } = useTranslation()
 	return (
-		<Button onClick={printPage} className="no-print">
+		<Button onClick={handlePrintClick} className="no-print">
 			<Printer /> {text.report.print}
 		</Button>
 	)

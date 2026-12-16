@@ -24,7 +24,7 @@ export function ExaminationPicker({
 }: ExaminationPickerProps) {
 	const isEmpty = examinations.length === 0
 
-	function handleCheckedChange(id: Examination['id'], isChecked: boolean) {
+	function handleExaminationCheckedChange(id: Examination['id'], isChecked: boolean) {
 		onSelectedIdsChange(toggleId(selectedIds, id, isChecked))
 	}
 
@@ -39,7 +39,7 @@ export function ExaminationPicker({
 						examination={examination}
 						name={name}
 						checked={selectedIds.includes(examination.id)}
-						onCheckedChange={(isChecked) => handleCheckedChange(examination.id, isChecked)}
+						onCheckedChange={handleExaminationCheckedChange}
 					/>
 				))}
 			</ul>

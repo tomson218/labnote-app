@@ -9,11 +9,12 @@ import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { ExaminationList } from '@/features/exams/components/examination-list'
 import { OverviewStats } from '@/features/exams/components/overview-stats'
 
-const { addExamination, removeExamination } = vi.hoisted(() => ({
+const { addExamination, editExamination, removeExamination } = vi.hoisted(() => ({
 	addExamination: vi.fn(),
+	editExamination: vi.fn(),
 	removeExamination: vi.fn(),
 }))
-vi.mock('@/features/exams/server/examination-functions', () => ({ addExamination, removeExamination }))
+vi.mock('@/features/exams/server/examination-functions', () => ({ addExamination, editExamination, removeExamination }))
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -122,19 +123,78 @@ describe('<ExaminationForm />', () => {
 	})
 })
 
+describe('<ExaminationForm /> editing', () => {
+	const saved = {
+		id: examinationId,
+		examTypeId: glucoseExamType.id,
+		takenAt: new Date('2026-03-02T00:00:00Z'),
+		lab: 'Diagnostyka',
+		notes: null,
+		source: 'TEXT' as const,
+		results: [
+			{ key: 'GLU', name: 'Glukoza', unit: 'mg/dl', value: 104, refLow: 70, refHigh: 99 },
+			{ key: 'OLD', name: 'Retired parameter', unit: 'U/l', value: 7, refLow: null, refHigh: null },
+		],
+	}
+
+	it('starts from the saved values, keeping rows the catalogue no longer lists', async () => {
+		await renderWithProviders(<ExaminationForm examTypes={[glucoseExamType]} source="TEXT" examination={saved} />)
+		expect(screen.getByLabelText('Examination')).toHaveValue(glucoseExamType.id)
+		expect(screen.getByLabelText('Date taken')).toHaveValue('2026-03-02')
+		expect(screen.getByLabelText('Laboratory')).toHaveValue('Diagnostyka')
+		expect(screen.getByLabelText('Glucose')).toHaveValue('104')
+		expect(screen.getByLabelText('Retired parameter')).toHaveValue('7')
+	})
+
+	it('updates the examination and opens it again', async () => {
+		editExamination.mockResolvedValueOnce({ id: examinationId })
+		const { router } = await renderWithProviders(
+			<ExaminationForm examTypes={[glucoseExamType]} source="TEXT" examination={saved} />,
+		)
+
+		fireEvent.change(screen.getByLabelText('Glucose'), { target: { value: '96' } })
+		fireEvent.click(screen.getByRole('button', { name: 'Save examination' }))
+
+		await vi.waitFor(() => expect(router.state.location.pathname).toBe(`/results/${examinationId}`))
+		expect(addExamination).not.toHaveBeenCalled()
+		expect(editExamination).toHaveBeenCalledWith({
+			data: {
+				id: examinationId,
+				examination: expect.objectContaining({
+					source: 'TEXT',
+					results: [
+						expect.objectContaining({ key: 'GLU', value: 96 }),
+						expect.objectContaining({ key: 'OLD', value: 7 }),
+					],
+				}),
+			},
+		})
+	})
+
+	it('says when the update failed', async () => {
+		editExamination.mockRejectedValueOnce(new Error('down'))
+		await renderWithProviders(<ExaminationForm examTypes={[glucoseExamType]} source="TEXT" examination={saved} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Save examination' }))
+		expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the examination.')
+	})
+})
+
 describe('<DeleteExaminationButton />', () => {
-	it('deletes after confirmation and goes back to the results', async () => {
+	it('deletes after confirmation and tells the page', async () => {
 		vi.spyOn(window, 'confirm').mockReturnValue(true)
 		removeExamination.mockResolvedValueOnce({})
-		const { router } = await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} />)
+		const onDeleted = vi.fn()
+		await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} onDeleted={onDeleted} />)
 		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
-		await vi.waitFor(() => expect(router.state.location.pathname).toBe('/results'))
+		await vi.waitFor(() => expect(onDeleted).toHaveBeenCalledOnce())
+		expect(removeExamination).toHaveBeenCalledWith({ data: examinationId })
 	})
 
 	it('stays put when the user cancels, and explains a failure', async () => {
 		const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
 		removeExamination.mockRejectedValueOnce(new Error('down'))
-		await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} />)
+		const onDeleted = vi.fn()
+		await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} onDeleted={onDeleted} />)
 
 		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
 		expect(removeExamination).not.toHaveBeenCalled()
@@ -142,5 +202,6 @@ describe('<DeleteExaminationButton />', () => {
 		confirm.mockReturnValue(true)
 		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
 		expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete the examination.')
+		expect(onDeleted).not.toHaveBeenCalled()
 	})
 })

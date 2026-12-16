@@ -8,12 +8,13 @@ import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/shared/components/form-error'
 import { useCreateExamination } from '@/features/exams/api/mutations/create-examination-mutation'
+import { useUpdateExamination } from '@/features/exams/api/mutations/update-examination-mutation'
 import { ExamTypeSelect } from '@/features/exams/components/exam-type-select'
 import { ResultValuesEditor } from '@/features/exams/components/result-values-editor'
 import { draftsWithResults } from '@/features/exams/lib/drafts'
-import { examinationFormDefaults, parametersOf } from '@/features/exams/lib/examination-form'
+import { examinationEditDefaults, examinationFormDefaults, parametersOf } from '@/features/exams/lib/examination-form'
 import { examinationFormSchema } from '@/features/exams/schemas/examination-form-schema'
-import type { ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
+import type { EditableExamination, ExaminationPayload, ExamTypeWithParameters } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { toDateInputValue } from '@/shared/lib/format'
 import { InteractiveFieldset } from '@/shared/components/interactive-fieldset'
@@ -24,6 +25,17 @@ type ExaminationFormProps = {
 	defaultExamTypeId?: ExamType['id']
 	/** Values we already know, for example parsed from an imported file. */
 	knownResults?: ResultValue[]
+	/** Filled when editing a saved examination. */
+	examination?: EditableExamination
+}
+
+type StartingValuesInput = Required<Omit<ExaminationFormProps, 'examination'>> &
+	Pick<ExaminationFormProps, 'examination'>
+
+/** The saved examination when editing, otherwise a new one with whatever we already know. */
+function startingValues({ examTypes, source, defaultExamTypeId, knownResults, examination }: StartingValuesInput) {
+	if (examination) return examinationEditDefaults(examTypes, examination)
+	return examinationFormDefaults({ examTypes, examTypeId: defaultExamTypeId, source, knownResults })
 }
 
 export function ExaminationForm({
@@ -31,13 +43,15 @@ export function ExaminationForm({
 	source,
 	defaultExamTypeId = '',
 	knownResults = [],
+	examination,
 }: ExaminationFormProps) {
 	const navigate = useNavigate()
 	const { text } = useTranslation()
 	const { mutateAsync: createExamination } = useCreateExamination()
+	const { mutateAsync: updateExamination } = useUpdateExamination()
 	const form = useForm({
 		resolver: zodResolver(examinationFormSchema),
-		defaultValues: examinationFormDefaults({ examTypes, examTypeId: defaultExamTypeId, source, knownResults }),
+		defaultValues: startingValues({ examTypes, source, defaultExamTypeId, knownResults, examination }),
 	})
 	const {
 		register,
@@ -52,15 +66,21 @@ export function ExaminationForm({
 	const hasExamType = examTypeId.length > 0
 	const draftsErrorCode = errors.drafts?.root?.message ?? errors.drafts?.message
 	const today = toDateInputValue(new Date())
+	const resultsToKeep = examination?.results ?? knownResults
 
 	function handleExamTypeChange(newExamTypeId: ExamType['id']) {
 		setValue('examTypeId', newExamTypeId, { shouldValidate: true })
-		replaceDrafts(draftsWithResults(parametersOf(examTypes, newExamTypeId), knownResults))
+		replaceDrafts(draftsWithResults(parametersOf(examTypes, newExamTypeId), resultsToKeep))
 	}
 
-	async function save(payload: ExaminationPayload) {
+	function saveExamination(payload: ExaminationPayload) {
+		if (!examination) return createExamination(payload)
+		return updateExamination({ id: examination.id, examination: payload })
+	}
+
+	async function handleExaminationSubmit(payload: ExaminationPayload) {
 		try {
-			const { id } = await createExamination(payload)
+			const { id } = await saveExamination(payload)
 			await navigate({ to: '/results/$id', params: { id } })
 		} catch {
 			setError('root', { message: 'saveFailed' })
@@ -69,7 +89,11 @@ export function ExaminationForm({
 
 	return (
 		<FormProvider {...form}>
-			<form className="flex flex-col gap-8 surface-pad" onSubmit={handleSubmit(save)} noValidate>
+			<form
+				className="flex flex-col gap-8 surface-pad"
+				onSubmit={handleSubmit(handleExaminationSubmit)}
+				noValidate
+			>
 				<InteractiveFieldset>
 					<fieldset className="form-grid">
 						<legend className="sr-only">{text.form.details}</legend>

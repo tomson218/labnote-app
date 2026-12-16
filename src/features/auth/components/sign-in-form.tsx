@@ -24,7 +24,7 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
 		formState: { errors, isSubmitting },
 	} = useForm({ resolver: zodResolver(signInSchema), defaultValues: emptySignIn })
 
-	async function signIn(values: SignInValues) {
+	async function handleSignInSubmit(values: SignInValues) {
 		try {
 			const { error } = await authClient.signIn.email(values)
 			if (error) throw error
@@ -36,7 +36,7 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
 	}
 
 	return (
-		<form className="flex flex-col gap-5" onSubmit={handleSubmit(signIn)} noValidate>
+		<form className="flex flex-col gap-5" onSubmit={handleSubmit(handleSignInSubmit)} noValidate>
 			<InteractiveFieldset>
 				<p className="field">
 					<Label htmlFor="email">{text.auth.email}</Label>

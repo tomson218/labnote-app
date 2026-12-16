@@ -34,10 +34,10 @@ export function DraftRow({ index, draft }: DraftRowProps) {
 	/** Registers a number field that throws away anything typed or pasted that is not part of a number. */
 	function registerNumber(field: NumberField) {
 		const name = `drafts.${index}.${field}` as const
-		function handleChange({ target }: ChangeEvent<HTMLInputElement>) {
+		function handleNumberChange({ target }: ChangeEvent<HTMLInputElement>) {
 			setValue(name, keepDecimalText(target.value), { shouldDirty: true, shouldValidate: isSubmitted })
 		}
-		return { ...register(name), onChange: handleChange }
+		return { ...register(name), onChange: handleNumberChange }
 	}
 
 	return (

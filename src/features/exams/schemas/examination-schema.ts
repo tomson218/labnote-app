@@ -1,10 +1,9 @@
 import type { ExamSource, ResultValue } from '@prisma/client'
 import { z } from 'zod'
-import type { ExaminationPayload } from '@/features/exams/types/exam-types'
+import type { ExaminationPayload, ExaminationUpdate } from '@/features/exams/types/exam-types'
+import { objectIdSchema } from '@/shared/lib/validation'
 
 export const examSources = ['MANUAL', 'TEXT', 'IMAGE'] as const satisfies readonly ExamSource[]
-
-export const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'invalidId')
 
 function emptyToNull(value: string | null) {
 	if (!value) return null
@@ -32,6 +31,11 @@ export const examinationInputSchema = z.object({
 	source: z.enum(examSources),
 	results: z.array(resultValueSchema).min(1, 'resultsRequired'),
 }) satisfies z.ZodType<ExaminationPayload>
+
+export const examinationUpdateSchema = z.object({
+	id: objectIdSchema,
+	examination: examinationInputSchema,
+}) satisfies z.ZodType<ExaminationUpdate>
 
 export const examinationFilterSchema = z.object({
 	examTypeId: objectIdSchema.optional(),

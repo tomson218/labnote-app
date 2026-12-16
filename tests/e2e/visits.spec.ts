@@ -33,3 +33,18 @@ test('plans a visit with an examination, edits the notes and deletes it', async 
 	await card.getByRole('button', { name: 'Delete' }).click()
 	await expect(card).toHaveCount(0)
 })
+
+test('deletes a visit from its edit page', async ({ page }) => {
+	await page.goto('/visits/new')
+	await page.getByLabel('Date and time').fill('2099-04-01T10:00')
+	await page.getByLabel('Doctor', { exact: true }).fill('dr Delete Me')
+	await page.getByRole('button', { name: 'Save visit' }).click()
+
+	const card = page.getByTestId('visit-card').filter({ hasText: 'dr Delete Me' })
+	await card.getByRole('link', { name: 'Edit' }).click()
+	page.once('dialog', (dialog) => dialog.accept())
+	await page.getByRole('button', { name: 'Delete' }).click()
+
+	await expect(page).toHaveURL(/\/visits$/)
+	await expect(card).toHaveCount(0)
+})

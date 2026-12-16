@@ -6,11 +6,17 @@ import {
 	deleteExamination,
 	getExamination,
 	listExaminations,
+	updateExamination,
 } from '@/features/exams/data/examination-repository'
 import { examCatalog } from '@/features/exams/lib/catalog'
 import { seedCatalog } from '@/features/exams/lib/seed-catalog'
 import { db } from '@/shared/lib/db'
-import { buildExamination, createUser, seedExamTypes } from '@tests/setup/integration-factories'
+import {
+	buildExamination,
+	buildExaminationPayload,
+	createUser,
+	seedExamTypes,
+} from '@tests/setup/integration-factories'
 
 describe('exam catalogue', () => {
 	it('seeds idempotently', async () => {
@@ -62,6 +68,19 @@ describe('examinations repository', () => {
 		expect(onlyGlucose.every(({ examType }) => examType.code === 'GLU')).toBe(true)
 	})
 
+	it('updates an examination, replacing its values', async () => {
+		const user = await createUser()
+		const { byCode } = await seedExamTypes()
+		const { id } = await createExamination(buildExamination(user.id, byCode('GLU').id))
+		const payload = buildExaminationPayload(byCode('GLU').id, {
+			lab: 'Alab',
+			results: [{ key: 'GLU', name: 'Glukoza', unit: 'mg/dl', value: 91, refLow: 70, refHigh: 99 }],
+		})
+
+		expect(await updateExamination(user.id, id, payload)).toBe(1)
+		expect(await getExamination(user.id, id)).toMatchObject({ lab: 'Alab', results: [{ key: 'GLU', value: 91 }] })
+	})
+
 	it('deletes an examination', async () => {
 		const user = await createUser()
 		const { byCode } = await seedExamTypes()
@@ -80,6 +99,9 @@ describe('examinations repository', () => {
 		expect(await listExaminations(bartek.id)).toEqual([])
 		expect(await getExamination(bartek.id, id)).toBeNull()
 		expect(await deleteExamination(bartek.id, id)).toBe(0)
+		const payload = buildExaminationPayload(byCode('GLU').id, { lab: 'Hijacked' })
+		expect(await updateExamination(bartek.id, id, payload)).toBe(0)
+		expect(await getExamination(anna.id, id)).toMatchObject({ lab: 'Diagnostyka' })
 		expect(await getExamination(anna.id, id)).not.toBeNull()
 	})
 })
