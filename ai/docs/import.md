@@ -10,6 +10,10 @@ Everything runs in the browser. Nothing is uploaded until the user saves.
    - `detectExamType(text, examTypes)`: picks the type with the most recognised parameters.
 3. `/import` prefills `ExaminationForm` with the parsed results. A chosen file is read straight away; the saved `source` is the importer's (`TEXT` or `IMAGE`), and typing in the text box switches it back to `TEXT`. The user reviews, then saves.
 
+## Keeping the photo (attachments)
+
+When the chosen file was an image, the page shows **Keep the photo with the examination** (ticked by default). `usePhotoToKeep` (`features/attachments/hooks`) passes an `onSaved` callback to `ExaminationForm`: after the examination is saved, it uploads the photo as an attachment and opens the result. If the upload fails, the examination stays saved and the result page says so (`?attachment=failed`). See [features.md](features.md#attachments-featuresattachments).
+
 ## Adding a format (PDF, OCR, ...)
 
 Use the `add-importer` skill. In short, add a `FileImporter` to the `importers` array that implements `accepts` and `extractText`, and extend `acceptedFileTypes`.

@@ -17,6 +17,24 @@ const numberFormatters: Record<Language, Intl.NumberFormat> = {
 	en: new Intl.NumberFormat(languageTags.en, { maximumFractionDigits: 3 }),
 }
 
+const KILOBYTE = 1024
+const MEGABYTE = 1024 * KILOBYTE
+
+function sizeFormatter(language: Language, unit: 'kilobyte' | 'megabyte') {
+	return new Intl.NumberFormat(languageTags[language], { style: 'unit', unit, maximumFractionDigits: 1 })
+}
+
+const fileSizeFormatters: Record<Language, Record<'kilobyte' | 'megabyte', Intl.NumberFormat>> = {
+	pl: { kilobyte: sizeFormatter('pl', 'kilobyte'), megabyte: sizeFormatter('pl', 'megabyte') },
+	en: { kilobyte: sizeFormatter('en', 'kilobyte'), megabyte: sizeFormatter('en', 'megabyte') },
+}
+
+/** `850 kB`, `2.4 MB`: sizes under 1 MB in kilobytes, larger ones in megabytes. */
+export function formatFileSize(bytes: number, language: Language) {
+	if (bytes < MEGABYTE) return fileSizeFormatters[language].kilobyte.format(Math.max(bytes / KILOBYTE, 0.1))
+	return fileSizeFormatters[language].megabyte.format(bytes / MEGABYTE)
+}
+
 export function formatDate(date: Date, language: Language) {
 	return dateFormatters[language].format(date)
 }

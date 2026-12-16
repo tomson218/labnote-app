@@ -7,6 +7,7 @@ Schema: `prisma/schema.prisma`. MongoDB has no migrations. `pnpm db:push` syncs 
 - **ExamType**: catalogue entry, unique `code` (e.g. `MORF`, `LIPID`, `THYROID`). It embeds `parameters: ParameterDef[]` (key, name, unit, refLow, refHigh, aliases).
 - **Examination**: one performed test, owned by a user (`userId`). It holds `examTypeId`, `takenAt`, `lab?`, `notes?`, `source` (`MANUAL | TEXT | IMAGE`) and embeds `results: ResultValue[]`.
 - **DoctorVisit**: owned by a user. `visitedAt`, `doctor`, `specialty?` (a key from `visits/lib/specialties.ts`, or older free text), `notes?`, `examinationIds` (ObjectIds of the user's own examinations).
+- **Attachment**: an image kept with an examination, owned by a user. `examinationId`, `fileName`, `mimeType`, `size`, `data` (the bytes, `Bytes`), `createdAt`. Deleting the examination or the user deletes its attachments (`onDelete: Cascade`, emulated by Prisma on MongoDB; covered by an integration test). Images are capped at 5 MB to stay well under MongoDB's 16 MB document limit, and lists never select `data`. `User.attachments` is hand-added like `doctorVisits`.
 - **User, Session, Account, Verification, Jwks**: Better Auth tables (the field shapes follow its Prisma schema). `Account.password` holds the scrypt hash. `User.doctorVisits` is a hand-added relation: keep it if you regenerate the auth schema.
 
 `ResultValue` is a **snapshot**: name, unit and reference range are copied from the catalogue at entry time, or taken from the lab report. Later catalogue edits never change history.

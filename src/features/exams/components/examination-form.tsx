@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import type { ExamSource, ExamType, ResultValue } from '@prisma/client'
+import type { Examination, ExamSource, ExamType, ResultValue } from '@prisma/client'
 import { useNavigate } from '@tanstack/react-router'
 import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { Button } from '@/shared/ui/button'
@@ -27,9 +27,14 @@ type ExaminationFormProps = {
 	knownResults?: ResultValue[]
 	/** Filled when editing a saved examination. */
 	examination?: EditableExamination
+	/**
+	 * Runs instead of opening the saved examination, e.g. to attach the imported photo first. It owns
+	 * whatever comes next (navigation included) and must handle its own errors: the examination is saved.
+	 */
+	onSaved?: (examinationId: Examination['id']) => Promise<void>
 }
 
-type StartingValuesInput = Required<Omit<ExaminationFormProps, 'examination'>> &
+type StartingValuesInput = Required<Omit<ExaminationFormProps, 'examination' | 'onSaved'>> &
 	Pick<ExaminationFormProps, 'examination'>
 
 /** The saved examination when editing, otherwise a new one with whatever we already know. */
@@ -44,6 +49,7 @@ export function ExaminationForm({
 	defaultExamTypeId = '',
 	knownResults = [],
 	examination,
+	onSaved,
 }: ExaminationFormProps) {
 	const navigate = useNavigate()
 	const { text } = useTranslation()
@@ -78,13 +84,25 @@ export function ExaminationForm({
 		return updateExamination({ id: examination.id, examination: payload })
 	}
 
-	async function handleExaminationSubmit(payload: ExaminationPayload) {
+	/** The saved examination's id, or null after showing why saving failed. */
+	async function trySaveExamination(payload: ExaminationPayload) {
 		try {
 			const { id } = await saveExamination(payload)
-			await navigate({ to: '/results/$id', params: { id } })
+			return id
 		} catch {
 			setError('root', { message: 'saveFailed' })
+			return null
 		}
+	}
+
+	async function handleExaminationSubmit(payload: ExaminationPayload) {
+		const savedId = await trySaveExamination(payload)
+		if (!savedId) return
+		if (onSaved) {
+			await onSaved(savedId)
+			return
+		}
+		await navigate({ to: '/results/$id', params: { id: savedId } })
 	}
 
 	return (

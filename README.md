@@ -7,6 +7,7 @@ Your personal lab notebook. Keep examination results (blood work, hormones, vita
 ## Features
 
 - **Results**: enter by hand, paste a report's text, or pick a photo or scan of a printed report (read by OCR in the browser, no AI); values are checked against reference ranges (low / normal / high), with how many % a value is above or below its norm. Value fields take numbers only.
+- **Attachments**: keep the photo a result was read from, or add images later (PNG, JPG, WebP, GIF, BMP, AVIF, up to 5 MB). They are stored with the examination and shown only to you.
 - **Trends**: a chart and a table per parameter, with a straight-line projection and a list of values that are, or are heading, out of range.
 - **Doctor visits**: date, type of doctor (a list), the doctor (pick one from earlier visits or type a full name), notes and the examinations to discuss.
 - **Report / PDF**: pick examinations (and a visit), then print or "Save as PDF". Pick one examination over time to get a side-by-side table of its values and how they changed.

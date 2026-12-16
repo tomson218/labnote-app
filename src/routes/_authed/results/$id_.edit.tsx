@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '@/shared/components/page-header'
+import { attachmentsQueryOptions } from '@/features/attachments/api/queries/attachments-query'
+import { AttachmentGallery } from '@/features/attachments/components/attachment-gallery'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
@@ -13,6 +15,7 @@ export const Route = createFileRoute('/_authed/results/$id_/edit')({
 		Promise.all([
 			context.queryClient.query(examinationQueryOptions(params.id)),
 			context.queryClient.query(examTypesQueryOptions()),
+			context.queryClient.query(attachmentsQueryOptions(params.id)),
 		]),
 	component: EditResultPage,
 })
@@ -37,6 +40,7 @@ function EditResultPage() {
 				source={examination.source}
 				examination={examination}
 			/>
+			<AttachmentGallery examinationId={examination.id} isEditable />
 		</article>
 	)
 }

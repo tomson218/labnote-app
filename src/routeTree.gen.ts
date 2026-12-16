@@ -24,6 +24,7 @@ import { Route as AuthedTrendsExamTypeIdRouteImport } from './routes/_authed/tre
 import { Route as AuthedVisitsIndexRouteImport } from './routes/_authed/visits/index'
 import { Route as AuthedVisitsIdRouteImport } from './routes/_authed/visits/$id'
 import { Route as AuthedVisitsNewRouteImport } from './routes/_authed/visits/new'
+import { Route as ApiAttachmentsIdRouteImport } from './routes/api/attachments/$id'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthedResultsIdEditRouteImport } from './routes/_authed/results/$id_.edit'
 
@@ -101,6 +102,11 @@ const AuthedVisitsNewRoute = AuthedVisitsNewRouteImport.update({
   path: '/visits/new',
   getParentRoute: () => AuthedRoute,
 } as any)
+const ApiAttachmentsIdRoute = ApiAttachmentsIdRouteImport.update({
+  id: '/api/attachments/$id',
+  path: '/api/attachments/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/trends/$examTypeId': typeof AuthedTrendsExamTypeIdRoute
   '/visits/$id': typeof AuthedVisitsIdRoute
   '/visits/new': typeof AuthedVisitsNewRoute
+  '/api/attachments/$id': typeof ApiAttachmentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/results/': typeof AuthedResultsIndexRoute
   '/trends/': typeof AuthedTrendsIndexRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/trends/$examTypeId': typeof AuthedTrendsExamTypeIdRoute
   '/visits/$id': typeof AuthedVisitsIdRoute
   '/visits/new': typeof AuthedVisitsNewRoute
+  '/api/attachments/$id': typeof ApiAttachmentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/results': typeof AuthedResultsIndexRoute
   '/trends': typeof AuthedTrendsIndexRoute
@@ -162,6 +170,7 @@ export interface FileRoutesById {
   '/_authed/trends/$examTypeId': typeof AuthedTrendsExamTypeIdRoute
   '/_authed/visits/$id': typeof AuthedVisitsIdRoute
   '/_authed/visits/new': typeof AuthedVisitsNewRoute
+  '/api/attachments/$id': typeof ApiAttachmentsIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_authed/results/': typeof AuthedResultsIndexRoute
   '/_authed/trends/': typeof AuthedTrendsIndexRoute
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/trends/$examTypeId'
     | '/visits/$id'
     | '/visits/new'
+    | '/api/attachments/$id'
     | '/api/auth/$'
     | '/results/'
     | '/trends/'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/trends/$examTypeId'
     | '/visits/$id'
     | '/visits/new'
+    | '/api/attachments/$id'
     | '/api/auth/$'
     | '/results'
     | '/trends'
@@ -219,6 +230,7 @@ export interface FileRouteTypes {
     | '/_authed/trends/$examTypeId'
     | '/_authed/visits/$id'
     | '/_authed/visits/new'
+    | '/api/attachments/$id'
     | '/api/auth/$'
     | '/_authed/results/'
     | '/_authed/trends/'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   AuthedRoute: typeof AuthedRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  ApiAttachmentsIdRoute: typeof ApiAttachmentsIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedVisitsNewRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/api/attachments/$id': {
+      id: '/api/attachments/$id'
+      path: '/api/attachments/$id'
+      fullPath: '/api/attachments/$id'
+      preLoaderRoute: typeof ApiAttachmentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthedRoute: AuthedRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  ApiAttachmentsIdRoute: ApiAttachmentsIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

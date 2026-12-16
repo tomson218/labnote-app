@@ -55,11 +55,48 @@ test('imports results from a photo of a printed report', async ({ page }) => {
 	// OCR runs in the browser; the first run also loads the Polish model.
 	await expect(page.getByLabel('Hemoglobin', { exact: true })).toHaveValue('13.4', { timeout: 60_000 })
 	await expect(page.getByLabel('Report text')).toHaveValue(/Leukocyty/)
+	await expect(page.getByRole('checkbox', { name: /Keep the photo with the examination/ })).toBeChecked()
 	await page.getByRole('button', { name: 'Save examination' }).click()
 
 	await expect(page.getByRole('heading', { level: 1, name: 'Complete blood count' })).toBeVisible()
 	await expect(page.getByText('Imported from photo')).toBeVisible()
 	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
+
+	// The photo is kept as an attachment, served by the app to its owner only.
+	const kept = page.getByRole('img', { name: 'wyniki.png' })
+	await expect(kept).toBeVisible()
+	await expect.poll(() => kept.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(900)
+	const imageUrl = await kept.getAttribute('src')
+	const anonymous = await page.request.fetch(imageUrl!, { headers: { cookie: '' } })
+	expect(anonymous.status()).toBe(401)
+	const owner = await page.request.get(imageUrl!)
+	expect(owner.headers()['content-type']).toBe('image/png')
+	expect(owner.headers()['x-content-type-options']).toBe('nosniff')
+})
+
+test('adds and deletes attachments on the edit page', async ({ page }) => {
+	const picture = await photographReport(page)
+	await page.setViewportSize({ width: 1280, height: 720 })
+	await page.goto('/results/new')
+	await page.getByLabel('Examination').selectOption({ label: 'CRP' })
+	await page.getByLabel('CRP', { exact: true }).fill('3')
+	await page.getByRole('button', { name: 'Save examination' }).click()
+	await expect(page.getByRole('heading', { level: 1, name: 'CRP' })).toBeVisible()
+	await expect(page.getByRole('heading', { name: 'Attachments' })).toHaveCount(0)
+
+	await page.getByRole('link', { name: 'Edit' }).click()
+	await page.getByLabel('Add images').setInputFiles([
+		{ name: 'skan.png', mimeType: 'image/png', buffer: picture },
+		{ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image') },
+	])
+	await expect(page.getByRole('alert')).toContainText('Only PNG, JPG, WebP, GIF, BMP or AVIF')
+
+	await page.getByLabel('Add images').setInputFiles({ name: 'skan.png', mimeType: 'image/png', buffer: picture })
+	await expect(page.getByRole('img', { name: 'skan.png' })).toBeVisible()
+
+	page.once('dialog', (dialog) => dialog.accept())
+	await page.getByRole('figure').getByRole('button', { name: 'Delete' }).click()
+	await expect(page.getByRole('img', { name: 'skan.png' })).toHaveCount(0)
 })
 
 test('shows a validation message when no value is entered', async ({ page }) => {

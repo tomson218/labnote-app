@@ -22,6 +22,12 @@
 - Create, read, update and delete: `/results/new` (or `/import`) creates, `/results/$id` shows and deletes, `/results/$id/edit` reuses `ExaminationForm` with the saved examination (`editExamination` → `updateExamination`, filtered by `userId`). Editing keeps stored values whose parameter the catalogue no longer lists (`draftsForEditing`).
 - Value and range inputs keep only digits and one decimal separator (`keepDecimalText` in `shared/lib/format.ts`) while typing or pasting; `parseDecimal` reads `12,5` and `12.5`.
 
+## Attachments (`features/attachments`)
+
+- Images kept with an examination: the photo an import was read from, or images added later on `/results/$id/edit` (changes there save straight away). `/results/$id` shows them read-only; nothing is shown when there are none.
+- PNG, JPEG, WebP, GIF, BMP and AVIF, up to 5 MB each and 10 per examination (`lib/attachment-rules.ts`). The browser checks first for a clear message; the server checks again and takes the type from the file's first bytes (`detectImageType`), never from the name or the browser. SVG is refused: it can carry scripts.
+- Uploads are `FormData` to the `addAttachment` server function. Images are served by `GET /api/attachments/$id` (`?download=1` to save), only to their owner: 401 without a session, 404 for anyone else's id. Responses are `Cache-Control: private`, `nosniff` and a `sandbox` CSP.
+
 ## Trends (`features/trends`)
 
 - `buildParameterTrends` turns examinations into one series per parameter. `projectNextPoint` fits a straight line (`linearFit`) through at least 3 values and projects one average gap ahead (never below 0).
