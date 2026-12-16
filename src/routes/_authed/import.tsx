@@ -3,6 +3,8 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PageHeader } from '@/shared/components/page-header'
+import { KeepPhotoCheckbox } from '@/features/attachments/components/keep-photo-checkbox'
+import { usePhotoToKeep } from '@/features/attachments/hooks/use-photo-to-keep'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -31,7 +33,9 @@ function ImportPage() {
 	const [readingProgress, setReadingProgress] = useState<number | null>(null)
 	const [errorCode, setErrorCode] = useState<string | null>(null)
 	const [detection, setDetection] = useState<Detection | null>(null)
+	const { photo, setPhoto, isKept, setIsKept, onSaved } = usePhotoToKeep()
 	const errorMessage = errorCode && translateError(text, errorCode)
+	const canKeepPhoto = photo !== null && detection !== null
 
 	/** Finds the examination and its values in the text and opens the form to check them. */
 	function readReport(textToRead: string, readFrom: Examination['source']) {
@@ -57,6 +61,7 @@ function ImportPage() {
 			return
 		}
 		setErrorCode(null)
+		setPhoto(importer.source === 'IMAGE' ? file : null)
 		setReadingProgress(0)
 		try {
 			const extractedText = await importer.extractText(file, setReadingProgress)
@@ -73,6 +78,10 @@ function ImportPage() {
 	function handleReportTextChange(typedText: string) {
 		setReportText(typedText)
 		setSource('TEXT')
+	}
+
+	function handleKeepPhotoChange(isChecked: boolean) {
+		setIsKept(isChecked)
 	}
 
 	function handleReadClick() {
@@ -94,6 +103,9 @@ function ImportPage() {
 				onFileChange={handleFileChange}
 				onRead={handleReadClick}
 			/>
+			{canKeepPhoto && (
+				<KeepPhotoCheckbox fileName={photo.name} checked={isKept} onCheckedChange={handleKeepPhotoChange} />
+			)}
 			{detection && (
 				<ExaminationForm
 					key={detection.attempt}
@@ -101,6 +113,7 @@ function ImportPage() {
 					source={detection.source}
 					defaultExamTypeId={detection.examTypeId}
 					knownResults={detection.results}
+					onSaved={onSaved}
 				/>
 			)}
 		</article>

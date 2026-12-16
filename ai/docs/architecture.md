@@ -32,7 +32,7 @@ tests/                     unit/, integration/, e2e/, setup/
 ai/docs/                   these docs
 ```
 
-Features: `auth`, `exams`, `import`, `language`, `trends`, `visits`, `report`, `explanation`. A feature may import from another feature's `lib`, `types`, `components` or `api`, never from its `data`.
+Features: `auth`, `exams`, `attachments`, `import`, `language`, `trends`, `visits`, `report`, `explanation`. A feature may import from another feature's `lib`, `types`, `components` or `api`, never from its `data`.
 
 ## Data flow
 
@@ -57,21 +57,22 @@ component     ──useCreateX().mutateAsync(payload)───▶ api/mutations/
 
 ## Routes
 
-| Path                  | Purpose                                                                |
-| --------------------- | ---------------------------------------------------------------------- |
-| `/login`, `/register` | public; e-mail + password or Google                                    |
-| `/`                   | overview: stats and recent examinations                                |
-| `/results`            | list, `?type=<examTypeId>` filter                                      |
-| `/results/new`        | manual entry, `?type=` preselects the examination                      |
-| `/results/$id`        | values, ranges, flags, edit, delete, AI explanation (when enabled)     |
-| `/results/$id/edit`   | the entry form filled with a saved examination (`$id_.edit.tsx`)       |
-| `/trends`             | watch list (out of range / heading out of range) and groups            |
-| `/trends/$examTypeId` | one chart + table per parameter, with a projection                     |
-| `/visits`             | upcoming and past doctor visits                                        |
-| `/visits/new`, `/$id` | visit form: date, doctor, notes, linked examinations; delete on `/$id` |
-| `/report`             | pick examinations (and a visit), print or save as PDF                  |
-| `/import`             | paste text or upload a file → parsed → review → save                   |
-| `/catalog`            | the exam catalogue by category                                         |
+| Path                   | Purpose                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `/login`, `/register`  | public; e-mail + password or Google                                                   |
+| `/`                    | overview: stats and recent examinations                                               |
+| `/results`             | list, `?type=<examTypeId>` filter                                                     |
+| `/results/new`         | manual entry, `?type=` preselects the examination                                     |
+| `/results/$id`         | values, ranges, flags, edit, delete, AI explanation (when enabled)                    |
+| `/results/$id/edit`    | the entry form filled with a saved examination (`$id_.edit.tsx`), and its attachments |
+| `/trends`              | watch list (out of range / heading out of range) and groups                           |
+| `/trends/$examTypeId`  | one chart + table per parameter, with a projection                                    |
+| `/visits`              | upcoming and past doctor visits                                                       |
+| `/visits/new`, `/$id`  | visit form: date, doctor, notes, linked examinations; delete on `/$id`                |
+| `/report`              | pick examinations (and a visit), print or save as PDF                                 |
+| `/import`              | paste text or upload a file → parsed → review → save                                  |
+| `/catalog`             | the exam catalogue by category                                                        |
+| `/api/attachments/$id` | an attachment's image, owner only (`?download=1` saves it)                            |
 
 Everything except `/login`, `/register` and `/api/auth/*` sits under `_authed`, and every server function that touches data also checks the session itself.
 

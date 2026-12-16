@@ -192,6 +192,19 @@
 	.picker-option {
 		@apply flex items-center gap-3 px-4 py-3;
 	}
+	/* Attachments: a grid of image cards; the image opens full size in a new tab. */
+	.attachment-grid {
+		@apply grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4;
+	}
+	.attachment-item {
+		@apply flex flex-col gap-2 overflow-hidden rounded-xl border border-border bg-muted/40 p-2;
+	}
+	.attachment-thumb {
+		@apply aspect-[3/4] w-full rounded-lg bg-background object-contain;
+	}
+	.attachment-caption {
+		@apply flex flex-col gap-1 px-1 text-sm;
+	}
 	.visit-card {
 		@apply flex flex-col gap-4 surface-pad;
 	}

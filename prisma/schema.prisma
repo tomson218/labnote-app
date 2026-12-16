@@ -48,20 +48,38 @@ model ExamType {
 
 // One performed examination with its results.
 model Examination {
-  id         String        @id @default(auto()) @map("_id") @db.ObjectId
-  userId     String
-  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  examTypeId String        @db.ObjectId
-  examType   ExamType      @relation(fields: [examTypeId], references: [id])
-  takenAt    DateTime
-  lab        String?
-  notes      String?
-  source     ExamSource    @default(MANUAL)
-  results    ResultValue[]
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  examTypeId  String        @db.ObjectId
+  examType    ExamType      @relation(fields: [examTypeId], references: [id])
+  takenAt     DateTime
+  lab         String?
+  notes       String?
+  source      ExamSource    @default(MANUAL)
+  results     ResultValue[]
+  attachments Attachment[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   @@index([userId, examTypeId, takenAt])
+}
+
+/// An image kept with an examination, e.g. the photo of the lab report it was read from.
+/// The bytes live in the document, so `size` is capped (see attachments/lib/attachment-rules.ts).
+model Attachment {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  examinationId String      @db.ObjectId
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  fileName      String
+  mimeType      String
+  size          Int
+  data          Bytes
+  createdAt     DateTime    @default(now())
+
+  @@index([userId, examinationId])
 }
 
 // A visit to a doctor: planned (in the future) or done (in the past), with the user's own notes
@@ -94,6 +112,7 @@ model User {
   accounts      Account[]
   examinations  Examination[]
   doctorVisits  DoctorVisit[] // added by hand: keep it when regenerating the auth models
+  attachments   Attachment[] // added by hand, like doctorVisits
 
   @@unique([email])
   @@map("user")
