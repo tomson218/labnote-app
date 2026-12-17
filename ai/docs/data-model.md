@@ -27,6 +27,8 @@ Zod schemas use `satisfies z.ZodType<...>` against these types so they cannot dr
 
 `src/features/exams/lib/catalog.ts` lists common Polish lab tests, the kind offered by diag.pl and similar labs. Reference ranges are generic adult values. The range printed on the user's own report wins and can be edited per result. Seed with `pnpm db:seed`; it is idempotent and upserts by `code`. Use the `add-exam-type` skill to extend it.
 
+The blood count comes in two types to pick from: `MORF` (basic: WBC, RBC, HGB, HCT, MCV, MCH, MCHC, PLT) and `MORF5` (the same plus RDW, PDW, MPV, P-LCR, PCT and the 5-part white cell differential: neutrophils, lymphocytes, monocytes, eosinophils, basophils, each as a count `NEUT` and a percentage `NEUT_PCT`). They share keys like `WBC`; trends are drawn per type, so the two never mix.
+
 The catalogue is not scraped from diag.pl. It is maintained in code, which avoids depending on a third-party site's markup and terms.
 
 ## MongoDB specifics

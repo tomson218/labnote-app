@@ -6,8 +6,8 @@ Everything runs in the browser. Nothing is uploaded until the user saves.
    - `TEXT`: `.txt`, `.csv`, `text/*` → `file.text()`
    - `IMAGE`: `image/*` → OCR with `tesseract.js` (`lib/image-text.ts`), Polish LSTM model, reporting progress (0–1) to the page. Failures become the `ocrFailed` error.
 2. **Parser** (`lib/text-parser.ts`, `lib/detect-exam-type.ts`):
-   - `parseLabText(text, parameters)`: one parameter per line. The line starts with the name, key or an alias, followed by the value, an optional unit and an optional range (`12,0 - 16,0`, `< 190`, `> 45`). A printed range overrides the catalogue range. Polish decimal commas are supported.
-   - `detectExamType(text, examTypes)`: picks the type with the most recognised parameters.
+   - `parseLabText(text, parameters)`: one parameter per line. The line starts with the name, key or an alias, followed by the value, an optional unit and an optional range (`12,0 - 16,0`, `< 190`, `> 45`). A printed range overrides the catalogue range. Polish decimal commas are supported. When several labels fit a line, the longest wins (`Neutrofile %` beats `Neutrofile`); on a tie, the parameter whose unit the line uses wins. That is how `Neutrofile 3,48 tys/µl` and `Neutrofile 57,6 %` become the count and the percentage.
+   - `detectExamType(text, examTypes)`: picks the type with the most recognised parameters. On a tie it takes the smaller panel, so a report with only the basic blood count lines gets `MORF`, and one with the differential gets `MORF5`.
 3. `/import` prefills `ExaminationForm` with the parsed results. A chosen file is read straight away; the saved `source` is the importer's (`TEXT` or `IMAGE`), and typing in the text box switches it back to `TEXT`. The user reviews, then saves.
 
 ## Keeping the photo (attachments)
