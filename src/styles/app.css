@@ -1,0 +1,366 @@
+/*
+ * Labnote "Noir" theme — glossy black, ivory text, a rose-lipstick accent.
+ * Change the look here, not in components: tokens first, then reusable classes in @layer components.
+ * See ai/docs/ui.md.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600-italic.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	--radius: 0.9rem;
+
+	--background: oklch(0.13 0.008 270);
+	--foreground: oklch(0.95 0.01 80);
+	--card: oklch(0.17 0.01 275);
+	--card-foreground: var(--foreground);
+	--popover: oklch(0.17 0.01 275);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.76 0.11 5);
+	--primary-foreground: oklch(0.16 0.02 350);
+	--secondary: oklch(0.24 0.015 280);
+	--secondary-foreground: var(--foreground);
+	--muted: oklch(0.22 0.01 275);
+	--muted-foreground: oklch(0.7 0.015 280);
+	--accent: oklch(0.85 0.06 75);
+	--accent-foreground: oklch(0.18 0.02 60);
+	--destructive: oklch(0.65 0.2 22);
+	--border: oklch(1 0 0 / 9%);
+	--input: oklch(1 0 0 / 12%);
+	--ring: oklch(0.76 0.11 5 / 60%);
+
+	/* Result flags */
+	--flag-low: oklch(0.75 0.11 235);
+	--flag-high: oklch(0.72 0.17 20);
+	--flag-normal: oklch(0.8 0.1 160);
+	--flag-unknown: var(--muted-foreground);
+
+	/* Charts. Low/high steps are validated for the dark surface (dataviz validator, CVD ΔE 18.9). */
+	--chart-line: oklch(0.88 0.02 80);
+	--chart-low: oklch(0.62 0.14 250);
+	--chart-high: oklch(0.65 0.19 22);
+	--chart-band: var(--flag-normal);
+	--chart-grid: oklch(1 0 0 / 8%);
+	--chart-reference: var(--muted-foreground);
+
+	/* Glossy "black hair" sheen used on hero + cards */
+	--sheen: linear-gradient(
+		135deg,
+		oklch(0.3 0.03 280 / 45%) 0%,
+		transparent 35%,
+		oklch(0.35 0.05 350 / 18%) 70%,
+		transparent 100%
+	);
+}
+
+@theme inline {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-flag-low: var(--flag-low);
+	--color-flag-high: var(--flag-high);
+	--color-flag-normal: var(--flag-normal);
+	--color-flag-unknown: var(--flag-unknown);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		color-scheme: dark;
+	}
+	body {
+		@apply min-h-dvh bg-background font-sans text-foreground antialiased;
+		background-image:
+			radial-gradient(60rem 30rem at 85% -10%, oklch(0.35 0.06 350 / 22%), transparent 70%),
+			radial-gradient(50rem 30rem at -10% 10%, oklch(0.3 0.04 270 / 30%), transparent 70%);
+		background-attachment: fixed;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display tracking-tight;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-ring;
+	}
+}
+
+/* Composable surfaces — @utility so other classes can @apply them. */
+@utility surface {
+	@apply rounded-xl border bg-card/80 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.8)] backdrop-blur;
+	background-image: var(--sheen);
+}
+@utility surface-pad {
+	@apply surface p-6;
+}
+
+/* Reusable building blocks. Prefer these classes over repeating utility strings. */
+@layer components {
+	.app-shell {
+		@apply mx-auto flex min-h-dvh max-w-6xl flex-col px-5 sm:px-8;
+	}
+	.app-header {
+		@apply relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6;
+	}
+	/* Below xl: a hamburger opens the navigation, language and account as a panel under the logo. */
+	.header-menu {
+		@apply hidden w-full flex-col gap-4 max-xl:surface max-xl:p-4 xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:justify-between xl:gap-6;
+	}
+	.header-menu[data-open='true'] {
+		@apply flex;
+	}
+	.main-nav-list {
+		@apply flex flex-col gap-1 xl:flex-row xl:flex-wrap;
+	}
+	.main-nav-list .nav-link {
+		@apply block py-2.5 xl:inline xl:py-1.5;
+	}
+	.user-menu {
+		@apply flex items-center justify-between gap-3 max-xl:border-t max-xl:pt-4 xl:justify-start;
+	}
+	.brand {
+		@apply font-display text-3xl font-semibold text-foreground italic;
+	}
+	.brand-dot {
+		@apply text-primary;
+	}
+	.nav-link {
+		@apply rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground;
+	}
+	.nav-link[data-status='active'] {
+		@apply bg-secondary text-foreground;
+	}
+	.language-button {
+		@apply text-xs tracking-widest text-muted-foreground uppercase;
+	}
+	.language-button[aria-pressed='true'] {
+		@apply bg-secondary text-foreground;
+	}
+
+	.trend-card {
+		@apply flex flex-col gap-5 surface-pad;
+	}
+	.trend-figures {
+		@apply flex flex-wrap gap-x-10 gap-y-3;
+	}
+	.chart-frame {
+		@apply h-64 w-full;
+	}
+	.chart-tooltip {
+		@apply flex flex-col gap-1 rounded-md border bg-popover px-3 py-2 text-sm shadow-lg;
+	}
+	.chart-axis {
+		@apply text-xs;
+		font-variant-numeric: tabular-nums;
+	}
+	.table-toggle {
+		@apply cursor-pointer text-sm text-muted-foreground hover:text-foreground;
+	}
+
+	.picker-list {
+		@apply flex flex-col divide-y rounded-lg border;
+	}
+	.picker-option {
+		@apply flex items-center gap-3 px-4 py-3;
+	}
+	/* Attachments: a grid of image cards; the image opens full size in a new tab. */
+	.attachment-grid {
+		@apply grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4;
+	}
+	.attachment-item {
+		@apply flex flex-col gap-2 overflow-hidden rounded-xl border border-border bg-muted/40 p-2;
+	}
+	.attachment-thumb {
+		@apply aspect-[3/4] w-full rounded-lg bg-background object-contain;
+	}
+	.attachment-caption {
+		@apply flex flex-col gap-1 px-1 text-sm;
+	}
+	.visit-card {
+		@apply flex flex-col gap-4 surface-pad;
+	}
+
+	.report-sheet {
+		@apply flex flex-col gap-8 surface-pad;
+	}
+	.report-section {
+		@apply flex break-inside-avoid flex-col gap-3;
+	}
+
+	.explanation-panel {
+		@apply flex flex-col gap-4 surface-pad;
+	}
+
+	.app-footer {
+		@apply py-8 text-xs text-muted-foreground;
+	}
+
+	.page {
+		@apply flex flex-col gap-8 pb-16;
+	}
+	.page-header {
+		@apply flex flex-wrap items-end justify-between gap-4;
+	}
+	.eyebrow {
+		@apply text-xs font-medium tracking-[0.25em] text-primary uppercase;
+	}
+	.page-title {
+		@apply text-4xl font-medium sm:text-5xl;
+	}
+	.lede {
+		@apply max-w-prose text-muted-foreground;
+	}
+	.section-title {
+		@apply text-2xl font-medium;
+	}
+
+	.hero {
+		@apply relative overflow-hidden surface-pad sm:p-10;
+	}
+
+	.card-grid {
+		@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+	}
+	.stat {
+		@apply flex flex-col gap-1 surface-pad;
+	}
+	.stat-value {
+		@apply font-display text-5xl font-medium;
+	}
+	.stat-label {
+		@apply text-sm text-muted-foreground;
+	}
+
+	.form-grid {
+		@apply grid gap-5 sm:grid-cols-2;
+	}
+	.field {
+		@apply flex flex-col gap-2;
+	}
+	.field-hint {
+		@apply text-xs text-muted-foreground;
+	}
+	.field-error {
+		@apply text-sm text-destructive;
+	}
+	.range-deviation {
+		@apply text-sm font-medium;
+	}
+	.range-deviation[data-flag='high'] {
+		@apply text-flag-high;
+	}
+	.range-deviation[data-flag='low'] {
+		@apply text-flag-low;
+	}
+	.comparison-value[data-flag='high'] {
+		@apply font-medium text-flag-high;
+	}
+	.comparison-value[data-flag='low'] {
+		@apply font-medium text-flag-low;
+	}
+	.reading-progress {
+		@apply h-2 w-full overflow-hidden rounded-full bg-muted accent-primary;
+	}
+	.actions {
+		@apply flex flex-wrap items-center gap-3;
+	}
+
+	.num {
+		@apply text-right tabular-nums;
+	}
+
+	.range-meter {
+		@apply h-1.5 w-24 appearance-none overflow-hidden rounded-full border-0 bg-muted;
+	}
+	.auth-card {
+		@apply mx-auto mt-10 flex w-full max-w-md flex-col gap-6 surface-pad sm:p-10;
+	}
+
+	.empty-state {
+		@apply flex flex-col items-center gap-3 surface-pad py-14 text-center;
+	}
+}
+
+/* Native <meter> colours (vendor pseudo-elements cannot live inside @apply). */
+.range-meter::-webkit-meter-bar {
+	background: var(--muted);
+	border: 0;
+	height: 0.375rem;
+}
+.range-meter::-webkit-meter-optimum-value {
+	background: var(--flag-normal);
+}
+.range-meter::-webkit-meter-suboptimum-value,
+.range-meter::-webkit-meter-even-less-good-value {
+	background: var(--flag-high);
+}
+.range-meter::-moz-meter-bar {
+	background: var(--flag-normal);
+}
+.range-meter:-moz-meter-sub-optimum::-moz-meter-bar,
+.range-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+	background: var(--flag-high);
+}
+
+/* Paper: black on white, only the report sheet. Browsers turn this into a PDF with "Save as PDF". */
+@media print {
+	@page {
+		margin: 16mm;
+	}
+	:root {
+		color-scheme: light;
+		--background: #fff;
+		--foreground: #111;
+		--card: #fff;
+		--muted-foreground: #555;
+		--border: #ccc;
+		--primary: #8a1f3d;
+		--flag-low: #1d5fa8;
+		--flag-high: #b3261e;
+		--flag-normal: #1e6b3a;
+	}
+	body {
+		background: #fff;
+	}
+	.app-header,
+	.app-footer,
+	.no-print {
+		display: none !important;
+	}
+	.report-sheet {
+		@apply border-0 p-0 shadow-none;
+		background: none;
+	}
+	.range-meter {
+		display: none;
+	}
+}

@@ -1,0 +1,48 @@
+# Local stack. Prisma + MongoDB needs a replica set (transactions), so each Mongo runs as a single-node rs.
+#   pnpm db:up                                -> dev db (27017) + test db (27018), only on 127.0.0.1
+#   cp .env.docker.example .env.docker        -> fill in the secrets once (the file is git-ignored)
+#   docker compose --profile app up app       -> production build of the app on :3000
+# No secrets live in this file: the app reads them from .env.docker.
+x-mongo: &mongo
+  image: mongo:8
+  # Come back by themselves after Docker Desktop restarts (sleep, update, reboot).
+  restart: unless-stopped
+  command: ['--replSet', 'rs0', '--bind_ip_all']
+  healthcheck:
+    # Initiates the replica set on first run, then reports healthy once it is PRIMARY.
+    test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }"
+    interval: 5s
+    timeout: 10s
+    retries: 20
+    start_period: 5s
+
+services:
+  mongo:
+    <<: *mongo
+    ports: ['127.0.0.1:27017:27017']
+    volumes: ['mongo-data:/data/db']
+
+  mongo-test:
+    <<: *mongo
+    ports: ['127.0.0.1:27018:27017']
+    tmpfs: ['/data/db']
+
+  app:
+    build: .
+    profiles: ['app']
+    restart: unless-stopped
+    ports: ['127.0.0.1:3000:3000']
+    env_file:
+      - path: .env.docker
+        required: true
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

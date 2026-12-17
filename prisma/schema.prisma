@@ -1,0 +1,179 @@
+// MongoDB is not supported by Prisma 7 yet — stay on 6.19.x. See ai/docs/data-model.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum ExamSource {
+  MANUAL
+  TEXT
+  IMAGE
+}
+
+// One measured parameter definition inside an exam type (e.g. "Hemoglobina" in "Morfologia").
+type ParameterDef {
+  key     String
+  name    String
+  unit    String
+  refLow  Float?
+  refHigh Float?
+  aliases String[]
+}
+
+// A single measured value stored with the examination (snapshot of the definition at that time).
+type ResultValue {
+  key     String
+  name    String
+  value   Float
+  unit    String
+  refLow  Float?
+  refHigh Float?
+}
+
+// Catalogue entry — what can be examined (diag.pl-style test codes).
+model ExamType {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  code         String         @unique
+  name         String
+  category     String
+  description  String?
+  parameters   ParameterDef[]
+  examinations Examination[]
+}
+
+// One performed examination with its results.
+model Examination {
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  examTypeId  String        @db.ObjectId
+  examType    ExamType      @relation(fields: [examTypeId], references: [id])
+  takenAt     DateTime
+  lab         String?
+  notes       String?
+  source      ExamSource    @default(MANUAL)
+  results     ResultValue[]
+  attachments Attachment[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([userId, examTypeId, takenAt])
+}
+
+/// An image kept with an examination, e.g. the photo of the lab report it was read from.
+/// The bytes live in the document, so `size` is capped (see attachments/lib/attachment-rules.ts).
+model Attachment {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  examinationId String      @db.ObjectId
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  fileName      String
+  mimeType      String
+  size          Int
+  data          Bytes
+  createdAt     DateTime    @default(now())
+
+  @@index([userId, examinationId])
+}
+
+// A visit to a doctor: planned (in the future) or done (in the past), with the user's own notes
+// and the examinations they want to show or discussed.
+model DoctorVisit {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  visitedAt      DateTime
+  doctor         String
+  specialty      String?
+  notes          String?
+  examinationIds String[] @db.ObjectId
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId, visitedAt])
+}
+
+// Better Auth models below — regenerate with `pnpm dlx auth@1.7.30 generate` after changing auth plugins.
+model User {
+  id            String        @id @map("_id")
+  name          String
+  email         String
+  emailVerified Boolean       @default(false)
+  image         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  examinations  Examination[]
+  doctorVisits  DoctorVisit[] // added by hand: keep it when regenerating the auth models
+  attachments   Attachment[] // added by hand, like doctorVisits
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @map("_id")
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @map("_id")
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id @map("_id")
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Jwks {
+  id         String    @id @map("_id")
+  publicKey  String
+  privateKey String
+  createdAt  DateTime
+  expiresAt  DateTime?
+  alg        String?
+  crv        String?
+
+  @@map("jwks")
+}

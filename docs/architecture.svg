@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 808" width="960" height="808" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+	<title>Labnote architecture</title>
+	<desc>Browser: routes and components use TanStack Query, which calls server functions. Server: server functions check the session with Better Auth, validate with zod and call repositories, which read and write MongoDB through Prisma, always filtered by userId. Optional Claude API for explanations; OCR runs in the browser.</desc>
+	<defs>
+		<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0 0 L10 5 L0 10 z" fill="#e9a3b4"/>
+		</marker>
+		<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0 0 L10 5 L0 10 z" fill="#a8a5b4"/>
+		</marker>
+		<style>
+			.lane { fill: #17161e; stroke: #2e2d36; stroke-width: 1; }
+			.lane-label { fill: #a8a5b4; font-size: 12px; letter-spacing: 2px; font-weight: 600; }
+			.box { fill: #1f1e27; stroke: #3a3944; stroke-width: 1; }
+			.main { fill: #241f29; stroke: #e9a3b4; stroke-width: 1.5; }
+			.side { fill: #1b1a22; stroke: #3a3944; stroke-width: 1; stroke-dasharray: 4 3; }
+			.name { fill: #f3efe7; font-size: 17px; font-weight: 600; }
+			.side-name { fill: #f3efe7; font-size: 15px; font-weight: 600; }
+			.detail { fill: #a8a5b4; font-size: 13px; }
+			.code { fill: #e9a3b4; font-size: 12.5px; font-family: 'JetBrains Mono', Consolas, monospace; }
+			.flow { stroke: #e9a3b4; stroke-width: 1.8; fill: none; }
+			.link { stroke: #a8a5b4; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+			.flow-label { fill: #f3efe7; font-size: 12.5px; }
+			.link-label { fill: #a8a5b4; font-size: 12px; }
+		</style>
+	</defs>
+
+	<rect width="960" height="808" fill="#121117"/>
+	<text x="40" y="44" fill="#f3efe7" font-size="24" font-weight="600">labnote<tspan fill="#e9a3b4">.</tspan> architecture</text>
+	<text x="40" y="68" class="detail">One request, top to bottom. Every layer only talks to the one below it.</text>
+
+	<!-- Browser lane -->
+	<rect class="lane" x="20" y="88" width="920" height="268" rx="14"/>
+	<text class="lane-label" x="40" y="114">BROWSER · REACT 19</text>
+
+	<rect class="main" x="280" y="128" width="400" height="74" rx="10"/>
+	<text class="name" x="300" y="157">Routes &amp; components</text>
+	<text class="code" x="300" y="183">src/routes · features/*/components</text>
+
+	<rect class="main" x="280" y="254" width="400" height="74" rx="10"/>
+	<text class="name" x="300" y="283">TanStack Query</text>
+	<text class="code" x="300" y="309">features/*/api/queries · api/mutations</text>
+
+	<path class="flow" d="M480 202 V250" marker-end="url(#arrow)"/>
+	<text class="flow-label" x="492" y="231">useSuspenseQuery · mutateAsync</text>
+
+	<rect class="side" x="40" y="136" width="210" height="96" rx="10"/>
+	<text class="side-name" x="56" y="162">Import &amp; OCR</text>
+	<text class="detail" x="56" y="185">PDF, text, photos read</text>
+	<text class="detail" x="56" y="203">in the browser (no AI)</text>
+	<text class="code" x="56" y="222">features/import</text>
+	<path class="link" d="M250 168 H276" marker-end="url(#arrow-muted)"/>
+
+	<rect class="side" x="710" y="136" width="210" height="96" rx="10"/>
+	<text class="side-name" x="726" y="162">UI &amp; language</text>
+	<text class="detail" x="726" y="185">shadcn/ui · Tailwind v4</text>
+	<text class="detail" x="726" y="203">Recharts · English / Polish</text>
+	<text class="code" x="726" y="222">src/shared/ui</text>
+	<path class="link" d="M710 168 H684" marker-end="url(#arrow-muted)"/>
+
+	<!-- Server lane -->
+	<rect class="lane" x="20" y="410" width="920" height="378" rx="14"/>
+	<text class="lane-label" x="40" y="436">SERVER · TANSTACK START ON NITRO (NODE)</text>
+
+	<!-- Boundary: drawn after the lanes so the arrow stays on top -->
+	<path class="flow" d="M480 328 V448" marker-end="url(#arrow)"/>
+	<rect x="494" y="370" width="276" height="28" rx="6" fill="#121117"/>
+	<text class="flow-label" x="502" y="389">RPC: GET for reads, POST for writes</text>
+
+	<rect class="main" x="280" y="452" width="400" height="88" rx="10"/>
+	<text class="name" x="300" y="480">Server functions</text>
+	<text class="detail" x="300" y="502">authMiddleware → userId · zod validation</text>
+	<text class="code" x="300" y="525">features/*/server · createServerFn</text>
+
+	<rect class="main" x="280" y="576" width="400" height="88" rx="10"/>
+	<text class="name" x="300" y="604">Repositories</text>
+	<text class="detail" x="300" y="626">every query filters by userId</text>
+	<text class="code" x="300" y="649">features/*/data · Prisma client</text>
+
+	<rect class="main" x="280" y="690" width="400" height="74" rx="10"/>
+	<text class="name" x="300" y="719">MongoDB</text>
+	<text class="detail" x="300" y="743">replica set · dev :27017 · tests :27018</text>
+
+	<path class="flow" d="M480 540 V572" marker-end="url(#arrow)"/>
+	<path class="flow" d="M480 664 V686" marker-end="url(#arrow)"/>
+	<text class="flow-label" x="492" y="681">Prisma 6.19</text>
+
+	<rect class="side" x="40" y="468" width="210" height="96" rx="10"/>
+	<text class="side-name" x="56" y="494">Claude API</text>
+	<text class="detail" x="56" y="517">optional explanation,</text>
+	<text class="detail" x="56" y="535">only with ANTHROPIC_API_KEY</text>
+	<text class="code" x="56" y="554">features/explanation</text>
+	<path class="link" d="M280 504 H254" marker-end="url(#arrow-muted)"/>
+
+	<rect class="side" x="710" y="468" width="210" height="96" rx="10"/>
+	<text class="side-name" x="726" y="494">Better Auth</text>
+	<text class="detail" x="726" y="517">sessions · scrypt passwords</text>
+	<text class="detail" x="726" y="535">Google sign-in</text>
+	<text class="code" x="726" y="554">features/auth</text>
+	<path class="link" d="M710 504 H684" marker-end="url(#arrow-muted)"/>
+	<path class="link" d="M815 564 V727 H684" marker-end="url(#arrow-muted)"/>
+	<text class="link-label" x="826" y="650">users &amp; sessions</text>
+	<line x1="20" y1="384" x2="940" y2="384" stroke="#3a3944" stroke-dasharray="2 6"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+	"semi": false,
+	"singleQuote": true,
+	"trailingComma": "all",
+	"printWidth": 120,
+	"useTabs": true,
+	"tabWidth": 4,
+	"plugins": ["prettier-plugin-tailwindcss"],
+	"tailwindStylesheet": "./src/styles/app.css",
+	"overrides": [{ "files": ["*.yml", "*.yaml", "*.md"], "options": { "useTabs": false, "tabWidth": 2 } }]
+}

@@ -1,0 +1,18 @@
+node_modules
+.output
+.nitro
+.tanstack
+.vinxi
+dist
+coverage
+test-results
+playwright-report
+blob-report
+.env
+.env.docker
+.env.local
+*.log
+tests/e2e/.auth
+
+# OCR engine copied from node_modules by vite.config.ts
+public/ocr

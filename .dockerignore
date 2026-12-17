@@ -1,0 +1,11 @@
+node_modules
+.output
+.tanstack
+.git
+test-results
+playwright-report
+coverage
+.env
+.env.*
+!.env.example
+!.env.docker.example
