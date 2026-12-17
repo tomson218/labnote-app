@@ -13,6 +13,8 @@ const LETTER_OR_DIGIT = /[\p{L}\d]/u
 
 type LineMatch = { parameter: ParameterDef; rest: string }
 
+type LabelMatch = { parameter: ParameterDef; label: string }
+
 type ValueGroups = Partial<Record<'value' | 'unit' | 'low' | 'high' | 'min' | 'max', string>>
 
 function toNumber(text?: string) {
@@ -39,16 +41,33 @@ function findLabel(line: string, parameter: ParameterDef) {
 	return labelsOf(parameter).find((label) => startsWithLabel(line, label))
 }
 
-function matchLine(line: string, parameters: ParameterDef[]): LineMatch | undefined {
-	const normalizedLine = normalize(line)
-	const parameter = parameters.find((candidate) => findLabel(normalizedLine, candidate) !== undefined)
-	if (!parameter) return undefined
-	const label = findLabel(normalizedLine, parameter) ?? ''
-	return { parameter, rest: normalizedLine.slice(label.length) }
-}
-
 function readGroups(text: string): ValueGroups {
 	return VALUE_LINE.exec(text)?.groups ?? {}
+}
+
+function labelMatches(line: string, parameters: ParameterDef[]): LabelMatch[] {
+	return parameters.flatMap((parameter) => {
+		const label = findLabel(line, parameter)
+		return label === undefined ? [] : [{ parameter, label }]
+	})
+}
+
+/**
+ * The longest label wins, so "neutrofile %" beats "neutrofile". When labels tie (a 5-diff report prints
+ * "Neutrofile 3,48 tys/µl" and "Neutrofile 57,6 %"), the parameter whose unit the line uses wins.
+ */
+function bestMatch(line: string, matches: LabelMatch[]) {
+	const longest = Math.max(...matches.map(({ label }) => label.length))
+	const tied = matches.filter(({ label }) => label.length === longest)
+	const lineUnit = readGroups(line.slice(longest)).unit
+	return tied.find(({ parameter }) => normalize(parameter.unit) === lineUnit) ?? tied[0]
+}
+
+function matchLine(line: string, parameters: ParameterDef[]): LineMatch | undefined {
+	const normalizedLine = normalize(line)
+	const match = bestMatch(normalizedLine, labelMatches(normalizedLine, parameters))
+	if (!match) return undefined
+	return { parameter: match.parameter, rest: normalizedLine.slice(match.label.length) }
 }
 
 /** The range printed on the report wins over the catalogue default. */

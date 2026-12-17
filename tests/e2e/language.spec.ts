@@ -22,6 +22,7 @@ test.describe('with a Polish browser', () => {
 		await expect(page.getByRole('heading', { name: 'Badania', level: 1 })).toBeVisible()
 		// Catalogue names stay Polish in the Polish UI.
 		await expect(page.getByRole('heading', { name: 'Hematologia' })).toBeVisible()
-		await expect(page.getByRole('heading', { name: 'Morfologia krwi' })).toBeVisible()
+		await expect(page.getByRole('heading', { name: 'Morfologia krwi', exact: true })).toBeVisible()
+		await expect(page.getByRole('heading', { name: 'Morfologia krwi z rozmazem (5-diff)' })).toBeVisible()
 	})
 })
