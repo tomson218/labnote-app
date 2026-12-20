@@ -93,6 +93,7 @@ export default tseslint.config(
 			'prefer-const': 'error',
 			'no-var': 'error',
 			'no-nested-ternary': 'error',
+			complexity: ['error', { max: 6 }],
 			'no-param-reassign': ['error', { props: true }],
 			'@typescript-eslint/consistent-type-imports': 'error',
 			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

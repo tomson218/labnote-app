@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
-import { Button } from '@/shared/ui/button'
+import { SubmitButton } from '@/shared/components/submit-button'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { FormError } from '@/shared/components/form-error'
@@ -66,9 +66,7 @@ export function SignUpForm() {
 					<FormError code={errors.password?.message} />
 				</p>
 				<FormError code={errors.root?.message} />
-				<Button type="submit" size="lg" disabled={isSubmitting}>
-					{isSubmitting ? text.auth.signingUp : text.auth.signUp}
-				</Button>
+				<SubmitButton isSubmitting={isSubmitting} label={text.auth.signUp} busyLabel={text.auth.signingUp} />
 			</InteractiveFieldset>
 		</form>
 	)

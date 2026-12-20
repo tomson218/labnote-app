@@ -46,3 +46,8 @@ export function examinationEditDefaults(
 		drafts: draftsForEditing(parametersOf(examTypes, examTypeId), results),
 	}
 }
+
+/** The values kept when the user picks another exam type: the saved ones when editing, otherwise the known ones. */
+export function resultsToCarryOver(examination: EditableExamination | undefined, knownResults: ResultValue[]) {
+	return examination?.results ?? knownResults
+}

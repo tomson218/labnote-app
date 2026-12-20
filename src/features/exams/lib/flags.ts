@@ -1,9 +1,21 @@
 import type { RangeInput, ResultFlag } from '@/features/exams/types/exam-types'
 
-export function flagFor({ value, refLow, refHigh }: RangeInput): ResultFlag {
-	if (refLow === null && refHigh === null) return 'unknown'
-	if (refLow !== null && value < refLow) return 'low'
-	if (refHigh !== null && value > refHigh) return 'high'
+function hasNoRange({ refLow, refHigh }: RangeInput) {
+	return refLow === null && refHigh === null
+}
+
+function isBelowRange({ value, refLow }: RangeInput) {
+	return refLow !== null && value < refLow
+}
+
+function isAboveRange({ value, refHigh }: RangeInput) {
+	return refHigh !== null && value > refHigh
+}
+
+export function flagFor(result: RangeInput): ResultFlag {
+	if (hasNoRange(result)) return 'unknown'
+	if (isBelowRange(result)) return 'low'
+	if (isAboveRange(result)) return 'high'
 	return 'normal'
 }
 

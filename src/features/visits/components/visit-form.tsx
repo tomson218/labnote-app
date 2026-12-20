@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from '@tanstack/react-router'
 import { Controller, useForm } from 'react-hook-form'
-import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/shared/components/form-error'
+import { SubmitButton } from '@/shared/components/submit-button'
 import { ExaminationPicker } from '@/features/exams/components/examination-picker'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -31,13 +31,14 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 	const navigate = useNavigate()
 	const { mutateAsync: createVisit } = useCreateVisit()
 	const { mutateAsync: updateVisit } = useUpdateVisit()
+	const defaultValues = visitFormDefaults(visit)
 	const {
 		register,
 		control,
 		handleSubmit,
 		setError,
 		formState: { errors, isSubmitting },
-	} = useForm({ resolver: zodResolver(visitFormSchema), defaultValues: visitFormDefaults(visit) })
+	} = useForm({ resolver: zodResolver(visitFormSchema), defaultValues })
 
 	async function saveVisit(payload: VisitPayload) {
 		if (visit) {
@@ -82,7 +83,10 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 					</p>
 					<p className="field">
 						<Label htmlFor="specialty">{text.visits.specialty}</Label>
-						<SpecialtySelect registration={register('specialty')} savedSpecialty={visit?.specialty ?? ''} />
+						<SpecialtySelect
+							registration={register('specialty')}
+							savedSpecialty={defaultValues.specialty}
+						/>
 					</p>
 					<p className="field sm:col-span-2">
 						<Label htmlFor="notes">{text.visits.notes}</Label>
@@ -114,9 +118,7 @@ export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
 				<FormError code={errors.root?.message} />
 
 				<footer className="actions justify-end">
-					<Button type="submit" size="lg" disabled={isSubmitting}>
-						{isSubmitting ? text.visits.saving : text.visits.save}
-					</Button>
+					<SubmitButton isSubmitting={isSubmitting} label={text.visits.save} busyLabel={text.visits.saving} />
 				</footer>
 			</InteractiveFieldset>
 		</form>
