@@ -13,6 +13,7 @@ The code should read like it was written by a careful junior developer: small fu
 ## Functions
 
 - Each function does one thing. If it starts doing two, extract a helper with a descriptive name.
+- 🔒 Cyclomatic complexity of at most 6 per function (ESLint `complexity`). Every `if`, `&&`, `||`, `??`, `?.`, ternary, `catch` and default parameter adds one. Components count too. To get under the limit, move a group of fields into its own component (`ExaminationDetailsFields`), a condition into a named helper (`isBelowRange`), or a repeated pattern into a shared piece (`SubmitButton`).
 - When a function takes a single object, destructure it in the parameter list: `function flagFor({ value, refLow, refHigh })`.
 - Anything that does not need hooks (constants, pure helpers, lookup tables) lives **outside** the component, so it is not recreated on every render.
 - 🔒 `const` only; no `let`. Compute values with expressions or small functions.

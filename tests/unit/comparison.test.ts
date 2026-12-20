@@ -10,11 +10,12 @@ describe('buildComparisons', () => {
 
 		const [comparison] = buildComparisons([third, first, second])
 
-		expect(comparison?.dates).toEqual([first.takenAt, second.takenAt, third.takenAt])
-		const [row] = comparison?.rows ?? []
-		expect(row?.values.map((result) => result?.value ?? null)).toEqual([100, null, 80])
-		expect(row?.change).toBe(-20)
-		expect(row?.changePercent).toBe(-20)
+		expect(comparison).toMatchObject({
+			dates: [first.takenAt, second.takenAt, third.takenAt],
+			rows: [{ change: -20, changePercent: -20 }],
+		})
+		const values = comparison?.rows[0]?.values.map((result) => result?.value ?? null)
+		expect(values).toEqual([100, null, 80])
 	})
 
 	it('gives no percentage from a first value of 0 and no change from one value', () => {
