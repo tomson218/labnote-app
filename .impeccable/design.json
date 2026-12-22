@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T14:53:03+00:00",
+  "title": "Design System: labnote.",
+  "extensions": {
+    "colorMeta": {
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(0.13 0.008 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 270)",
+          "oklch(0.26 0.005 270)",
+          "oklch(0.38 0.006 270)",
+          "oklch(0.49 0.007 270)",
+          "oklch(0.61 0.007 270)",
+          "oklch(0.72 0.006 270)",
+          "oklch(0.84 0.005 270)",
+          "oklch(0.95 0.004 270)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "oklch(0.95 0.01 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 80)",
+          "oklch(0.26 0.006 80)",
+          "oklch(0.38 0.008 80)",
+          "oklch(0.49 0.009 80)",
+          "oklch(0.61 0.009 80)",
+          "oklch(0.72 0.008 80)",
+          "oklch(0.84 0.006 80)",
+          "oklch(0.95 0.005 80)"
+        ]
+      },
+      "smoked-glass": {
+        "role": "neutral",
+        "displayName": "Smoked Glass",
+        "canonical": "oklch(0.17 0.01 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 275)",
+          "oklch(0.26 0.006 275)",
+          "oklch(0.38 0.008 275)",
+          "oklch(0.49 0.009 275)",
+          "oklch(0.61 0.009 275)",
+          "oklch(0.72 0.008 275)",
+          "oklch(0.84 0.006 275)",
+          "oklch(0.95 0.005 275)"
+        ]
+      },
+      "rose-lipstick": {
+        "role": "primary",
+        "displayName": "Rose Lipstick",
+        "canonical": "oklch(0.76 0.11 5)",
+        "tonalRamp": [
+          "oklch(0.15 0.050 5)",
+          "oklch(0.26 0.067 5)",
+          "oklch(0.38 0.084 5)",
+          "oklch(0.49 0.101 5)",
+          "oklch(0.61 0.101 5)",
+          "oklch(0.72 0.084 5)",
+          "oklch(0.84 0.067 5)",
+          "oklch(0.95 0.050 5)"
+        ]
+      },
+      "rose-ink": {
+        "role": "neutral",
+        "displayName": "Rose Ink",
+        "canonical": "oklch(0.16 0.02 350)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 350)",
+          "oklch(0.26 0.012 350)",
+          "oklch(0.38 0.015 350)",
+          "oklch(0.49 0.018 350)",
+          "oklch(0.61 0.018 350)",
+          "oklch(0.72 0.015 350)",
+          "oklch(0.84 0.012 350)",
+          "oklch(0.95 0.009 350)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(0.24 0.015 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 280)",
+          "oklch(0.26 0.009 280)",
+          "oklch(0.38 0.011 280)",
+          "oklch(0.49 0.014 280)",
+          "oklch(0.61 0.014 280)",
+          "oklch(0.72 0.011 280)",
+          "oklch(0.84 0.009 280)",
+          "oklch(0.95 0.007 280)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "oklch(0.22 0.01 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 275)",
+          "oklch(0.26 0.006 275)",
+          "oklch(0.38 0.008 275)",
+          "oklch(0.49 0.009 275)",
+          "oklch(0.61 0.009 275)",
+          "oklch(0.72 0.008 275)",
+          "oklch(0.84 0.006 275)",
+          "oklch(0.95 0.005 275)"
+        ]
+      },
+      "pewter": {
+        "role": "neutral",
+        "displayName": "Pewter",
+        "canonical": "oklch(0.7 0.015 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 280)",
+          "oklch(0.26 0.009 280)",
+          "oklch(0.38 0.011 280)",
+          "oklch(0.49 0.014 280)",
+          "oklch(0.61 0.014 280)",
+          "oklch(0.72 0.011 280)",
+          "oklch(0.84 0.009 280)",
+          "oklch(0.95 0.007 280)"
+        ]
+      },
+      "champagne": {
+        "role": "secondary",
+        "displayName": "Champagne",
+        "canonical": "oklch(0.85 0.06 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.027 75)",
+          "oklch(0.26 0.036 75)",
+          "oklch(0.38 0.046 75)",
+          "oklch(0.49 0.055 75)",
+          "oklch(0.61 0.055 75)",
+          "oklch(0.72 0.046 75)",
+          "oklch(0.84 0.036 75)",
+          "oklch(0.95 0.027 75)"
+        ]
+      },
+      "champagne-ink": {
+        "role": "neutral",
+        "displayName": "Champagne Ink",
+        "canonical": "oklch(0.18 0.02 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 60)",
+          "oklch(0.26 0.012 60)",
+          "oklch(0.38 0.015 60)",
+          "oklch(0.49 0.018 60)",
+          "oklch(0.61 0.018 60)",
+          "oklch(0.72 0.015 60)",
+          "oklch(0.84 0.012 60)",
+          "oklch(0.95 0.009 60)"
+        ]
+      },
+      "warning-red": {
+        "role": "neutral",
+        "displayName": "Warning Red",
+        "canonical": "oklch(0.65 0.2 22)",
+        "tonalRamp": [
+          "oklch(0.15 0.090 22)",
+          "oklch(0.26 0.121 22)",
+          "oklch(0.38 0.153 22)",
+          "oklch(0.49 0.184 22)",
+          "oklch(0.61 0.184 22)",
+          "oklch(0.72 0.153 22)",
+          "oklch(0.84 0.121 22)",
+          "oklch(0.95 0.090 22)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(1 0 0 / 9%)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.26 0.000 0)",
+          "oklch(0.38 0.000 0)",
+          "oklch(0.49 0.000 0)",
+          "oklch(0.61 0.000 0)",
+          "oklch(0.72 0.000 0)",
+          "oklch(0.84 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "oklch(1 0 0 / 12%)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.26 0.000 0)",
+          "oklch(0.38 0.000 0)",
+          "oklch(0.49 0.000 0)",
+          "oklch(0.61 0.000 0)",
+          "oklch(0.72 0.000 0)",
+          "oklch(0.84 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      },
+      "flag-low": {
+        "role": "flag",
+        "displayName": "Flag Low",
+        "canonical": "oklch(0.75 0.11 235)",
+        "tonalRamp": [
+          "oklch(0.15 0.050 235)",
+          "oklch(0.26 0.067 235)",
+          "oklch(0.38 0.084 235)",
+          "oklch(0.49 0.101 235)",
+          "oklch(0.61 0.101 235)",
+          "oklch(0.72 0.084 235)",
+          "oklch(0.84 0.067 235)",
+          "oklch(0.95 0.050 235)"
+        ]
+      },
+      "flag-high": {
+        "role": "flag",
+        "displayName": "Flag High",
+        "canonical": "oklch(0.72 0.17 20)",
+        "tonalRamp": [
+          "oklch(0.15 0.077 20)",
+          "oklch(0.26 0.103 20)",
+          "oklch(0.38 0.130 20)",
+          "oklch(0.49 0.157 20)",
+          "oklch(0.61 0.157 20)",
+          "oklch(0.72 0.130 20)",
+          "oklch(0.84 0.103 20)",
+          "oklch(0.95 0.077 20)"
+        ]
+      },
+      "flag-normal": {
+        "role": "flag",
+        "displayName": "Flag Normal",
+        "canonical": "oklch(0.8 0.1 160)",
+        "tonalRamp": [
+          "oklch(0.15 0.045 160)",
+          "oklch(0.26 0.061 160)",
+          "oklch(0.38 0.076 160)",
+          "oklch(0.49 0.092 160)",
+          "oklch(0.61 0.092 160)",
+          "oklch(0.72 0.076 160)",
+          "oklch(0.84 0.061 160)",
+          "oklch(0.95 0.045 160)"
+        ]
+      },
+      "chart-line": {
+        "role": "flag",
+        "displayName": "Chart Line",
+        "canonical": "oklch(0.88 0.02 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 80)",
+          "oklch(0.26 0.012 80)",
+          "oklch(0.38 0.015 80)",
+          "oklch(0.49 0.018 80)",
+          "oklch(0.61 0.018 80)",
+          "oklch(0.72 0.015 80)",
+          "oklch(0.84 0.012 80)",
+          "oklch(0.95 0.009 80)"
+        ]
+      },
+      "chart-low": {
+        "role": "flag",
+        "displayName": "Chart Low",
+        "canonical": "oklch(0.62 0.14 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.063 250)",
+          "oklch(0.26 0.085 250)",
+          "oklch(0.38 0.107 250)",
+          "oklch(0.49 0.129 250)",
+          "oklch(0.61 0.129 250)",
+          "oklch(0.72 0.107 250)",
+          "oklch(0.84 0.085 250)",
+          "oklch(0.95 0.063 250)"
+        ]
+      },
+      "chart-high": {
+        "role": "flag",
+        "displayName": "Chart High",
+        "canonical": "oklch(0.65 0.19 22)",
+        "tonalRamp": [
+          "oklch(0.15 0.086 22)",
+          "oklch(0.26 0.115 22)",
+          "oklch(0.38 0.145 22)",
+          "oklch(0.49 0.175 22)",
+          "oklch(0.61 0.175 22)",
+          "oklch(0.72 0.145 22)",
+          "oklch(0.84 0.115 22)",
+          "oklch(0.95 0.086 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles from 640px up and big stat numbers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on phones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section titles inside a page."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The labnote. wordmark only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and ledes."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Navigation, tables, buttons, hints and errors."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Small uppercase rose label above a page title."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Every compared value, chart axis and stat (tabular figures)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-drop",
+        "value": "0 20px 60px -30px rgb(0 0 0 / 0.8)",
+        "purpose": "Every glass surface."
+      },
+      {
+        "name": "tooltip-lift",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Chart tooltips only."
+      },
+      {
+        "name": "hairline-press",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Outline buttons only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "colour-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover colour changes on links and buttons (Tailwind transition-colors)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen (save, sign in).",
+      "html": "<button class=\"ds-btn-primary\">Save</button>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:8px 16px;border:0;border-radius:calc(0.9rem - 2px);font:500 0.875rem/1.43 'Inter Variable',ui-sans-serif,sans-serif;cursor:pointer;transition:background .15s;background:var(--primary);color:var(--primary-fg)} .ds-btn-primary:hover{background:oklch(0.76 0.11 5 / 90%)} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.76 0.11 5 / 30%);} .ds-btn-primary:active{background:oklch(0.7 0.11 5)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second actions beside the primary one.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:8px 16px;border:0;border-radius:calc(0.9rem - 2px);font:500 0.875rem/1.43 'Inter Variable',ui-sans-serif,sans-serif;cursor:pointer;transition:background .15s;background:var(--secondary);color:var(--fg)} .ds-btn-secondary:hover{background:oklch(0.24 0.015 280 / 80%)} .ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.76 0.11 5 / 30%);} .ds-btn-secondary:active{background:oklch(0.28 0.015 280)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost-hover",
+      "description": "Low-emphasis actions; Champagne appears only on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Edit</button>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:8px 16px;border:0;border-radius:calc(0.9rem - 2px);font:500 0.875rem/1.43 'Inter Variable',ui-sans-serif,sans-serif;cursor:pointer;transition:background .15s;background:transparent;color:var(--fg)} .ds-btn-ghost:hover{background:oklch(0.85 0.06 75 / 50%);color:var(--accent-fg)} .ds-btn-ghost:focus-visible{outline:none;box-shadow:0 0 0 3px oklch(0.76 0.11 5 / 30%);} .ds-btn-ghost:active{background:var(--accent);color:var(--accent-fg)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Label, control and hint stacked with 8px gaps.",
+      "html": "<p class=\"ds-field\"><label class=\"ds-label\" for=\"ds-lab\">Laboratory</label><input class=\"ds-input\" id=\"ds-lab\" placeholder=\"e.g. Diagnostyka\"><small class=\"ds-hint\">Optional</small></p>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-field{display:flex;flex-direction:column;gap:8px;margin:0} .ds-label{font:500 0.875rem/1.2 'Inter Variable',sans-serif} .ds-input{height:36px;padding:4px 12px;border:1px solid var(--input);border-radius:calc(0.9rem - 2px);background:oklch(1 0 0 / 4%);color:var(--fg);font:400 0.875rem 'Inter Variable',sans-serif} .ds-input:hover{border-color:oklch(1 0 0 / 20%)} .ds-input:focus-visible{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px oklch(0.76 0.11 5 / 30%)} .ds-input:active{border-color:var(--ring)} .ds-hint{font-size:0.75rem;color:var(--muted-fg)}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header links as pills; the active one is filled Graphite.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Results</a><a class=\"ds-nav-link\" href=\"#\">Trends</a><a class=\"ds-nav-link\" href=\"#\">Visits</a></nav>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-nav{display:flex;gap:4px} .ds-nav-link{border-radius:9999px;padding:6px 12px;font-size:0.875rem;color:var(--muted-fg);text-decoration:none;transition:color .15s} .ds-nav-link:hover{color:var(--fg)} .ds-nav-link[aria-current=page]{background:var(--secondary);color:var(--fg)} .ds-nav-link:focus-visible{outline:2px solid var(--ring);outline-offset:2px} .ds-nav-link:active{color:var(--fg)}"
+    },
+    {
+      "name": "Glass Surface",
+      "kind": "card",
+      "refersTo": "surface",
+      "description": "The one container for every content block: smoked glass with sheen.",
+      "html": "<section class=\"ds-surface\"><h3 class=\"ds-title\">Complete blood count</h3><p class=\"ds-lede\">Taken 12 March 2026 · Diagnostyka</p></section>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-surface{border:1px solid var(--border);border-radius:calc(0.9rem + 4px);padding:24px;background-color:oklch(0.17 0.01 275 / 80%);background-image:linear-gradient(135deg,oklch(0.3 0.03 280 / 45%) 0%,transparent 35%,oklch(0.35 0.05 350 / 18%) 70%,transparent 100%);box-shadow:0 20px 60px -30px rgb(0 0 0 / 0.8);backdrop-filter:blur(8px)} .ds-title{margin:0 0 4px;font:500 1.5rem/1.33 'Cormorant Garamond',Georgia,serif;letter-spacing:-0.025em} .ds-lede{margin:0;color:var(--muted-fg)}"
+    },
+    {
+      "name": "Stat",
+      "kind": "card",
+      "refersTo": "stat-value",
+      "description": "A big serif number with a small Pewter label.",
+      "html": "<div class=\"ds-stat\"><data class=\"ds-stat-value\" value=\"3\">3</data><span class=\"ds-stat-label\">values out of range</span></div>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-stat{display:flex;flex-direction:column;gap:4px;padding:24px;border:1px solid var(--border);border-radius:calc(0.9rem + 4px);background:oklch(0.17 0.01 275 / 80%)} .ds-stat-value{font:500 3rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-0.025em} .ds-stat-label{font-size:0.875rem;color:var(--muted-fg)}"
+    },
+    {
+      "name": "Flag Badge",
+      "kind": "chip",
+      "description": "Low / normal / high: always a colour and a word.",
+      "html": "<span class=\"ds-flag\" data-flag=\"low\">▼ Low</span> <span class=\"ds-flag\" data-flag=\"normal\">Normal</span> <span class=\"ds-flag\" data-flag=\"high\">▲ High</span>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-flag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid currentColor;border-radius:calc(0.9rem - 4px);font:500 0.75rem/1.33 'Inter Variable',sans-serif} .ds-flag[data-flag=low]{color:var(--flag-low)} .ds-flag[data-flag=high]{color:var(--flag-high)} .ds-flag[data-flag=normal]{color:var(--flag-normal)}"
+    },
+    {
+      "name": "Range Meter",
+      "kind": "custom",
+      "description": "A native meter: where the value sits against its norm.",
+      "html": "<meter class=\"ds-meter\" min=\"0\" max=\"20\" low=\"12\" high=\"16\" optimum=\"14\" value=\"13.4\">13.4</meter>",
+      "css": ":host{--bg:oklch(0.13 0.008 270);--fg:oklch(0.95 0.01 80);--card:oklch(0.17 0.01 275);--primary:oklch(0.76 0.11 5);--primary-fg:oklch(0.16 0.02 350);--secondary:oklch(0.24 0.015 280);--muted:oklch(0.22 0.01 275);--muted-fg:oklch(0.7 0.015 280);--accent:oklch(0.85 0.06 75);--accent-fg:oklch(0.18 0.02 60);--destructive:oklch(0.65 0.2 22);--border:oklch(1 0 0 / 9%);--input:oklch(1 0 0 / 12%);--ring:oklch(0.76 0.11 5 / 60%);--flag-low:oklch(0.75 0.11 235);--flag-high:oklch(0.72 0.17 20);--flag-normal:oklch(0.8 0.1 160);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;color:var(--fg)} .ds-meter{width:96px;height:6px;border:0;border-radius:9999px;background:var(--muted);appearance:none} .ds-meter::-webkit-meter-bar{background:var(--muted);border:0;height:6px;border-radius:9999px} .ds-meter::-webkit-meter-optimum-value{background:var(--flag-normal)} .ds-meter::-webkit-meter-suboptimum-value{background:var(--flag-high)} .ds-meter::-moz-meter-bar{background:var(--flag-normal)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Lab Notebook",
+    "overview": "A private notebook read by lamplight. The page is night ink with a faint blue-black and rose glow at its edges; on it sit panes of smoked glass that hold the user's numbers in ivory. Headings are set in an elegant serif, as if written by hand into a good notebook; every number is set in a clean sans with tabular figures, so values line up and can be trusted at a glance. One rose accent, like lipstick on a page, marks what you can act on and where you are.\n\nThe mood is calm, precise, warm and elegant. Calm: an out-of-range value is stated plainly with its direction and distance from the norm, never with alarm colours flooding the screen. Precise: numbers, ranges and flags lead; decoration never competes with a value. Warm: ivory instead of pure white, rose instead of clinical blue, plain human words. Elegant: serif display type, soft glass depth, generous space.\n\nIt rejects the clinical hospital-portal look (white, blue, dense grids of form fields) and the alarmed health-app look (red banners, warning icons everywhere). On paper it becomes a plain black-on-white document a doctor can read.",
+    "keyCharacteristics": [
+      "Dark night-ink canvas with two soft radial glows (rose top right, blue-black top left), fixed while scrolling.",
+      "Smoked-glass surfaces with a diagonal sheen, a hairline border and a deep, soft drop shadow.",
+      "Cormorant Garamond for headings, the brand and big stat numbers; Inter for everything you read or compare.",
+      "A single rose accent for primary actions, the eyebrow and the brand's full stop.",
+      "Low / high / normal each have their own colour and always a second signal (label, ▲/▼, position on a meter).",
+      "Print turns everything into black on white."
+    ],
+    "rules": [
+      {
+        "name": "The One Rose Rule",
+        "body": "Rose Lipstick marks action and location only. If more than one or two rose elements compete on a screen, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "A flag colour always travels with a second signal: a word (low / high), a ▲/▼ marker, a position on a meter or a signed percentage. A screenshot in greyscale must still say which values are out of range.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "Under `@media print` the palette becomes black on white with darker flag colours (low #1d5fa8, high #b3261e, normal #1e6b3a, accent #8a1f3d); glows, sheen, header, footer and meters disappear.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks, The Sans Counts Rule",
+        "body": "Headings and the brand are serif; any number the user compares is sans with tabular figures. Never set a result value in Cormorant inside a table.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Pane Rule",
+        "body": "Glass surfaces never nest inside each other. Inside a surface, group content with spacing, hairline dividers or a muted fill (Ash at 40%), not a second pane.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep tokens in `:root` in `src/styles/app.css` and reusable looks as classes in `@layer components`; components use the classes.",
+      "**Do** set every compared number with tabular figures, right-aligned (`.num`).",
+      "**Do** pair every flag colour with a word, ▲/▼ or a signed percentage.",
+      "**Do** put any control on a printable page in `.no-print`.",
+      "**Do** use Rose Lipstick for the one primary action on a screen.",
+      "**Do** write calm, factual labels: \"12% above the norm\", not \"Danger\"."
+    ],
+    "donts": [
+      "**Don't** nest a glass surface inside another; use spacing, dividers or Ash at 40%.",
+      "**Don't** use pure white (#fff) or pure black for text or backgrounds on screen; use Ivory and Night Ink (pure colours are for print only).",
+      "**Don't** flood a screen with Warning Red or Flag High; red marks a single value, a destructive button or an error message.",
+      "**Don't** set data in Cormorant Garamond or headings in Inter.",
+      "**Don't** add new hues outside the flag, chart and accent roles above.",
+      "**Don't** load fonts from a CDN; self-host through `@fontsource`."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f4d6ce721a5c6a119be74dc9048217c916a07048f248e268bdc4dd64ac220903"
+  }
+}
