@@ -81,6 +81,8 @@ export default tseslint.config(
 			'test-results',
 			'playwright-report',
 			'public/ocr',
+			// Third-party Impeccable skill, replaced by `npx impeccable update`.
+			'.claude/skills/impeccable',
 		],
 	},
 	js.configs.recommended,

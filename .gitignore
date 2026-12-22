@@ -16,3 +16,10 @@ tests/e2e/.auth
 
 # OCR engine copied from node_modules by vite.config.ts
 public/ocr
+
+# Claude Code personal settings (Impeccable writes its design hooks here)
+.claude/settings.local.json
+
+# Impeccable per-developer files
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json

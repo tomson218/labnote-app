@@ -35,3 +35,4 @@ Personal lab-results notebook: store examination results (blood work etc.) in a 
 - [ai/docs/testing.md](ai/docs/testing.md): unit / integration (second DB) / e2e / coverage
 - [ai/docs/roadmap.md](ai/docs/roadmap.md): OCR, PDF, Google Calendar reminders
 - Skills: `.claude/skills/` (add-exam-type, add-importer, testing)
+- Design: the third-party [Impeccable](https://impeccable.style) skill (`.claude/skills/impeccable`, Apache-2.0). Use `/impeccable critique`, `audit`, `polish` etc. for UI work so pages don't fall back on generic AI defaults. Update with `npx impeccable update`; don't edit its files. Its hooks live in each developer's `.claude/settings.local.json` (git-ignored).
