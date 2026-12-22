@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countOutOfRange, flagFor, isOutOfRange, percentBeyondRange } from '@/features/exams/lib/flags'
+import { countOutOfRange, flagFor, isOutOfRange, outOfRangeFirst, percentBeyondRange } from '@/features/exams/lib/flags'
 import { formatRange, hasRange, meterBounds } from '@/features/exams/lib/range'
 
 describe('flagFor', () => {
@@ -33,12 +33,28 @@ describe('isOutOfRange / countOutOfRange', () => {
 	})
 })
 
+describe('outOfRangeFirst', () => {
+	it('moves values outside the range to the top and keeps the order otherwise', () => {
+		const sorted = outOfRangeFirst([
+			{ value: 5, refLow: 1, refHigh: 10 },
+			{ value: 20, refLow: 1, refHigh: 10 },
+			{ value: 6, refLow: 1, refHigh: 10 },
+			{ value: 0, refLow: 1, refHigh: 10 },
+		])
+		expect(sorted.map(({ value }) => value)).toEqual([20, 0, 5, 6])
+	})
+})
+
 describe('formatRange', () => {
 	it('formats every kind of range', () => {
-		expect(formatRange({ refLow: 3.5, refHigh: 5 })).toBe('3.5 – 5')
-		expect(formatRange({ refLow: null, refHigh: 5 })).toBe('≤ 5')
-		expect(formatRange({ refLow: 30, refHigh: null })).toBe('≥ 30')
-		expect(formatRange({ refLow: null, refHigh: null })).toBe('—')
+		expect(formatRange({ refLow: 3.5, refHigh: 5 }, 'en')).toBe('3.5 – 5')
+		expect(formatRange({ refLow: null, refHigh: 5 }, 'en')).toBe('≤ 5')
+		expect(formatRange({ refLow: 30, refHigh: null }, 'en')).toBe('≥ 30')
+		expect(formatRange({ refLow: null, refHigh: null }, 'en')).toBe('—')
+	})
+
+	it('uses a decimal comma in Polish', () => {
+		expect(formatRange({ refLow: 3.5, refHigh: 5 }, 'pl')).toBe('3,5 – 5')
 	})
 })
 

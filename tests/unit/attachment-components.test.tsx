@@ -40,9 +40,9 @@ describe('<AttachmentGallery />', () => {
 		fetchAttachments.mockResolvedValue([photo])
 		await renderWithProviders(<AttachmentGallery examinationId={examinationId} />)
 
-		const image = await screen.findByRole('img', { name: 'wyniki.png' })
-		expect(image).toHaveAttribute('src', `/api/attachments/${photo.id}`)
-		expect(screen.getByRole('link', { name: 'Open wyniki.png' })).toHaveAttribute('target', '_blank')
+		const open = await screen.findByRole('link', { name: 'Open wyniki.png (opens in a new tab)' })
+		expect(open).toHaveAttribute('target', '_blank')
+		expect(open.querySelector('img')).toHaveAttribute('src', `/api/attachments/${photo.id}`)
 		expect(screen.getByRole('link', { name: /Download/ })).toHaveAttribute(
 			'href',
 			`/api/attachments/${photo.id}?download=1`,
@@ -103,7 +103,7 @@ describe('<AttachmentGallery />', () => {
 		removeAttachment.mockRejectedValueOnce(new Error('down'))
 		await renderWithProviders(<AttachmentGallery examinationId={examinationId} isEditable />)
 
-		const item = within((await screen.findByRole('img', { name: 'wyniki.png' })).closest('figure')!)
+		const item = within((await screen.findByRole('link', { name: /Open wyniki.png/ })).closest('figure')!)
 		fireEvent.click(item.getByRole('button', { name: /Delete/ }))
 		expect(removeAttachment).not.toHaveBeenCalled()
 

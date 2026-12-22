@@ -2,7 +2,7 @@ import { fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { examinationId, examinationWith, glucoseExamType } from '@tests/setup/fixtures'
 import { renderWithProviders } from '@tests/setup/render'
-import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
+import { DeleteExaminationPanel } from '@/features/exams/components/delete-examination-panel'
 import { ExamCategorySection } from '@/features/exams/components/exam-category-section'
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
@@ -53,9 +53,11 @@ describe('<ExamCategorySection />', () => {
 })
 
 describe('<ExaminationFacts />', () => {
-	it('shows a dash when the lab is unknown', async () => {
+	it('leaves out an unknown lab and keeps the other facts on one line', async () => {
 		await renderWithProviders(<ExaminationFacts examination={examinationWith(80, { lab: null, source: 'TEXT' })} />)
-		expect(screen.getByText('—')).toBeInTheDocument()
+		const facts = screen.getByLabelText('About this examination')
+		expect(facts).toHaveTextContent('Biochemistry')
+		expect(within(facts).queryByText('Laboratory')).not.toBeInTheDocument()
 	})
 })
 
@@ -179,29 +181,33 @@ describe('<ExaminationForm /> editing', () => {
 	})
 })
 
-describe('<DeleteExaminationButton />', () => {
-	it('deletes after confirmation and tells the page', async () => {
-		vi.spyOn(window, 'confirm').mockReturnValue(true)
+describe('<DeleteExaminationPanel />', () => {
+	it('asks inline before deleting and tells the page', async () => {
 		removeExamination.mockResolvedValueOnce({})
 		const onDeleted = vi.fn()
-		await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} onDeleted={onDeleted} />)
-		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
+		await renderWithProviders(<DeleteExaminationPanel examinationId={examinationId} onDeleted={onDeleted} />)
+		fireEvent.click(screen.getByRole('button', { name: 'Delete examination…' }))
+		expect(screen.getByRole('button', { name: 'Keep it' })).toHaveFocus()
+		fireEvent.click(screen.getByRole('button', { name: 'Yes, delete it' }))
 		await vi.waitFor(() => expect(onDeleted).toHaveBeenCalledOnce())
 		expect(removeExamination).toHaveBeenCalledWith({ data: examinationId })
 	})
 
-	it('stays put when the user cancels, and explains a failure', async () => {
-		const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+	it('keeps the examination on Keep it, and explains a failure', async () => {
 		removeExamination.mockRejectedValueOnce(new Error('down'))
 		const onDeleted = vi.fn()
-		await renderWithProviders(<DeleteExaminationButton examinationId={examinationId} onDeleted={onDeleted} />)
+		await renderWithProviders(<DeleteExaminationPanel examinationId={examinationId} onDeleted={onDeleted} />)
 
-		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
+		fireEvent.click(screen.getByRole('button', { name: 'Delete examination…' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Keep it' }))
 		expect(removeExamination).not.toHaveBeenCalled()
+		expect(screen.queryByRole('button', { name: 'Yes, delete it' })).not.toBeInTheDocument()
 
-		confirm.mockReturnValue(true)
-		fireEvent.click(screen.getByRole('button', { name: /Delete/ }))
-		expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete the examination.')
+		fireEvent.click(screen.getByRole('button', { name: 'Delete examination…' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Yes, delete it' }))
+		expect(await screen.findByRole('alert')).toHaveTextContent(
+			'Could not delete the examination. Check your connection and try again.',
+		)
 		expect(onDeleted).not.toHaveBeenCalled()
 	})
 })

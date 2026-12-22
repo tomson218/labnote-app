@@ -31,6 +31,11 @@ export function countOutOfRange(results: RangeInput[]) {
 	return results.filter(isOutOfRange).length
 }
 
+/** Values out of range first, each group in its original (catalogue) order. */
+export function outOfRangeFirst<Result extends RangeInput>(results: Result[]) {
+	return [...results.filter(isOutOfRange), ...results.filter((result) => !isOutOfRange(result))]
+}
+
 /**
  * How far a value lies outside its reference range, in % of the limit it crossed:
  * 120 with a norm of ≤ 100 is 20% above, 45 with a norm of ≥ 50 is 10% below.

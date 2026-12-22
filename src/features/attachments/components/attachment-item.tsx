@@ -20,7 +20,7 @@ export function AttachmentItem({ attachment, isEditable }: AttachmentItemProps) 
 					rel="noreferrer"
 					aria-label={text.attachments.open(fileName)}
 				>
-					<img className="attachment-thumb" src={attachmentUrl(id)} alt={fileName} loading="lazy" />
+					<img className="attachment-thumb" src={attachmentUrl(id)} alt="" loading="lazy" decoding="async" />
 				</a>
 				<figcaption className="attachment-caption">
 					<span className="truncate font-medium" title={fileName}>
@@ -30,11 +30,7 @@ export function AttachmentItem({ attachment, isEditable }: AttachmentItemProps) 
 						{formatFileSize(size, language)}
 					</data>
 					<span className="flex flex-wrap gap-1">
-						<a
-							className="nav-link inline-flex items-center gap-1"
-							href={attachmentDownloadUrl(id)}
-							download={fileName}
-						>
+						<a className="attachment-action" href={attachmentDownloadUrl(id)} download={fileName}>
 							<Download className="size-4" /> {text.attachments.download}
 						</a>
 						{isEditable && <DeleteAttachmentButton attachment={attachment} />}

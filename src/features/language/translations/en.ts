@@ -27,6 +27,8 @@ export const en = {
 		edit: 'Edit',
 		delete: 'Delete',
 		noValue: '—',
+		loading: 'Loading…',
+		retry: 'Try again',
 	},
 	overview: {
 		eyebrow: 'Your lab notebook',
@@ -55,6 +57,7 @@ export const en = {
 		listLabel: 'Examinations',
 		inRange: (count: number) => `${count} in range`,
 		outOfRange: (count: number) => `${count} out of range`,
+		deleted: 'Examination deleted.',
 	},
 	newResult: {
 		eyebrow: 'New entry',
@@ -72,13 +75,27 @@ export const en = {
 		dateTaken: 'Date taken',
 		laboratory: 'Laboratory',
 		source: 'Source',
-		deleteConfirm: 'Delete this examination? This cannot be undone.',
+		category: 'Category',
+		factsLabel: 'About this examination',
 		parameter: 'Parameter',
 		value: 'Value',
 		unit: 'Unit',
-		reference: 'Reference',
-		range: 'Range',
+		reference: 'Norm',
 		status: 'Status',
+		allWithinNorm: 'All values with a norm are within it.',
+		outsideNorm: (count: number, total: number) =>
+			`${count} of ${total} ${total === 1 ? 'value' : 'values'} ${count === 1 ? 'is' : 'are'} outside the norm:`,
+		rangesHint:
+			"Norms are general guides. If your lab's report prints a different range, enter it with Edit: the range on your report always wins.",
+		addToVisit: 'Add to a visit',
+		print: 'Print or save as PDF',
+		deleteTitle: 'Delete this examination',
+		deleteDescription: 'Removes its values and attached images. This cannot be undone.',
+		deleteStart: 'Delete examination…',
+		deleteQuestion: 'Delete this examination for good?',
+		deleteYes: 'Yes, delete it',
+		deleteKeep: 'Keep it',
+		deleting: 'Deleting…',
 	},
 	form: {
 		details: 'Examination details',
@@ -102,7 +119,7 @@ export const en = {
 	flags: {
 		low: 'Low',
 		high: 'High',
-		normal: 'In range',
+		normal: 'Within the norm',
 		unknown: 'No range',
 	},
 	sources: {
@@ -128,10 +145,11 @@ export const en = {
 		add: 'Add images',
 		hint: 'PNG, JPG, WebP, GIF, BMP or AVIF, up to 5 MB each, at most 10. Changes here are saved straight away.',
 		uploading: 'Uploading…',
-		open: (fileName: string) => `Open ${fileName}`,
+		open: (fileName: string) => `Open ${fileName} (opens in a new tab)`,
 		download: 'Download',
 		deleteConfirm: (fileName: string) => `Delete ${fileName}? This cannot be undone.`,
-		notKept: 'The examination was saved, but the photo could not be attached. You can add it on the edit page.',
+		notKept: 'The examination was saved, but the photo could not be attached.',
+		addOnEditPage: 'Add it on the edit page',
 	},
 	catalog: {
 		eyebrow: 'Catalogue',
@@ -242,7 +260,7 @@ export const en = {
 		footer: 'Generated with Labnote from results entered by the patient. Values and reference ranges come from the original lab reports.',
 	},
 	explanation: {
-		title: 'Explain with AI',
+		title: 'In plain words',
 		explain: 'Explain my results',
 		thinking: 'Reading your results…',
 		disclaimer:
@@ -283,7 +301,7 @@ export const en = {
 		invalidId: 'This link is not valid.',
 		invalidForm: 'Check the form and try again.',
 		saveFailed: 'Could not save the examination.',
-		deleteFailed: 'Could not delete the examination.',
+		deleteFailed: 'Could not delete the examination. Check your connection and try again.',
 		ocrFailed: 'Could not read text from this image. Try a sharper, straight photo or paste the text.',
 		unsupportedFile: 'This file type is not supported.',
 		nothingFound: 'No known parameters found. Each line should start with a parameter name.',
@@ -297,6 +315,6 @@ export const en = {
 		tooManyAttachments: 'An examination can have at most 10 attachments.',
 		attachmentUploadFailed: 'Could not attach the image.',
 		attachmentDeleteFailed: 'Could not delete the attachment.',
-		unexpected: 'Unexpected error.',
+		unexpected: 'Something unexpected went wrong. Try again.',
 	},
 }

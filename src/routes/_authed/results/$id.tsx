@@ -1,13 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ChartLine, Pencil } from 'lucide-react'
+import { CalendarPlus, ChartLine, Pencil, Printer } from 'lucide-react'
 import { z } from 'zod'
 import { PageHeader } from '@/shared/components/page-header'
 import { attachmentsQueryOptions } from '@/features/attachments/api/queries/attachments-query'
 import { AttachmentGallery } from '@/features/attachments/components/attachment-gallery'
 import { Button } from '@/shared/ui/button'
-import { DeleteExaminationButton } from '@/features/exams/components/delete-examination-button'
+import { DeleteExaminationPanel } from '@/features/exams/components/delete-examination-panel'
 import { ExaminationFacts } from '@/features/exams/components/examination-facts'
+import { ResultsSummary } from '@/features/exams/components/results-summary'
 import { ResultsTable } from '@/features/exams/components/results-table'
 import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
 import { ExplanationPanel } from '@/features/explanation/components/explanation-panel'
@@ -36,60 +37,79 @@ function ExaminationPage() {
 	const { data: examination } = useSuspenseQuery(examinationQueryOptions(examinationId))
 	const { id, examType, results, notes } = examination
 	const { text } = useTranslation()
-	const { examTypeName, categoryName } = useCatalogNames()
+	const { examTypeName } = useCatalogNames()
 	const { isEnabled: isExplanationEnabled } = Route.useLoaderData()
 	const { attachment } = Route.useSearch()
 	const isPhotoMissing = attachment === 'failed'
 	const navigate = Route.useNavigate()
 
 	async function handleExaminationDeleted() {
-		await navigate({ to: '/results' })
+		await navigate({ to: '/results', search: { deleted: true } })
 	}
 
 	return (
 		<article className="page">
-			<PageHeader
-				eyebrow={categoryName(examType.category)}
-				title={examTypeName(examType)}
-				actions={
-					<>
-						<Button asChild variant="secondary">
-							<Link to="/trends/$examTypeId" params={{ examTypeId: examType.id }}>
-								<ChartLine /> {text.trends.seeTrends}
-							</Link>
-						</Button>
-						<Button asChild variant="secondary">
-							<Link to="/results/$id/edit" params={{ id }}>
-								<Pencil /> {text.common.edit}
-							</Link>
-						</Button>
-						<DeleteExaminationButton examinationId={id} onDeleted={handleExaminationDeleted} />
-					</>
-				}
-			/>
-
-			<ExaminationFacts examination={examination} />
-
-			<section className="flex flex-col gap-4 surface-pad">
-				<h2 className="section-title">{text.examination.results}</h2>
-				<ResultsTable results={results} />
-			</section>
+			<div className="flex flex-col gap-3">
+				<PageHeader
+					title={examTypeName(examType)}
+					actions={
+						<div className="page-actions">
+							<Button asChild>
+								<Link to="/visits/new" search={{ examination: id }}>
+									<CalendarPlus /> {text.examination.addToVisit}
+								</Link>
+							</Button>
+							<Button asChild variant="secondary">
+								<Link to="/report" search={{ ids: [id] }}>
+									<Printer /> {text.examination.print}
+								</Link>
+							</Button>
+							<Button asChild variant="secondary">
+								<Link to="/trends/$examTypeId" params={{ examTypeId: examType.id }}>
+									<ChartLine /> {text.trends.seeTrends}
+								</Link>
+							</Button>
+							<Button asChild variant="secondary">
+								<Link to="/results/$id/edit" params={{ id }}>
+									<Pencil /> {text.common.edit}
+								</Link>
+							</Button>
+						</div>
+					}
+				/>
+				<ExaminationFacts examination={examination} />
+				{notes && (
+					<p className="examination-notes">
+						<strong>{text.examination.notes}:</strong> {notes}
+					</p>
+				)}
+			</div>
 
 			{isPhotoMissing && (
 				<p role="alert" className="field-error">
-					{text.attachments.notKept}
+					{text.attachments.notKept}{' '}
+					<Link className="underline underline-offset-4" to="/results/$id/edit" params={{ id }}>
+						{text.attachments.addOnEditPage}
+					</Link>
 				</p>
 			)}
+
+			<section className="results-section" aria-labelledby="results-title">
+				<header className="flex flex-col gap-2">
+					<h2 id="results-title" className="section-title">
+						{text.examination.results}
+					</h2>
+					<ResultsSummary results={results} />
+				</header>
+				<ResultsTable results={results} examTypeId={examType.id} labelledBy="results-title" />
+				<p className="field-hint">{text.examination.rangesHint}</p>
+			</section>
+
 			<AttachmentGallery examinationId={id} />
 
 			{isExplanationEnabled && <ExplanationPanel examinationId={id} />}
 
-			{notes && (
-				<section className="surface-pad">
-					<h2 className="section-title mb-2">{text.examination.notes}</h2>
-					<p className="whitespace-pre-line text-muted-foreground">{notes}</p>
-				</section>
-			)}
+			<DeleteExaminationPanel examinationId={id} onDeleted={handleExaminationDeleted} />
 		</article>
 	)
 }

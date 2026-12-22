@@ -2,14 +2,24 @@ import type { Translations } from '@/features/language/types/language-types'
 
 type PolishForms = { one: string; few: string; many: string }
 
-/** 1 badanie, 2–4 badania, 5+ badań (but 12–14 badań, 22 badania). */
-function polishPlural(count: number, { one, few, many }: PolishForms) {
+/** The form for a count: badanie (1), badania (2–4), badań (5+), but badań for 12–14 and badania for 22. */
+function polishForm(count: number, { one, few, many }: PolishForms) {
 	const lastDigit = count % 10
 	const lastTwoDigits = count % 100
 	const isTeen = lastTwoDigits >= 12 && lastTwoDigits <= 14
-	if (count === 1) return `${count} ${one}`
-	if (lastDigit >= 2 && lastDigit <= 4 && !isTeen) return `${count} ${few}`
-	return `${count} ${many}`
+	if (count === 1) return one
+	if (lastDigit >= 2 && lastDigit <= 4 && !isTeen) return few
+	return many
+}
+
+/** 1 badanie, 2–4 badania, 5+ badań (but 12–14 badań, 22 badania). */
+function polishPlural(count: number, forms: PolishForms) {
+	return `${count} ${polishForm(count, forms)}`
+}
+
+/** "jest" or "są" after a count: 1 jest, 2–4 są, 5+ jest. */
+function pluralVerb(count: number) {
+	return polishForm(count, { one: 'jest', few: 'są', many: 'jest' })
 }
 
 export const pl: Translations = {
@@ -40,6 +50,8 @@ export const pl: Translations = {
 		edit: 'Edytuj',
 		delete: 'Usuń',
 		noValue: '—',
+		loading: 'Wczytywanie…',
+		retry: 'Spróbuj ponownie',
 	},
 	overview: {
 		eyebrow: 'Twój notatnik badań',
@@ -68,6 +80,7 @@ export const pl: Translations = {
 		listLabel: 'Badania',
 		inRange: (count: number) => `${count} w normie`,
 		outOfRange: (count: number) => `${count} poza normą`,
+		deleted: 'Badanie usunięte.',
 	},
 	newResult: {
 		eyebrow: 'Nowy wpis',
@@ -85,13 +98,27 @@ export const pl: Translations = {
 		dateTaken: 'Data badania',
 		laboratory: 'Laboratorium',
 		source: 'Źródło',
-		deleteConfirm: 'Usunąć to badanie? Tej operacji nie można cofnąć.',
+		category: 'Kategoria',
+		factsLabel: 'O badaniu',
 		parameter: 'Parametr',
 		value: 'Wartość',
 		unit: 'Jednostka',
 		reference: 'Norma',
-		range: 'Zakres',
 		status: 'Status',
+		allWithinNorm: 'Wszystkie wyniki, które mają normę, mieszczą się w niej.',
+		outsideNorm: (count: number, total: number) =>
+			`${count} z ${total} ${total === 1 ? 'wyniku' : 'wyników'} ${pluralVerb(count)} poza normą:`,
+		rangesHint:
+			'Normy są orientacyjne. Jeśli na wyniku z laboratorium wydrukowano inny zakres, wpisz go przez Edytuj: zakres z Twojego wyniku jest zawsze ważniejszy.',
+		addToVisit: 'Dodaj do wizyty',
+		print: 'Drukuj lub zapisz PDF',
+		deleteTitle: 'Usuń to badanie',
+		deleteDescription: 'Usuwa jego wartości i dołączone zdjęcia. Tej operacji nie można cofnąć.',
+		deleteStart: 'Usuń badanie…',
+		deleteQuestion: 'Na pewno usunąć to badanie?',
+		deleteYes: 'Tak, usuń',
+		deleteKeep: 'Zostaw',
+		deleting: 'Usuwanie…',
 	},
 	form: {
 		details: 'Szczegóły badania',
@@ -141,10 +168,11 @@ export const pl: Translations = {
 		add: 'Dodaj obrazy',
 		hint: 'PNG, JPG, WebP, GIF, BMP lub AVIF, do 5 MB każdy, najwyżej 10. Zmiany tutaj zapisują się od razu.',
 		uploading: 'Wysyłanie…',
-		open: (fileName: string) => `Otwórz ${fileName}`,
+		open: (fileName: string) => `Otwórz ${fileName} (w nowej karcie)`,
 		download: 'Pobierz',
 		deleteConfirm: (fileName: string) => `Usunąć ${fileName}? Tej operacji nie można cofnąć.`,
-		notKept: 'Badanie zapisano, ale nie udało się dołączyć zdjęcia. Możesz je dodać na stronie edycji.',
+		notKept: 'Badanie zapisano, ale nie udało się dołączyć zdjęcia.',
+		addOnEditPage: 'Dodaj je na stronie edycji',
 	},
 	catalog: {
 		eyebrow: 'Katalog',
@@ -257,7 +285,7 @@ export const pl: Translations = {
 		footer: 'Wygenerowano w Labnote z wyników wpisanych przez pacjenta. Wartości i normy pochodzą z oryginalnych wyników laboratorium.',
 	},
 	explanation: {
-		title: 'Wyjaśnienie AI',
+		title: 'Prostymi słowami',
 		explain: 'Wyjaśnij moje wyniki',
 		thinking: 'Czytam Twoje wyniki…',
 		disclaimer:
@@ -298,7 +326,7 @@ export const pl: Translations = {
 		invalidId: 'Ten link jest nieprawidłowy.',
 		invalidForm: 'Sprawdź formularz i spróbuj ponownie.',
 		saveFailed: 'Nie udało się zapisać badania.',
-		deleteFailed: 'Nie udało się usunąć badania.',
+		deleteFailed: 'Nie udało się usunąć badania. Sprawdź połączenie i spróbuj ponownie.',
 		ocrFailed: 'Nie udało się odczytać tekstu ze zdjęcia. Spróbuj ostrzejszego, prostego zdjęcia albo wklej tekst.',
 		unsupportedFile: 'Ten typ pliku nie jest obsługiwany.',
 		nothingFound: 'Nie znaleziono znanych parametrów. Każda linia powinna zaczynać się od nazwy parametru.',
@@ -312,6 +340,6 @@ export const pl: Translations = {
 		tooManyAttachments: 'Badanie może mieć najwyżej 10 załączników.',
 		attachmentUploadFailed: 'Nie udało się dołączyć obrazu.',
 		attachmentDeleteFailed: 'Nie udało się usunąć załącznika.',
-		unexpected: 'Nieoczekiwany błąd.',
+		unexpected: 'Wystąpił nieoczekiwany błąd. Spróbuj ponownie.',
 	},
 }

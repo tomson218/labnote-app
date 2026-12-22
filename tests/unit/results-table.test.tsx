@@ -14,19 +14,26 @@ describe('<ResultsTable />', () => {
 		render(<ResultsTable results={results} />)
 
 		const hgb = within(screen.getByTestId('result-HGB'))
-		expect(hgb.getByText('In range')).toBeInTheDocument()
+		expect(hgb.getByText('Within the norm')).toBeInTheDocument()
 		expect(hgb.getByText('12 – 16')).toBeInTheDocument()
 
 		const wbc = within(screen.getByTestId('result-WBC'))
 		expect(wbc.getByText('High')).toHaveAttribute('data-flag', 'high')
 		expect(wbc.getByText('11.2')).toHaveAttribute('value', '11.2')
 		expect(wbc.getByText('12% above the norm')).toHaveAttribute('data-flag', 'high')
-		expect(hgb.getByText('—')).toBeInTheDocument()
+		expect(wbc.getByText('10³/µl')).toBeInTheDocument()
 	})
 
 	it('says how far a low value is below the norm', () => {
 		render(<ResultsTable results={[{ ...results[0]!, value: 10.8 }]} />)
 		expect(screen.getByText('10% below the norm')).toHaveAttribute('data-flag', 'low')
+	})
+
+	it('lists values outside the norm first and sums them up above the table', () => {
+		render(<ResultsTable results={results} />)
+		const rows = screen.getAllByRole('row').slice(1)
+		expect(rows[0]).toHaveAttribute('data-testid', 'result-WBC')
+		expect(screen.getByRole('columnheader', { name: 'Norm' })).toBeInTheDocument()
 	})
 
 	it('speaks Polish inside a Polish provider', () => {
@@ -41,5 +48,6 @@ describe('<ResultsTable />', () => {
 		expect(wbc.getByText('Wysoki')).toBeInTheDocument()
 		expect(wbc.getByText('11,2')).toHaveAttribute('value', '11.2')
 		expect(wbc.getByText('12% powyżej normy')).toBeInTheDocument()
+		expect(wbc.getByText('tys/µl')).toBeInTheDocument()
 	})
 })

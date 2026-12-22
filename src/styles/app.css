@@ -167,7 +167,7 @@
 	}
 
 	.trend-card {
-		@apply flex flex-col gap-5 surface-pad;
+		@apply flex scroll-mt-6 flex-col gap-5 surface-pad;
 	}
 	.trend-figures {
 		@apply flex flex-wrap gap-x-10 gap-y-3;
@@ -308,9 +308,161 @@
 	.empty-state {
 		@apply flex flex-col items-center gap-3 surface-pad py-14 text-center;
 	}
+
+	/* Result page: one quiet facts line, the results first, deleting out of the way at the end. */
+	.page-actions {
+		@apply flex flex-wrap items-center gap-3;
+	}
+	.facts-line {
+		@apply flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground;
+	}
+	.facts-line > div {
+		@apply flex items-center gap-2;
+	}
+	.facts-line > div + div::before {
+		content: '·';
+		@apply text-muted-foreground/60;
+	}
+	.examination-notes {
+		@apply max-w-prose text-sm whitespace-pre-line text-muted-foreground;
+	}
+	.examination-notes strong {
+		@apply font-medium text-foreground;
+	}
+	.results-section {
+		@apply flex flex-col gap-4 surface-pad;
+	}
+	.results-summary {
+		@apply max-w-prose text-muted-foreground;
+	}
+	.results-summary[data-outside='true'] {
+		@apply text-foreground;
+	}
+	.danger-zone {
+		@apply flex flex-col gap-3 rounded-xl border border-destructive/30 p-6;
+	}
+	.danger-zone-title {
+		@apply font-sans text-base font-medium tracking-normal;
+	}
+	.danger-confirm {
+		@apply flex flex-col gap-3;
+	}
+	.notice {
+		@apply rounded-lg border border-flag-normal/30 bg-flag-normal/10 px-4 py-3 text-sm;
+	}
+	.attachment-action {
+		@apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground max-sm:py-2.5;
+	}
+	.route-pending {
+		@apply flex justify-center py-16;
+	}
+	.route-pending-bar {
+		@apply h-1 w-40 overflow-hidden rounded-full bg-muted;
+		background-image: linear-gradient(90deg, transparent, var(--primary), transparent);
+		background-repeat: no-repeat;
+		background-size: 50% 100%;
+		animation: pending-slide 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
 }
 
-/* Native <meter> colours (vendor pseudo-elements cannot live inside @apply). */
+@keyframes pending-slide {
+	from {
+		background-position: -50% 0;
+	}
+	to {
+		background-position: 150% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-pending-bar {
+		animation: none;
+		background-position: 50% 0;
+	}
+}
+
+/* Touch-sized page actions on phones (WCAG target size, PRODUCT.md "phone first"). */
+@media (max-width: 39.99rem) {
+	.page-actions [data-slot='button'] {
+		height: 2.75rem;
+	}
+}
+
+/*
+ * Results table on the result page. Outside the layers so it can override the table's own utilities.
+ * Columns: parameter · value · status · norm. Below sm each row becomes two lines:
+ * name and value, then status and norm, so the flag is never off-screen.
+ */
+.results-table {
+	@apply text-base;
+}
+.results-table td {
+	@apply py-3;
+}
+.results-table tr[data-flag='high'] {
+	background: color-mix(in oklab, var(--flag-high) 7%, transparent);
+}
+.results-table tr[data-flag='low'] {
+	background: color-mix(in oklab, var(--flag-low) 7%, transparent);
+}
+.result-name {
+	@apply whitespace-normal;
+}
+.result-link {
+	@apply font-medium text-foreground underline-offset-4 hover:underline;
+}
+.result-description {
+	@apply mt-0.5 block max-w-[38ch] text-sm text-muted-foreground;
+}
+.result-value {
+	@apply text-right font-medium tabular-nums;
+}
+.result-unit {
+	@apply text-sm font-normal text-muted-foreground;
+}
+.result-status {
+	@apply flex flex-wrap items-center gap-x-2 gap-y-1;
+}
+.result-norm {
+	@apply text-right text-sm text-muted-foreground tabular-nums;
+}
+.result-norm .range-meter {
+	@apply ml-2 align-middle;
+}
+@media (max-width: 39.99rem) {
+	.results-table,
+	.results-table tbody {
+		display: block;
+	}
+	.results-table thead {
+		@apply sr-only;
+	}
+	.results-table tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.375rem 1rem;
+		@apply rounded-lg px-2 py-3.5;
+	}
+	.results-table td {
+		padding: 0;
+	}
+	.result-name {
+		grid-area: 1 / 1;
+	}
+	.result-value {
+		grid-area: 1 / 2;
+	}
+	/* Status and norm get full-width rows of their own, so the wide norm cell never squeezes the parameter name. */
+	.result-status-cell {
+		grid-area: 2 / 1 / 3 / 3;
+	}
+	.result-norm {
+		grid-area: 3 / 1 / 4 / 3;
+		justify-self: start;
+	}
+}
+
+/* Native <meter> colours by flag (vendor pseudo-elements cannot live inside @apply). Low is blue, high is red. */
 .range-meter::-webkit-meter-bar {
 	background: var(--muted);
 	border: 0;
@@ -329,6 +481,14 @@
 .range-meter:-moz-meter-sub-optimum::-moz-meter-bar,
 .range-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
 	background: var(--flag-high);
+}
+.range-meter[data-flag='low']::-webkit-meter-suboptimum-value,
+.range-meter[data-flag='low']::-webkit-meter-even-less-good-value {
+	background: var(--flag-low);
+}
+.range-meter[data-flag='low']:-moz-meter-sub-optimum::-moz-meter-bar,
+.range-meter[data-flag='low']:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+	background: var(--flag-low);
 }
 
 /* Paper: black on white, only the report sheet. Browsers turn this into a PDF with "Save as PDF". */
@@ -353,6 +513,8 @@
 	}
 	.app-header,
 	.app-footer,
+	.page-actions,
+	.danger-zone,
 	.no-print {
 		display: none !important;
 	}
