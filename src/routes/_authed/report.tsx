@@ -2,6 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { EmptyState } from '@/shared/components/empty-state'
 import { PageHeader } from '@/shared/components/page-header'
+import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { PrintButton } from '@/features/report/components/print-button'
@@ -17,6 +18,7 @@ export const Route = createFileRoute('/_authed/report')({
 		Promise.all([
 			context.queryClient.query(examinationsQueryOptions()),
 			context.queryClient.query(visitsQueryOptions()),
+			context.queryClient.query(examTypesQueryOptions()),
 		]),
 	component: ReportPage,
 })

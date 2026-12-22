@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { Examination, ExamSource, ExamType, ResultValue } from '@prisma/client'
 import { useNavigate } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
 import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { FormError } from '@/shared/components/form-error'
 import { SubmitButton } from '@/shared/components/submit-button'
@@ -33,9 +34,11 @@ type ExaminationFormProps = {
 	 * whatever comes next (navigation included) and must handle its own errors: the examination is saved.
 	 */
 	onSaved?: (examinationId: Examination['id']) => Promise<void>
+	/** A way out next to Save, e.g. back to the result on the edit page. */
+	cancelAction?: ReactNode
 }
 
-type StartingValuesInput = Required<Omit<ExaminationFormProps, 'examination' | 'onSaved'>> &
+type StartingValuesInput = Required<Omit<ExaminationFormProps, 'examination' | 'onSaved' | 'cancelAction'>> &
 	Pick<ExaminationFormProps, 'examination'>
 
 /** The saved examination when editing, otherwise a new one with whatever we already know. */
@@ -51,6 +54,7 @@ export function ExaminationForm({
 	knownResults = [],
 	examination,
 	onSaved,
+	cancelAction,
 }: ExaminationFormProps) {
 	const navigate = useNavigate()
 	const { text } = useTranslation()
@@ -122,6 +126,7 @@ export function ExaminationForm({
 					<FormError code={errors.root?.message} />
 
 					<footer className="actions justify-end">
+						{cancelAction}
 						<SubmitButton isSubmitting={isSubmitting} label={text.form.save} busyLabel={text.form.saving} />
 					</footer>
 				</InteractiveFieldset>

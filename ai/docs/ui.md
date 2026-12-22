@@ -9,7 +9,7 @@ Glossy black background with a soft sheen (blue-black plus a rose glow), ivory t
 1. **Tokens** (`:root`): colours, radius, flag colours (`--flag-low|high|normal`) and `--sheen`. Change the theme here.
 2. **`@theme inline`**: maps tokens to Tailwind (`bg-primary`, `text-flag-high`, `font-display`, ...).
 3. **`@utility surface` / `surface-pad`**: glass card surfaces. They are utilities so other classes can `@apply` them.
-4. **`@layer components`**: reusable classes (`page`, `page-header`, `page-title`, `eyebrow`, `lede`, `hero`, `stat`, `card-grid`, `form-grid`, `field`, `actions`, `empty-state`, `nav-link`, `num`, `range-meter`).
+4. **`@layer components`**: reusable classes (`page`, `page-header`, `page-title`, `eyebrow`, `lede`, `hero`, `stat`, `card-grid`, `form-grid`, `field`, `actions`, `empty-state`, `nav-link`, `num`, `range-meter`, `page-actions`, `facts-line`, `results-section`, `results-summary`, `danger-zone`, `notice`, `route-pending`). The results table's look (row tint by flag, the stacked phone layout) is unlayered CSS keyed on `.results-table` and `data-flag`, because it must beat the shadcn table utilities.
 
 Rule: if a utility string would appear in more than one place, make it a class here.
 

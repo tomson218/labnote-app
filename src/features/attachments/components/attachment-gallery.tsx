@@ -20,7 +20,11 @@ export function AttachmentGallery({ examinationId, isEditable = false }: Attachm
 	if (isHidden) return null
 
 	return (
-		<section className="flex flex-col gap-4 surface-pad" aria-labelledby="attachments-title">
+		<section
+			id="attachment-gallery"
+			className="flex scroll-mt-6 flex-col gap-4 surface-pad"
+			aria-labelledby="attachments-title"
+		>
 			<h2 id="attachments-title" className="section-title">
 				{text.attachments.title}
 			</h2>

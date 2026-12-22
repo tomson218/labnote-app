@@ -35,7 +35,7 @@
 
 	/* Result flags */
 	--flag-low: oklch(0.75 0.11 235);
-	--flag-high: oklch(0.72 0.17 20);
+	--flag-high: oklch(0.74 0.16 38);
 	--flag-normal: oklch(0.8 0.1 160);
 	--flag-unknown: var(--muted-foreground);
 
@@ -167,7 +167,7 @@
 	}
 
 	.trend-card {
-		@apply flex flex-col gap-5 surface-pad;
+		@apply flex scroll-mt-6 flex-col gap-5 surface-pad;
 	}
 	.trend-figures {
 		@apply flex flex-wrap gap-x-10 gap-y-3;
@@ -298,9 +298,6 @@
 		@apply text-right tabular-nums;
 	}
 
-	.range-meter {
-		@apply h-1.5 w-24 appearance-none overflow-hidden rounded-full border-0 bg-muted;
-	}
 	.auth-card {
 		@apply mx-auto mt-10 flex w-full max-w-md flex-col gap-6 surface-pad sm:p-10;
 	}
@@ -308,27 +305,289 @@
 	.empty-state {
 		@apply flex flex-col items-center gap-3 surface-pad py-14 text-center;
 	}
+
+	/* Result page: one quiet facts line, the results first, deleting out of the way at the end. */
+	.page-actions {
+		@apply flex flex-wrap items-center gap-3;
+	}
+	.facts-line {
+		@apply flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground;
+	}
+	/* No wrap inside an item, so a separator never starts a line on its own. */
+	.facts-line > div {
+		@apply flex items-center gap-2 whitespace-nowrap;
+	}
+	.facts-primary {
+		@apply text-base font-medium text-foreground;
+	}
+	.facts-line > div + div::before {
+		content: '·';
+		@apply text-muted-foreground/60;
+	}
+	.examination-notes {
+		@apply max-w-prose text-sm whitespace-pre-line text-muted-foreground;
+	}
+	.examination-notes strong {
+		@apply font-medium text-foreground;
+	}
+	.results-section {
+		@apply flex flex-col gap-4 surface-pad;
+	}
+	.results-summary {
+		@apply max-w-prose text-muted-foreground;
+	}
+	.results-summary[data-outside='true'] {
+		@apply text-foreground;
+	}
+	.danger-zone {
+		@apply flex flex-col gap-3 border-t border-border pt-6;
+	}
+	.danger-zone-title {
+		@apply font-sans text-base font-medium tracking-normal;
+	}
+	.danger-confirm {
+		@apply flex flex-col gap-3;
+	}
+	.notice {
+		@apply rounded-lg border border-flag-normal/30 bg-flag-normal/10 px-4 py-3 text-sm;
+	}
+	/* Saved, but something needs the user: neutral, not an error. */
+	.notice[data-tone='warning'] {
+		@apply border-border bg-muted/40 text-foreground;
+	}
+	.back-link {
+		@apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start rounded-full text-sm text-muted-foreground transition-colors hover:text-foreground;
+	}
+	.examination-neighbours {
+		@apply flex flex-wrap gap-x-5;
+	}
+	.neighbour-link,
+	.facts-link {
+		@apply inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline;
+	}
+	.results-hint {
+		@apply flex max-w-prose flex-col gap-1 text-sm text-muted-foreground;
+	}
+	.results-next {
+		@apply max-w-prose text-sm text-muted-foreground;
+	}
+	.results-next a {
+		@apply text-foreground underline underline-offset-4;
+	}
+	/* Phones show only the check for a normal value, so the check is explained once. */
+	.results-legend {
+		@apply flex items-center gap-1.5 text-sm text-muted-foreground sm:hidden;
+	}
+	.page-actions-secondary {
+		@apply flex flex-wrap items-center gap-3 max-sm:hidden;
+	}
+	.more-actions {
+		@apply relative sm:hidden;
+	}
+	.more-actions-toggle {
+		@apply inline-flex h-11 cursor-pointer list-none items-center gap-2 rounded-md bg-secondary px-4 text-sm font-medium text-secondary-foreground;
+	}
+	.more-actions-toggle::-webkit-details-marker {
+		display: none;
+	}
+	.more-actions-menu {
+		@apply mt-2 flex flex-col items-stretch gap-2;
+	}
+	.skeleton {
+		@apply animate-pulse rounded-lg bg-muted motion-reduce:animate-none;
+	}
+	.results-hint a {
+		@apply text-foreground underline underline-offset-4;
+	}
+	/* aria-disabled keeps a busy button focusable; it still has to look busy. */
+	[data-slot='button'][aria-disabled='true'] {
+		@apply cursor-progress opacity-60;
+	}
+	.attachment-action {
+		@apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground max-sm:py-2.5;
+	}
+	.route-pending {
+		@apply flex justify-center py-16;
+	}
+	.route-pending-bar {
+		@apply h-1 w-40 overflow-hidden rounded-full bg-muted;
+		background-image: linear-gradient(90deg, transparent, var(--primary), transparent);
+		background-repeat: no-repeat;
+		background-size: 50% 100%;
+		animation: pending-slide 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
 }
 
-/* Native <meter> colours (vendor pseudo-elements cannot live inside @apply). */
-.range-meter::-webkit-meter-bar {
-	background: var(--muted);
-	border: 0;
-	height: 0.375rem;
+@keyframes pending-slide {
+	from {
+		background-position: -50% 0;
+	}
+	to {
+		background-position: 150% 0;
+	}
 }
-.range-meter::-webkit-meter-optimum-value {
-	background: var(--flag-normal);
+
+@media (prefers-reduced-motion: reduce) {
+	.route-pending-bar {
+		animation: none;
+		background-position: 50% 0;
+	}
 }
-.range-meter::-webkit-meter-suboptimum-value,
-.range-meter::-webkit-meter-even-less-good-value {
+
+/* Touch-sized page actions on phones (WCAG target size, PRODUCT.md "phone first"). */
+@media (max-width: 39.99rem) {
+	.page-actions [data-slot='button'] {
+		height: 2.75rem;
+	}
+}
+
+/*
+ * Results table on the result page. Outside the layers so it can override the table's own utilities.
+ * Columns: parameter · value · status · norm. Below sm each row stacks: name and value, then the status,
+ * then the norm (a normal value's check shares a line with its norm), so the flag is never off-screen.
+ */
+.results-table {
+	@apply text-base;
+}
+.results-table td {
+	@apply py-3;
+}
+.results-table tr[data-flag='high'] {
+	background: color-mix(in oklab, var(--flag-high) 7%, transparent);
+}
+.results-table tr[data-flag='low'] {
+	background: color-mix(in oklab, var(--flag-low) 7%, transparent);
+}
+.result-name {
+	@apply whitespace-normal;
+}
+.result-label {
+	@apply font-medium text-foreground;
+}
+/* A resting hairline underline: touch has no hover, and this is the way to the parameter's trend. */
+.result-link {
+	@apply font-medium text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground;
+}
+.result-description {
+	@apply mt-0.5 block max-w-[60ch] text-sm text-muted-foreground;
+	text-wrap: pretty;
+}
+.result-previous {
+	@apply mt-0.5 flex items-center justify-end gap-1 text-xs font-normal text-muted-foreground;
+}
+.result-value {
+	@apply text-right font-medium tabular-nums;
+}
+/* A fixed-width unit keeps the digits on one right edge whatever the unit (%, fl, 10³/µl). */
+.result-unit {
+	@apply inline-block min-w-[3.75rem] text-left text-sm font-normal text-muted-foreground;
+}
+.result-link-icon {
+	@apply ml-1 inline size-3.5 align-baseline text-muted-foreground;
+}
+.norm-source {
+	@apply mr-2 text-xs text-muted-foreground italic;
+}
+.result-status {
+	@apply flex flex-wrap items-center gap-x-2 gap-y-1;
+}
+.result-norm {
+	@apply text-right text-sm text-muted-foreground tabular-nums;
+}
+/* Value, status and norm shrink to their content; the parameter column takes the rest. */
+@media (min-width: 40rem) {
+	.result-value,
+	.result-status-cell,
+	.result-norm {
+		width: 1%;
+		@apply whitespace-nowrap;
+	}
+	.result-status-cell {
+		@apply pr-6 pl-4;
+	}
+	.result-status {
+		@apply flex-nowrap;
+	}
+}
+/* On phones the date gets its own line, so no separator is left at the start of a line. */
+@media (max-width: 39.99rem) {
+	.facts-primary {
+		flex-basis: 100%;
+	}
+	.facts-line > .facts-primary + div::before {
+		display: none;
+	}
+}
+/* The norm as a band on a small scale, the value as a tick in its flag's colour. */
+.range-scale {
+	@apply relative ml-2 inline-block h-1.5 w-24 rounded-full bg-muted align-middle;
+}
+.range-band {
+	@apply absolute inset-y-0 rounded-full;
+	left: var(--band-start);
+	right: calc(100% - var(--band-end));
+	background: color-mix(in oklab, var(--flag-normal) 45%, transparent);
+}
+.range-tick {
+	@apply absolute -inset-y-1 w-1 rounded-full bg-foreground;
+	left: clamp(0%, calc(var(--value) - 0.125rem), calc(100% - 0.25rem));
+}
+.range-scale[data-flag='high'] .range-tick {
 	background: var(--flag-high);
 }
-.range-meter::-moz-meter-bar {
-	background: var(--flag-normal);
+.range-scale[data-flag='low'] .range-tick {
+	background: var(--flag-low);
 }
-.range-meter:-moz-meter-sub-optimum::-moz-meter-bar,
-.range-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-	background: var(--flag-high);
+@media (max-width: 39.99rem) {
+	.results-table,
+	.results-table tbody {
+		display: block;
+	}
+	.results-table thead {
+		@apply sr-only;
+	}
+	.results-table tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.375rem 1rem;
+		@apply rounded-lg px-2 py-3.5;
+	}
+	.results-table td {
+		padding: 0;
+	}
+	.result-name {
+		grid-area: 1 / 1;
+	}
+	.result-value {
+		grid-area: 1 / 2;
+	}
+	/* Status and norm get full-width rows of their own, so the wide norm cell never squeezes the parameter name. */
+	.result-status-cell {
+		grid-area: 2 / 1 / 3 / 3;
+	}
+	.result-norm {
+		grid-area: 3 / 1 / 4 / 3;
+		justify-self: start;
+	}
+	/* A normal value's status is only a check: it shares the second row with the norm. */
+	.results-table tr[data-flag='normal'] .result-status-cell {
+		grid-area: 2 / 1 / 3 / 3;
+		justify-self: start;
+	}
+	.results-table tr[data-flag='normal'] .result-norm {
+		grid-area: 2 / 1 / 3 / 3;
+		justify-self: end;
+	}
+	.result-previous {
+		@apply justify-end;
+	}
+	/* A 44px touch target for the name link without changing the row's layout. */
+	.result-link {
+		@apply -my-2 inline-block py-2;
+	}
+	.result-unit {
+		@apply min-w-0;
+	}
 }
 
 /* Paper: black on white, only the report sheet. Browsers turn this into a PDF with "Save as PDF". */
@@ -353,6 +612,8 @@
 	}
 	.app-header,
 	.app-footer,
+	.page-actions,
+	.danger-zone,
 	.no-print {
 		display: none !important;
 	}
@@ -360,7 +621,14 @@
 		@apply border-0 p-0 shadow-none;
 		background: none;
 	}
-	.range-meter {
+	.range-scale,
+	.back-link,
+	.examination-neighbours,
+	.facts-link,
+	.results-next,
+	.results-legend,
+	.attachment-action,
+	.result-link-icon {
 		display: none;
 	}
 }

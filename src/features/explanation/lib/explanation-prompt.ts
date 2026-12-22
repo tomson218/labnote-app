@@ -24,7 +24,7 @@ type ExplanationRequest = {
 
 function describeResult(result: ResultValue) {
 	const { name, value, unit } = result
-	return `- ${name}: ${value} ${unit} (reference ${formatRange(result)}, ${flagFor(result)})`
+	return `- ${name}: ${value} ${unit} (reference ${formatRange(result, 'en')}, ${flagFor(result)})`
 }
 
 /** The user message: the results as a list plus the language to answer in. */

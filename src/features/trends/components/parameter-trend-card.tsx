@@ -17,7 +17,7 @@ export function ParameterTrendCard({ trend }: ParameterTrendCardProps) {
 	const latest = points.at(-1)
 
 	return (
-		<article className="trend-card" data-testid={`trend-${key}`}>
+		<article className="trend-card" id={`parameter-${key}`} data-testid={`trend-${key}`}>
 			<header className="flex flex-wrap items-center justify-between gap-3">
 				<h2 className="section-title">{parameterName(trend)}</h2>
 				<OutlookBadge outlook={outlookFor(trend)} />

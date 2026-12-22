@@ -24,14 +24,16 @@ type VisitFormProps = {
 	doctors: string[]
 	/** Filled when editing an existing visit. */
 	visit?: VisitListItem
+	/** Examinations ticked on a new visit, e.g. from "Add to a visit" on a result page. */
+	preselectedExaminationIds?: VisitListItem['examinationIds']
 }
 
-export function VisitForm({ examinations, doctors, visit }: VisitFormProps) {
+export function VisitForm({ examinations, doctors, visit, preselectedExaminationIds }: VisitFormProps) {
 	const { text } = useTranslation()
 	const navigate = useNavigate()
 	const { mutateAsync: createVisit } = useCreateVisit()
 	const { mutateAsync: updateVisit } = useUpdateVisit()
-	const defaultValues = visitFormDefaults(visit)
+	const defaultValues = visitFormDefaults(visit, preselectedExaminationIds)
 	const {
 		register,
 		control,

@@ -14,7 +14,11 @@ import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-q
 import { examinationsQueryOptions } from '@/features/exams/api/queries/examinations-query'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
-const searchSchema = z.object({ type: objectIdSchema.optional().catch(undefined) })
+/** `?type=` filters by exam type; `?deleted=true` is set after deleting an examination, to confirm it. */
+const searchSchema = z.object({
+	type: objectIdSchema.optional().catch(undefined),
+	deleted: z.boolean().optional().catch(undefined),
+})
 
 export const Route = createFileRoute('/_authed/results/')({
 	validateSearch: searchSchema,
@@ -28,7 +32,7 @@ export const Route = createFileRoute('/_authed/results/')({
 })
 
 function ResultsPage() {
-	const { type } = Route.useSearch()
+	const { type, deleted } = Route.useSearch()
 	const { data: examinations } = useSuspenseQuery(examinationsQueryOptions({ examTypeId: type }))
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const navigate = Route.useNavigate()
@@ -53,6 +57,12 @@ function ResultsPage() {
 					</Button>
 				}
 			/>
+
+			{deleted && (
+				<p role="status" className="notice">
+					{text.results.deleted}
+				</p>
+			)}
 
 			<p className="field max-w-sm">
 				<Label htmlFor="filter">{text.results.filter}</Label>

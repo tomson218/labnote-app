@@ -25,13 +25,15 @@ describe('<PageHeader />', () => {
 describe('route fallbacks', () => {
 	it('shows the error message with a way home', async () => {
 		await renderWithProviders(<RouteError error={new Error('Boom')} reset={() => {}} />)
-		expect(screen.getByText('Boom')).toBeInTheDocument()
+		expect(screen.queryByText('Boom')).not.toBeInTheDocument()
+		expect(screen.getByText('Something unexpected went wrong. Try again.')).toBeInTheDocument()
+		expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
 		expect(screen.getByRole('link', { name: 'Back to overview' })).toHaveAttribute('href', '/')
 	})
 
 	it('falls back to a generic message for unknown errors', async () => {
 		await renderWithProviders(<RouteError error={'nope' as unknown as Error} reset={() => {}} />)
-		expect(screen.getByText('Unexpected error.')).toBeInTheDocument()
+		expect(screen.getByText('Something unexpected went wrong. Try again.')).toBeInTheDocument()
 	})
 
 	it('says the page does not exist', async () => {

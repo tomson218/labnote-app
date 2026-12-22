@@ -1,8 +1,11 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ArrowLeft } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 import { PageHeader } from '@/shared/components/page-header'
 import { attachmentsQueryOptions } from '@/features/attachments/api/queries/attachments-query'
 import { AttachmentGallery } from '@/features/attachments/components/attachment-gallery'
+import { DeleteExaminationPanel } from '@/features/exams/components/delete-examination-panel'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
@@ -26,9 +29,17 @@ function EditResultPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const { text } = useTranslation()
 	const { examTypeName } = useCatalogNames()
+	const navigate = Route.useNavigate()
+
+	async function handleExaminationDeleted() {
+		await navigate({ to: '/results', search: { deleted: true } })
+	}
 
 	return (
 		<article className="page">
+			<Link to="/results/$id" params={{ id }} className="back-link">
+				<ArrowLeft aria-hidden className="size-4" /> {text.examination.backToResult}
+			</Link>
 			<PageHeader
 				eyebrow={text.editResult.eyebrow}
 				title={examTypeName(examination.examType)}
@@ -39,8 +50,16 @@ function EditResultPage() {
 				examTypes={examTypes}
 				source={examination.source}
 				examination={examination}
+				cancelAction={
+					<Button asChild variant="ghost">
+						<Link to="/results/$id" params={{ id }}>
+							{text.common.cancel}
+						</Link>
+					</Button>
+				}
 			/>
 			<AttachmentGallery examinationId={examination.id} isEditable />
+			<DeleteExaminationPanel examinationId={examination.id} onDeleted={handleExaminationDeleted} />
 		</article>
 	)
 }

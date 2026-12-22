@@ -65,6 +65,17 @@ export function parameterName({ key, name }: Pick<ParameterDef, 'key' | 'name'>,
 	return name
 }
 
+// Polish labs print "tys/µl" (thousand per µl) and "mln/µl" (million per µl); English readers know the powers of ten.
+const englishUnits: Partial<Record<ParameterDef['unit'], string>> = {
+	'tys/µl': '10³/µl',
+	'mln/µl': '10⁶/µl',
+}
+
+export function unitName(unit: ParameterDef['unit'], language: Language) {
+	if (language === 'en') return englishUnits[unit] ?? unit
+	return unit
+}
+
 export function categoryName(category: ExamType['category'], language: Language) {
 	if (language === 'en') return englishCategoryNames[category] ?? category
 	return category

@@ -16,6 +16,8 @@ describe('<ExplanationPanel />', () => {
 
 		expect(await screen.findByText('Twoja glukoza jest lekko podwyższona.')).toBeInTheDocument()
 		expect(explainExamination).toHaveBeenCalledWith({ data: { examinationId, language: 'pl' } })
+		expect(screen.getByText(/^Wyjaśniono:/)).toBeInTheDocument()
+		expect(screen.getByRole('button', { name: /Wyjaśnij ponownie/ })).toBeInTheDocument()
 	})
 
 	it('translates the error code from the server', async () => {
