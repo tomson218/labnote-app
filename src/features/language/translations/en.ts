@@ -29,6 +29,9 @@ export const en = {
 		noValue: '—',
 		loading: 'Loading…',
 		retry: 'Try again',
+		back: 'Back',
+		more: 'More',
+		cancel: 'Cancel',
 	},
 	overview: {
 		eyebrow: 'Your lab notebook',
@@ -40,7 +43,7 @@ export const en = {
 		importFromFile: 'Import from file',
 		summary: 'Summary',
 		examinations: 'Examinations',
-		outOfRange: 'Values out of range',
+		outOfRange: 'Values outside the norm',
 		kindsOfTests: 'Kinds of tests',
 		recent: 'Recent',
 		emptyTitle: 'No results yet',
@@ -56,7 +59,7 @@ export const en = {
 		emptyDescription: 'No examinations match this filter.',
 		listLabel: 'Examinations',
 		inRange: (count: number) => `${count} in range`,
-		outOfRange: (count: number) => `${count} out of range`,
+		outOfRange: (count: number) => `${count} outside the norm`,
 		deleted: 'Examination deleted.',
 	},
 	newResult: {
@@ -84,11 +87,22 @@ export const en = {
 		allWithinNorm: 'All values with a norm are within it.',
 		outsideNorm: (count: number, total: number) =>
 			`${count} of ${total} ${total === 1 ? 'value' : 'values'} ${count === 1 ? 'is' : 'are'} outside the norm:`,
-		rangesHint:
-			"Norms are general guides. A percentage says how far a value is beyond the nearest limit of the norm. If your lab's report prints a different range, the range on your report wins:",
-		rangesHintLink: 'enter it on the edit page.',
-		previous: (value: string) => `Before: ${value}`,
-		previousFrom: (date: string) => `“Before” is your result of ${date}.`,
+		percentHint: 'A percentage says how far a value is beyond the nearest limit of the norm.',
+		generalHint:
+			"Norms marked “general” are typical adult norms, not your lab's. If your lab's report prints a different range, the range on your report wins:",
+		generalHintLink: 'enter it on the edit page.',
+		generalNorm: 'general',
+		allGeneralHint:
+			"These norms are typical adult norms, not your lab's. If your lab's report prints a different range, the range on your report wins:",
+		normalLegend: 'A check means the value is within the norm.',
+		nextStep: 'This is not a diagnosis, but it is worth bringing up at your next doctor visit:',
+		nextStepLink: 'add it to a visit.',
+		summaryMore: (count: number) => `${count} more`,
+		previous: (value: string, change: string) => `Before: ${value} (${change})`,
+		previousOtherUnit: (value: string, unit: string) => `Before: ${value} ${unit}`,
+		previousFrom: (date: string) => `Before: your result of ${date}.`,
+		backToResult: 'Back to the result',
+		notFound: 'This result no longer exists. It may have been deleted.',
 		seeTrend: ', see its trend',
 		earlier: 'Earlier result',
 		later: 'Later result',
@@ -157,6 +171,7 @@ export const en = {
 		deleteConfirm: (fileName: string) => `Delete ${fileName}? This cannot be undone.`,
 		notKept: 'The examination was saved, but the photo could not be attached.',
 		addOnEditPage: 'Add it on the edit page',
+		original: 'See the photo of the original report',
 	},
 	catalog: {
 		eyebrow: 'Catalogue',
@@ -171,7 +186,7 @@ export const en = {
 		disclaimer:
 			'The projection is a straight line through your past values, not a diagnosis. Talk to your doctor about any change.',
 		watchTitle: 'Needs attention',
-		watchEmpty: 'Nothing is out of range or heading out of it. Nice.',
+		watchEmpty: 'Nothing is outside the norm or heading out of it. Nice.',
 		historyTitle: 'History by examination',
 		emptyTitle: 'No history yet',
 		emptyDescription: 'Add results of an examination to follow how they change.',
@@ -188,8 +203,8 @@ export const en = {
 		examinationsCount: (count: number) => `${count} ${count === 1 ? 'examination' : 'examinations'}`,
 		parametersCount: (count: number) => `${count} ${count === 1 ? 'parameter' : 'parameters'}`,
 		outlook: {
-			outOfRange: 'Out of range now',
-			leavingRange: 'Heading out of range',
+			outOfRange: 'Outside the norm now',
+			leavingRange: 'Heading outside the norm',
 			stable: 'Within range',
 		},
 	},
@@ -264,14 +279,16 @@ export const en = {
 		compareHint: 'Picks every result of that examination. Pick at least two of a kind to get the comparison table.',
 		compareChoose: 'Choose an examination…',
 		comparePick: 'Pick all',
-		footer: 'Generated with Labnote from results entered by the patient. Values and reference ranges come from the original lab reports.',
+		footer: "Generated with labnote. from results entered by the patient. Norms are the lab's where the patient entered them; norms marked “general” are typical adult norms.",
 	},
 	explanation: {
 		title: 'In plain words',
 		explain: 'Explain my results',
 		thinking: 'Reading your results…',
 		again: 'Explain again',
-		explainedAt: (time: string) => `Explained at ${time}.`,
+		explainedAt: (time: string) =>
+			`Explained at ${time}. Kept until you close labnote. Explaining again sends your results to Claude again.`,
+		inOtherLanguage: 'An explanation in Polish exists: switch the language at the top to read it.',
 		disclaimer:
 			'Claude (Anthropic) explains the values in plain words. Your results are sent to the Claude API for this. It is not a doctor and not medical advice — talk to your doctor about your results.',
 	},

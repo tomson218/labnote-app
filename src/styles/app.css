@@ -356,19 +356,45 @@
 		@apply border-border bg-muted/40 text-foreground;
 	}
 	.back-link {
-		@apply inline-flex items-center gap-1.5 self-start rounded-full py-2 text-sm text-muted-foreground transition-colors hover:text-foreground;
+		@apply inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start rounded-full text-sm text-muted-foreground transition-colors hover:text-foreground;
 	}
 	.examination-neighbours {
-		@apply flex flex-wrap justify-between gap-3 border-t border-border pt-6;
+		@apply flex flex-wrap gap-x-5;
 	}
-	.neighbour-link {
-		@apply inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline;
-	}
-	.neighbour-link:only-child[href] {
-		@apply ml-auto;
+	.neighbour-link,
+	.facts-link {
+		@apply inline-flex min-h-11 items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline;
 	}
 	.results-hint {
+		@apply flex max-w-prose flex-col gap-1 text-sm text-muted-foreground;
+	}
+	.results-next {
 		@apply max-w-prose text-sm text-muted-foreground;
+	}
+	.results-next a {
+		@apply text-foreground underline underline-offset-4;
+	}
+	/* Phones show only the check for a normal value, so the check is explained once. */
+	.results-legend {
+		@apply flex items-center gap-1.5 text-sm text-muted-foreground sm:hidden;
+	}
+	.page-actions-secondary {
+		@apply flex flex-wrap items-center gap-3 max-sm:hidden;
+	}
+	.more-actions {
+		@apply relative sm:hidden;
+	}
+	.more-actions-toggle {
+		@apply inline-flex h-11 cursor-pointer list-none items-center gap-2 rounded-md bg-secondary px-4 text-sm font-medium text-secondary-foreground;
+	}
+	.more-actions-toggle::-webkit-details-marker {
+		display: none;
+	}
+	.more-actions-menu {
+		@apply mt-2 flex flex-col items-stretch gap-2;
+	}
+	.skeleton {
+		@apply animate-pulse rounded-lg bg-muted motion-reduce:animate-none;
 	}
 	.results-hint a {
 		@apply text-foreground underline underline-offset-4;
@@ -452,8 +478,15 @@
 .result-value {
 	@apply text-right font-medium tabular-nums;
 }
+/* A fixed-width unit keeps the digits on one right edge whatever the unit (%, fl, 10³/µl). */
 .result-unit {
-	@apply text-sm font-normal text-muted-foreground;
+	@apply inline-block min-w-[3.75rem] text-left text-sm font-normal text-muted-foreground;
+}
+.result-link-icon {
+	@apply ml-1 inline size-3.5 align-baseline text-muted-foreground;
+}
+.norm-source {
+	@apply mr-2 text-xs text-muted-foreground italic;
 }
 .result-status {
 	@apply flex flex-wrap items-center gap-x-2 gap-y-1;
@@ -548,6 +581,13 @@
 	.result-previous {
 		@apply justify-end;
 	}
+	/* A 44px touch target for the name link without changing the row's layout. */
+	.result-link {
+		@apply -my-2 inline-block py-2;
+	}
+	.result-unit {
+		@apply min-w-0;
+	}
 }
 
 /* Paper: black on white, only the report sheet. Browsers turn this into a PDF with "Save as PDF". */
@@ -583,7 +623,12 @@
 	}
 	.range-scale,
 	.back-link,
-	.examination-neighbours {
+	.examination-neighbours,
+	.facts-link,
+	.results-next,
+	.results-legend,
+	.attachment-action,
+	.result-link-icon {
 		display: none;
 	}
 }

@@ -27,7 +27,7 @@ describe('<ExaminationList />', () => {
 		const [first, second] = within(screen.getByRole('list', { name: 'Examinations' })).getAllByRole('link')
 		expect(first).toHaveAttribute('href', `/results/${inRange.id}`)
 		expect(first).toHaveTextContent('1 in range')
-		expect(second).toHaveTextContent('1 out of range')
+		expect(second).toHaveTextContent('1 outside the norm')
 		expect(second).toHaveTextContent('Diagnostyka')
 	})
 })
@@ -36,7 +36,7 @@ describe('<OverviewStats />', () => {
 	it('sums examinations, values out of range and kinds of tests', async () => {
 		await renderWithProviders(<OverviewStats examinations={[examinationWith(140), examinationWith(80)]} />)
 		expect(screen.getByText('Examinations').previousElementSibling).toHaveTextContent('2')
-		expect(screen.getByText('Values out of range').previousElementSibling).toHaveTextContent('1')
+		expect(screen.getByText('Values outside the norm').previousElementSibling).toHaveTextContent('1')
 		expect(screen.getByText('Kinds of tests').previousElementSibling).toHaveTextContent('1')
 	})
 })
@@ -202,6 +202,7 @@ describe('<DeleteExaminationPanel />', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Keep it' }))
 		expect(removeExamination).not.toHaveBeenCalled()
 		expect(screen.queryByRole('button', { name: 'Yes, delete it' })).not.toBeInTheDocument()
+		expect(screen.getByRole('button', { name: 'Delete examination…' })).toHaveFocus()
 
 		fireEvent.click(screen.getByRole('button', { name: 'Delete examination…' }))
 		fireEvent.click(screen.getByRole('button', { name: 'Yes, delete it' }))

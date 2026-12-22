@@ -257,6 +257,7 @@ Every content block (stat, trend card, visit card, report sheet, explanation pan
 ### Signature components
 
 - **Flag badge:** an outline badge in the flag colour with the flag's word: the only place that maps a flag to a colour (`flag-badge.tsx`).
+- **Norm source:** a norm still equal to the catalogue's is a "general" one (`general-norms.ts`, derived, not stored). The result page tags those rows only when general and lab norms are mixed and otherwise says it once under the table; the report always tags them, because a doctor must never mistake a typical norm for the lab's.
 - **Range scale:** 96px wide and 6px high: an Ash track, the norm drawn as a Flag Normal band (45%), the value as an ivory tick that turns Flag High or Flag Low outside the norm (`range-meter.tsx`). One-sided norms run to the edge. Hidden from screen readers and in print.
 - **Trend chart:** a normal band in Flag Normal, dashed limits, a solid Chart Line history, a dashed projection, ▲/▼ markers for high/low, and a table toggle showing the same numbers.
 

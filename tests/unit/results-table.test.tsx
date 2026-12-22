@@ -37,9 +37,24 @@ describe('<ResultsTable />', () => {
 	})
 
 	it('shows the previous value under each value measured before', () => {
-		render(<ResultsTable results={results} previous={[{ ...results[1]!, value: 9.4 }]} />)
-		expect(within(screen.getByTestId('result-WBC')).getByText('Before: 9.4')).toBeInTheDocument()
+		const previous = { takenAt: new Date('2026-10-20'), results: [{ ...results[1]!, value: 9.4 }] }
+		render(<ResultsTable results={results} previous={previous} />)
+		expect(within(screen.getByTestId('result-WBC')).getByText(/^Before: 9\.4 \(\+1\.8\)/)).toBeInTheDocument()
+		expect(within(screen.getByTestId('result-WBC')).getByText(/20 Oct 2026/)).toHaveClass('sr-only')
 		expect(within(screen.getByTestId('result-HGB')).queryByText(/Before/)).not.toBeInTheDocument()
+	})
+
+	it('shows an earlier value in another unit without comparing it', () => {
+		const previous = { takenAt: new Date('2026-10-20'), results: [{ ...results[0]!, value: 8.3, unit: 'mmol/l' }] }
+		render(<ResultsTable results={results} previous={previous} />)
+		expect(within(screen.getByTestId('result-HGB')).getByText(/^Before: 8\.3 mmol\/l/)).toBeInTheDocument()
+	})
+
+	it('tags general norms and can leave the descriptions out', () => {
+		render(<ResultsTable results={results} generalNorms={new Set(['HGB'])} showDescriptions={false} />)
+		expect(within(screen.getByTestId('result-HGB')).getByText('general')).toBeInTheDocument()
+		expect(within(screen.getByTestId('result-WBC')).queryByText('general')).not.toBeInTheDocument()
+		expect(screen.queryByText('They defend the body against infection.')).not.toBeInTheDocument()
 	})
 
 	it('speaks Polish inside a Polish provider', () => {

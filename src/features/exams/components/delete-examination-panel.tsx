@@ -1,6 +1,6 @@
 import type { Examination } from '@prisma/client'
 import { Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/shared/ui/button'
 import { useDeleteExamination } from '@/features/exams/api/mutations/delete-examination-mutation'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -32,7 +32,7 @@ function DeleteConfirmation({ isPending, onConfirm, onCancel }: DeleteConfirmati
 				<Button variant="destructive" onClick={onConfirm} aria-disabled={isPending}>
 					<Trash2 /> {isPending ? text.examination.deleting : text.examination.deleteYes}
 				</Button>
-				<Button variant="secondary" onClick={onCancel} autoFocus>
+				<Button variant="secondary" onClick={onCancel} aria-disabled={isPending} autoFocus>
 					{text.examination.deleteKeep}
 				</Button>
 			</div>
@@ -45,12 +45,23 @@ export function DeleteExaminationPanel({ examinationId, onDeleted }: DeleteExami
 	const { text } = useTranslation()
 	const [isConfirming, setIsConfirming] = useState(false)
 	const { mutateAsync: deleteExamination, isPending, isError } = useDeleteExamination()
+	const startButton = useRef<HTMLButtonElement>(null)
+	const shouldRestoreFocus = useRef(false)
+
+	// After "Keep it" the question disappears: give focus back to the button that opened it, not to <body>.
+	useEffect(() => {
+		if (isConfirming || !shouldRestoreFocus.current) return
+		shouldRestoreFocus.current = false
+		startButton.current?.focus()
+	}, [isConfirming])
 
 	function handleDeleteStartClick() {
 		setIsConfirming(true)
 	}
 
 	function handleDeleteCancelClick() {
+		if (isPending) return
+		shouldRestoreFocus.current = true
 		setIsConfirming(false)
 	}
 
@@ -77,7 +88,12 @@ export function DeleteExaminationPanel({ examinationId, onDeleted }: DeleteExami
 					onCancel={handleDeleteCancelClick}
 				/>
 			) : (
-				<Button variant="ghost" className={startButtonClassName} onClick={handleDeleteStartClick}>
+				<Button
+					ref={startButton}
+					variant="ghost"
+					className={startButtonClassName}
+					onClick={handleDeleteStartClick}
+				>
 					<Trash2 /> {text.examination.deleteStart}
 				</Button>
 			)}

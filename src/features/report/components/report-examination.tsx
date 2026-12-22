@@ -1,3 +1,4 @@
+import { useGeneralNorms } from '@/features/exams/hooks/use-general-norms'
 import { ResultsTable } from '@/features/exams/components/results-table'
 import type { ExaminationListItem } from '@/features/exams/types/exam-types'
 import { useTranslation } from '@/features/language/hooks/use-translation'
@@ -10,6 +11,7 @@ export function ReportExamination({ examination }: ReportExaminationProps) {
 	const { language } = useTranslation()
 	const { examTypeName } = useCatalogNames()
 	const { examType, takenAt, lab, results } = examination
+	const generalNorms = useGeneralNorms(examType.id, results)
 	return (
 		<section className="report-section">
 			<header>
@@ -19,7 +21,7 @@ export function ReportExamination({ examination }: ReportExaminationProps) {
 					{lab && <span> · {lab}</span>}
 				</p>
 			</header>
-			<ResultsTable results={results} />
+			<ResultsTable results={results} generalNorms={generalNorms} showDescriptions={false} />
 		</section>
 	)
 }

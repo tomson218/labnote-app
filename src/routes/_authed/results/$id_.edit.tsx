@@ -1,5 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { ArrowLeft } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 import { PageHeader } from '@/shared/components/page-header'
 import { attachmentsQueryOptions } from '@/features/attachments/api/queries/attachments-query'
 import { AttachmentGallery } from '@/features/attachments/components/attachment-gallery'
@@ -35,6 +37,9 @@ function EditResultPage() {
 
 	return (
 		<article className="page">
+			<Link to="/results/$id" params={{ id }} className="back-link">
+				<ArrowLeft aria-hidden className="size-4" /> {text.examination.backToResult}
+			</Link>
 			<PageHeader
 				eyebrow={text.editResult.eyebrow}
 				title={examTypeName(examination.examType)}
@@ -45,6 +50,13 @@ function EditResultPage() {
 				examTypes={examTypes}
 				source={examination.source}
 				examination={examination}
+				cancelAction={
+					<Button asChild variant="ghost">
+						<Link to="/results/$id" params={{ id }}>
+							{text.common.cancel}
+						</Link>
+					</Button>
+				}
 			/>
 			<AttachmentGallery examinationId={examination.id} isEditable />
 			<DeleteExaminationPanel examinationId={examination.id} onDeleted={handleExaminationDeleted} />

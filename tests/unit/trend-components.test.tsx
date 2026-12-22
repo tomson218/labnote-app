@@ -48,7 +48,7 @@ describe('<ParameterTrendCard />', () => {
 		const card = within(screen.getByTestId('trend-GLU'))
 		expect(card.getByText('Latest')).toBeInTheDocument()
 		expect(card.getByText('Next (projected)')).toBeInTheDocument()
-		expect(card.getByText('Heading out of range')).toBeInTheDocument()
+		expect(card.getByText('Heading outside the norm')).toBeInTheDocument()
 		expect(card.getByRole('figure', { name: 'Glucose over time' })).toBeInTheDocument()
 		expect(card.getAllByRole('row')).toHaveLength(5)
 	})
@@ -63,7 +63,7 @@ describe('<ParameterTrendCard />', () => {
 describe('<WatchList />', () => {
 	it('says when nothing needs attention', async () => {
 		await renderWithProviders(<WatchList items={[]} />)
-		expect(screen.getByText('Nothing is out of range or heading out of it. Nice.')).toBeInTheDocument()
+		expect(screen.getByText('Nothing is outside the norm or heading out of it. Nice.')).toBeInTheDocument()
 	})
 
 	it('links each watched parameter to its trends', async () => {

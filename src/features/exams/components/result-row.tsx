@@ -1,5 +1,6 @@
 import type { ExamType, ResultValue } from '@prisma/client'
 import { Link } from '@tanstack/react-router'
+import { ChartLine } from 'lucide-react'
 import { TableCell, TableRow } from '@/shared/ui/table'
 import { PreviousValue } from '@/features/exams/components/previous-value'
 import { RangeMeter } from '@/features/exams/components/range-meter'
@@ -15,7 +16,10 @@ type ResultRowProps = {
 	/** When given, the name links to the parameter's trend (not on the printable report). */
 	examTypeId?: ExamType['id']
 	/** The same parameter in the previous examination of this type, if it was measured then. */
-	previous?: ResultValue['value']
+	previous?: ResultValue
+	previousDate: string
+	isGeneralNorm: boolean
+	showDescription: boolean
 }
 
 type ParameterNameProps = { result: ResultValue; examTypeId?: ExamType['id'] }
@@ -26,6 +30,7 @@ function ParameterName({ result, examTypeId }: ParameterNameProps) {
 	return examTypeId ? (
 		<Link className="result-link" to="/trends/$examTypeId" params={{ examTypeId }} hash={`parameter-${result.key}`}>
 			{parameterName(result)}
+			<ChartLine aria-hidden className="result-link-icon" />
 			<span className="sr-only">{text.examination.seeTrend}</span>
 		</Link>
 	) : (
@@ -33,29 +38,46 @@ function ParameterName({ result, examTypeId }: ParameterNameProps) {
 	)
 }
 
-export function ResultRow({ result, examTypeId, previous }: ResultRowProps) {
+type NormCellProps = { result: ResultValue; isGeneralNorm: boolean }
+
+function NormCell({ result, isGeneralNorm }: NormCellProps) {
+	const { text, language } = useTranslation()
+	return (
+		<TableCell role="cell" className="result-norm">
+			{isGeneralNorm && <small className="norm-source">{text.examination.generalNorm}</small>}
+			<span>{formatRange(result, language)}</span>
+			<RangeMeter result={result} />
+		</TableCell>
+	)
+}
+
+export function ResultRow({
+	result,
+	examTypeId,
+	previous,
+	previousDate,
+	isGeneralNorm,
+	showDescription,
+}: ResultRowProps) {
 	const { language } = useTranslation()
 	const { parameterDescription, unitName } = useCatalogNames()
 	const { key, value, unit } = result
-	const description = parameterDescription(key)
+	const description = showDescription ? parameterDescription(key) : undefined
 	return (
-		<TableRow data-testid={`result-${key}`} data-flag={flagFor(result)} className="hover:bg-transparent">
-			<TableCell className="result-name">
+		<TableRow role="row" data-testid={`result-${key}`} data-flag={flagFor(result)} className="hover:bg-transparent">
+			<TableCell role="cell" className="result-name">
 				<ParameterName result={result} examTypeId={examTypeId} />
 				{description && <small className="result-description">{description}</small>}
 			</TableCell>
-			<TableCell className="result-value">
+			<TableCell role="cell" className="result-value">
 				<data value={value}>{formatNumber(value, language)}</data>{' '}
 				<span className="result-unit">{unitName(unit)}</span>
-				{previous !== undefined && <PreviousValue value={value} previous={previous} />}
+				{previous && <PreviousValue current={result} previous={previous} date={previousDate} />}
 			</TableCell>
-			<TableCell className="result-status-cell">
+			<TableCell role="cell" className="result-status-cell">
 				<ResultStatus result={result} />
 			</TableCell>
-			<TableCell className="result-norm">
-				<span>{formatRange(result, language)}</span>
-				<RangeMeter result={result} />
-			</TableCell>
+			<NormCell result={result} isGeneralNorm={isGeneralNorm} />
 		</TableRow>
 	)
 }
