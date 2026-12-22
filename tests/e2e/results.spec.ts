@@ -84,7 +84,7 @@ test('adds and deletes attachments on the edit page', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1, name: 'CRP' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'Attachments' })).toHaveCount(0)
 
-	await page.getByRole('link', { name: 'Edit' }).click()
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
 	await page.getByLabel('Add images').setInputFiles([
 		{ name: 'skan.png', mimeType: 'image/png', buffer: picture },
 		{ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image') },
@@ -120,7 +120,7 @@ test('edits a saved result and then deletes it', async ({ page }) => {
 	await page.getByRole('button', { name: 'Save examination' }).click()
 	await expect(page.getByTestId('result-GLU').getByText('High', { exact: true })).toBeVisible()
 
-	await page.getByRole('link', { name: 'Edit' }).click()
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
 	await expect(page.getByLabel('Glucose', { exact: true })).toHaveValue('130')
 	await page.getByLabel('Laboratory').fill('After edit')
 	await page.getByLabel('Glucose', { exact: true }).fill('88')
@@ -130,6 +130,8 @@ test('edits a saved result and then deletes it', async ({ page }) => {
 	await expect(page.getByTestId('result-GLU')).toContainText('88')
 	await expect(page.getByTestId('result-GLU').getByText('Within the norm', { exact: true })).toBeVisible()
 
+	// Deleting lives at the end of the edit page, away from reading results.
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
 	await page.getByRole('button', { name: 'Delete examination…' }).click()
 	await page.getByRole('button', { name: 'Yes, delete it' }).click()
 	await expect(page).toHaveURL(/\/results(\?|$)/)

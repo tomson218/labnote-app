@@ -5,9 +5,8 @@ import { Button } from '@/shared/ui/button'
 import { useDeleteExamination } from '@/features/exams/api/mutations/delete-examination-mutation'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 
-// A quiet red outline: clearly destructive without competing with the page's primary action.
-const dangerButtonClassName =
-	'border border-destructive/50 text-destructive hover:bg-destructive/15 hover:text-destructive'
+// The first step stays quiet; only the button that really deletes carries the destructive fill (DESIGN.md).
+const startButtonClassName = 'self-start text-muted-foreground hover:bg-destructive/15 hover:text-destructive'
 
 type DeleteExaminationPanelProps = {
 	examinationId: Examination['id']
@@ -30,7 +29,7 @@ function DeleteConfirmation({ isPending, onConfirm, onCancel }: DeleteConfirmati
 				{text.examination.deleteQuestion}
 			</p>
 			<div className="actions">
-				<Button variant="ghost" className={dangerButtonClassName} onClick={onConfirm} aria-disabled={isPending}>
+				<Button variant="destructive" onClick={onConfirm} aria-disabled={isPending}>
 					<Trash2 /> {isPending ? text.examination.deleting : text.examination.deleteYes}
 				</Button>
 				<Button variant="secondary" onClick={onCancel} autoFocus>
@@ -41,7 +40,7 @@ function DeleteConfirmation({ isPending, onConfirm, onCancel }: DeleteConfirmati
 	)
 }
 
-/** The end of the result page: deleting is possible but out of the way of reading. */
+/** The end of the edit page: deleting is possible but out of the way of reading results. */
 export function DeleteExaminationPanel({ examinationId, onDeleted }: DeleteExaminationPanelProps) {
 	const { text } = useTranslation()
 	const [isConfirming, setIsConfirming] = useState(false)
@@ -78,11 +77,7 @@ export function DeleteExaminationPanel({ examinationId, onDeleted }: DeleteExami
 					onCancel={handleDeleteCancelClick}
 				/>
 			) : (
-				<Button
-					variant="ghost"
-					className={`self-start ${dangerButtonClassName}`}
-					onClick={handleDeleteStartClick}
-				>
+				<Button variant="ghost" className={startButtonClassName} onClick={handleDeleteStartClick}>
 					<Trash2 /> {text.examination.deleteStart}
 				</Button>
 			)}

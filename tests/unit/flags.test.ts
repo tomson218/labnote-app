@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { countOutOfRange, flagFor, isOutOfRange, outOfRangeFirst, percentBeyondRange } from '@/features/exams/lib/flags'
-import { formatRange, hasRange, meterBounds } from '@/features/exams/lib/range'
+import { formatRange, hasRange, meterBounds, scalePositions } from '@/features/exams/lib/range'
 
 describe('flagFor', () => {
 	it.each([
@@ -62,6 +62,20 @@ describe('hasRange', () => {
 	it('is false only when both limits are missing', () => {
 		expect(hasRange({ refLow: null, refHigh: null })).toBe(false)
 		expect(hasRange({ refLow: 1, refHigh: null })).toBe(true)
+	})
+})
+
+describe('scalePositions', () => {
+	it('draws the norm as a band and a far-out value near the edge', () => {
+		const normal = scalePositions({ value: 14, refLow: 12, refHigh: 16 })
+		expect(normal.bandStart).toBeLessThan(normal.value)
+		expect(normal.value).toBeLessThan(normal.bandEnd)
+		expect(scalePositions({ value: 100, refLow: 12, refHigh: 16 }).value).toBe(100)
+	})
+
+	it('runs a one-sided norm to the edge of the scale', () => {
+		expect(scalePositions({ value: 3, refLow: null, refHigh: 5 }).bandStart).toBe(0)
+		expect(scalePositions({ value: 40, refLow: 30, refHigh: null }).bandEnd).toBe(100)
 	})
 })
 

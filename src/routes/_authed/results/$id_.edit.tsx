@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { PageHeader } from '@/shared/components/page-header'
 import { attachmentsQueryOptions } from '@/features/attachments/api/queries/attachments-query'
 import { AttachmentGallery } from '@/features/attachments/components/attachment-gallery'
+import { DeleteExaminationPanel } from '@/features/exams/components/delete-examination-panel'
 import { ExaminationForm } from '@/features/exams/components/examination-form'
 import { examTypesQueryOptions } from '@/features/exams/api/queries/exam-types-query'
 import { examinationQueryOptions } from '@/features/exams/api/queries/examination-query'
@@ -26,6 +27,11 @@ function EditResultPage() {
 	const { data: examTypes } = useSuspenseQuery(examTypesQueryOptions())
 	const { text } = useTranslation()
 	const { examTypeName } = useCatalogNames()
+	const navigate = Route.useNavigate()
+
+	async function handleExaminationDeleted() {
+		await navigate({ to: '/results', search: { deleted: true } })
+	}
 
 	return (
 		<article className="page">
@@ -41,6 +47,7 @@ function EditResultPage() {
 				examination={examination}
 			/>
 			<AttachmentGallery examinationId={examination.id} isEditable />
+			<DeleteExaminationPanel examinationId={examination.id} onDeleted={handleExaminationDeleted} />
 		</article>
 	)
 }

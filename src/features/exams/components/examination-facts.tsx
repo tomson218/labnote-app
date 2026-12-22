@@ -1,24 +1,19 @@
-import type { Examination, ExamType } from '@prisma/client'
-import { useCatalogNames } from '@/features/exams/hooks/use-catalog-names'
+import type { Examination } from '@prisma/client'
 import { useTranslation } from '@/features/language/hooks/use-translation'
 import { formatDate } from '@/shared/lib/format'
 
-type ExaminationFactsProps = {
-	examination: Pick<Examination, 'takenAt' | 'lab' | 'source'> & { examType: Pick<ExamType, 'category'> }
-}
+type ExaminationFactsProps = { examination: Pick<Examination, 'takenAt' | 'lab' | 'source'> }
 
-/** One quiet line under the title: category · date · lab · source. The labels are for screen readers. */
+/**
+ * The line under the title: the date first and brightest (it tells one result of a kind from another), then
+ * the lab and the source. The labels are for screen readers.
+ */
 export function ExaminationFacts({ examination }: ExaminationFactsProps) {
 	const { text, language } = useTranslation()
-	const { categoryName } = useCatalogNames()
-	const { takenAt, lab, source, examType } = examination
+	const { takenAt, lab, source } = examination
 	return (
 		<dl className="facts-line" aria-label={text.examination.factsLabel}>
-			<div>
-				<dt className="sr-only">{text.examination.category}</dt>
-				<dd>{categoryName(examType.category)}</dd>
-			</div>
-			<div>
+			<div className="facts-primary">
 				<dt className="sr-only">{text.examination.dateTaken}</dt>
 				<dd>
 					<time dateTime={takenAt.toISOString()}>{formatDate(takenAt, language)}</time>

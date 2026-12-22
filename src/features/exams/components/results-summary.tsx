@@ -11,8 +11,9 @@ type ResultsSummaryProps = { results: ResultValue[] }
 export function ResultsSummary({ results }: ResultsSummaryProps) {
 	const { text, language } = useTranslation()
 	const { parameterName } = useCatalogNames()
-	const outside = results.filter(isOutOfRange)
-	const hasAnyRange = results.some(hasRange)
+	const withRange = results.filter(hasRange)
+	const outside = withRange.filter(isOutOfRange)
+	const hasAnyRange = withRange.length > 0
 	const names = outside.map((result) => `${parameterName(result)} (${deviationDescription(result, text, language)})`)
 	const list = new Intl.ListFormat(language, { type: 'conjunction' }).format(names)
 	const isAllWithin = outside.length === 0
@@ -22,7 +23,7 @@ export function ResultsSummary({ results }: ResultsSummaryProps) {
 		<p className="results-summary" data-outside={!isAllWithin}>
 			{isAllWithin
 				? text.examination.allWithinNorm
-				: `${text.examination.outsideNorm(outside.length, results.length)} ${list}.`}
+				: `${text.examination.outsideNorm(outside.length, withRange.length)} ${list}.`}
 		</p>
 	)
 }

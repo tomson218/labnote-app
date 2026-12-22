@@ -31,3 +31,21 @@ export function meterBounds({ value, refLow, refHigh }: RangeInput) {
 		optimum: (low + high) / 2,
 	}
 }
+
+function percentOf(value: number, min: number, max: number) {
+	const share = ((value - min) / (max - min || 1)) * 100
+	return Math.min(Math.max(share, 0), 100)
+}
+
+/**
+ * Where to draw the norm band and the value tick on a scale from 0 to 100 (percent of its width). A one-sided
+ * norm runs to the edge of the scale. Call only when `hasRange` is true.
+ */
+export function scalePositions(result: RangeInput) {
+	const { min, max } = meterBounds(result)
+	return {
+		bandStart: result.refLow === null ? 0 : percentOf(result.refLow, min, max),
+		bandEnd: result.refHigh === null ? 100 : percentOf(result.refHigh, min, max),
+		value: percentOf(result.value, min, max),
+	}
+}

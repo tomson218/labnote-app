@@ -10,11 +10,14 @@ type ResultsTableProps = {
 	examTypeId?: ExamType['id']
 	/** Id of the heading that names the table. */
 	labelledBy?: string
+	/** The previous examination's values, shown as "Before" under each value. */
+	previous?: ResultValue[]
 }
 
-/** Values out of range first. Below `sm` each row becomes two lines (see `.results-table` in app.css). */
-export function ResultsTable({ results, examTypeId, labelledBy }: ResultsTableProps) {
+/** Values out of range first. Below `sm` each row becomes stacked lines (see `.results-table` in app.css). */
+export function ResultsTable({ results, examTypeId, labelledBy, previous = [] }: ResultsTableProps) {
 	const { text } = useTranslation()
+	const previousValues = new Map(previous.map(({ key, value }) => [key, value]))
 	return (
 		<Table className="results-table" aria-labelledby={labelledBy}>
 			<TableHeader>
@@ -27,7 +30,12 @@ export function ResultsTable({ results, examTypeId, labelledBy }: ResultsTablePr
 			</TableHeader>
 			<TableBody>
 				{outOfRangeFirst(results).map((result) => (
-					<ResultRow key={result.key} result={result} examTypeId={examTypeId} />
+					<ResultRow
+						key={result.key}
+						result={result}
+						examTypeId={examTypeId}
+						previous={previousValues.get(result.key)}
+					/>
 				))}
 			</TableBody>
 		</Table>

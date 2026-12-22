@@ -53,10 +53,10 @@ describe('<ExamCategorySection />', () => {
 })
 
 describe('<ExaminationFacts />', () => {
-	it('leaves out an unknown lab and keeps the other facts on one line', async () => {
+	it('leads with the date and leaves out an unknown lab', async () => {
 		await renderWithProviders(<ExaminationFacts examination={examinationWith(80, { lab: null, source: 'TEXT' })} />)
 		const facts = screen.getByLabelText('About this examination')
-		expect(facts).toHaveTextContent('Biochemistry')
+		expect(within(facts).getAllByRole('definition')[0]).toHaveTextContent('2 Mar 2026')
 		expect(within(facts).queryByText('Laboratory')).not.toBeInTheDocument()
 	})
 })

@@ -16,7 +16,7 @@ colors:
   hairline: 'oklch(1 0 0 / 9%)'
   field-line: 'oklch(1 0 0 / 12%)'
   flag-low: 'oklch(0.75 0.11 235)'
-  flag-high: 'oklch(0.72 0.17 20)'
+  flag-high: 'oklch(0.74 0.16 38)'
   flag-normal: 'oklch(0.8 0.1 160)'
   chart-line: 'oklch(0.88 0.02 80)'
   chart-low: 'oklch(0.62 0.14 250)'
@@ -138,6 +138,7 @@ It rejects the clinical hospital-portal look (white, blue, dense grids of form f
 - Smoked-glass surfaces with a diagonal sheen, a hairline border and a deep, soft drop shadow.
 - Cormorant Garamond for headings, the brand and big stat numbers; Inter for everything you read or compare.
 - A single rose accent for primary actions, the eyebrow and the brand's full stop.
+- Eyebrows name a section of the app ("For your doctor", "Edit result"). A detail page that shows one record (a result) has no eyebrow: its title and date say what it is, with a back link above.
 - Low / high / normal each have their own colour and always a second signal (label, ▲/▼, position on a meter).
 - Print turns everything into black on white.
 
@@ -166,7 +167,7 @@ A near-black, slightly blue canvas, warm ivory text and one rose accent; result 
 
 ### Result flags and charts
 
-- **Flag Low** (oklch(0.75 0.11 235)), **Flag High** (oklch(0.72 0.17 20)), **Flag Normal** (oklch(0.8 0.1 160)): badges, the "beyond the norm" figure, comparison cells.
+- **Flag Low** (oklch(0.75 0.11 235)), **Flag High** (oklch(0.74 0.16 38)), **Flag Normal** (oklch(0.8 0.1 160)): badges, the "beyond the norm" figure, comparison cells. Flag High sits at hue 38, well away from Rose Lipstick (hue 5), so a High badge next to the primary button never reads as the same colour.
 - **Chart Low** (oklch(0.62 0.14 250)) and **Chart High** (oklch(0.65 0.19 22)): checked for colour-blind separation on the dark surface (ΔE 18.9). **Chart Line** (oklch(0.88 0.02 80)) for history; the normal band uses Flag Normal.
 
 ### Named Rules
@@ -256,7 +257,7 @@ Every content block (stat, trend card, visit card, report sheet, explanation pan
 ### Signature components
 
 - **Flag badge:** an outline badge in the flag colour with the flag's word: the only place that maps a flag to a colour (`flag-badge.tsx`).
-- **Range meter:** a native `<meter>`, 96px wide and 6px high, an Ash track with a Flag Normal bar inside the range and Flag High outside it. Hidden in print.
+- **Range scale:** 96px wide and 6px high: an Ash track, the norm drawn as a Flag Normal band (45%), the value as an ivory tick that turns Flag High or Flag Low outside the norm (`range-meter.tsx`). One-sided norms run to the edge. Hidden from screen readers and in print.
 - **Trend chart:** a normal band in Flag Normal, dashed limits, a solid Chart Line history, a dashed projection, ▲/▼ markers for high/low, and a table toggle showing the same numbers.
 
 ## Do's and Don'ts

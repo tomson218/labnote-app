@@ -18,7 +18,7 @@ describe('<ResultsTable />', () => {
 		expect(hgb.getByText('12 – 16')).toBeInTheDocument()
 
 		const wbc = within(screen.getByTestId('result-WBC'))
-		expect(wbc.getByText('High')).toHaveAttribute('data-flag', 'high')
+		expect(wbc.getByText('High').closest('[data-flag]')).toHaveAttribute('data-flag', 'high')
 		expect(wbc.getByText('11.2')).toHaveAttribute('value', '11.2')
 		expect(wbc.getByText('12% above the norm')).toHaveAttribute('data-flag', 'high')
 		expect(wbc.getByText('10³/µl')).toBeInTheDocument()
@@ -34,6 +34,12 @@ describe('<ResultsTable />', () => {
 		const rows = screen.getAllByRole('row').slice(1)
 		expect(rows[0]).toHaveAttribute('data-testid', 'result-WBC')
 		expect(screen.getByRole('columnheader', { name: 'Norm' })).toBeInTheDocument()
+	})
+
+	it('shows the previous value under each value measured before', () => {
+		render(<ResultsTable results={results} previous={[{ ...results[1]!, value: 9.4 }]} />)
+		expect(within(screen.getByTestId('result-WBC')).getByText('Before: 9.4')).toBeInTheDocument()
+		expect(within(screen.getByTestId('result-HGB')).queryByText(/Before/)).not.toBeInTheDocument()
 	})
 
 	it('speaks Polish inside a Polish provider', () => {
