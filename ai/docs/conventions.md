@@ -13,6 +13,7 @@ The code should read like it was written by a careful junior developer: small fu
 ## Functions
 
 - Each function does one thing. If it starts doing two, extract a helper with a descriptive name.
+- 🔒 Cyclomatic complexity of at most 6 per function (ESLint `complexity`). Every `if`, `&&`, `||`, `??`, `?.`, ternary, `catch` and default parameter adds one. Components count too. To get under the limit, move a group of fields into its own component (`ExaminationDetailsFields`), a condition into a named helper (`isBelowRange`), or a repeated pattern into a shared piece (`SubmitButton`).
 - When a function takes a single object, destructure it in the parameter list: `function flagFor({ value, refLow, refHigh })`.
 - Anything that does not need hooks (constants, pure helpers, lookup tables) lives **outside** the component, so it is not recreated on every render.
 - 🔒 `const` only; no `let`. Compute values with expressions or small functions.
@@ -42,7 +43,7 @@ Readable, whole words: `useTranslation`, `LanguageSwitcher`, `translateError`, n
 ## SOLID in this codebase
 
 - **Single responsibility:** a component renders and reacts to events; persistence lives in `api/mutations`, rules in `lib/`, validation in `schemas/`. A form only switches between create and update (`saveVisit`, `saveExamination`).
-- **Open/closed, dependency inversion:** reusable pieces get behaviour from props instead of hard-coding it. `DeleteExaminationButton` / `DeleteVisitButton` call `onDeleted` and the page decides where to go.
+- **Open/closed, dependency inversion:** reusable pieces get behaviour from props instead of hard-coding it. `DeleteExaminationPanel` / `DeleteVisitButton` call `onDeleted` and the page decides where to go.
 - **Interface segregation:** props and types take only the fields they use (`Pick<…>`), e.g. `EditableExamination`, `ExaminationFacts`.
 - **Shared, not borrowed:** code several features need lives in `src/shared/` (`objectIdSchema` in `shared/lib/validation.ts`), so features do not depend on each other's schemas.
 

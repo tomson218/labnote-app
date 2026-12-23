@@ -81,6 +81,8 @@ export default tseslint.config(
 			'test-results',
 			'playwright-report',
 			'public/ocr',
+			// Third-party Impeccable skill, replaced by `npx impeccable update`.
+			'.claude/skills/impeccable',
 		],
 	},
 	js.configs.recommended,
@@ -93,6 +95,7 @@ export default tseslint.config(
 			'prefer-const': 'error',
 			'no-var': 'error',
 			'no-nested-ternary': 'error',
+			complexity: ['error', { max: 6 }],
 			'no-param-reassign': ['error', { props: true }],
 			'@typescript-eslint/consistent-type-imports': 'error',
 			'@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

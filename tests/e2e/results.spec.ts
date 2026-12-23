@@ -63,7 +63,7 @@ test('imports results from a photo of a printed report', async ({ page }) => {
 	await expect(page.getByTestId('result-WBC').getByText('High')).toBeVisible()
 
 	// The photo is kept as an attachment, served by the app to its owner only.
-	const kept = page.getByRole('img', { name: 'wyniki.png' })
+	const kept = page.getByRole('link', { name: /Open wyniki.png/ }).locator('img')
 	await expect(kept).toBeVisible()
 	await expect.poll(() => kept.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(900)
 	const imageUrl = await kept.getAttribute('src')
@@ -84,7 +84,7 @@ test('adds and deletes attachments on the edit page', async ({ page }) => {
 	await expect(page.getByRole('heading', { level: 1, name: 'CRP' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'Attachments' })).toHaveCount(0)
 
-	await page.getByRole('link', { name: 'Edit' }).click()
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
 	await page.getByLabel('Add images').setInputFiles([
 		{ name: 'skan.png', mimeType: 'image/png', buffer: picture },
 		{ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image') },
@@ -92,11 +92,11 @@ test('adds and deletes attachments on the edit page', async ({ page }) => {
 	await expect(page.getByRole('alert')).toContainText('Only PNG, JPG, WebP, GIF, BMP or AVIF')
 
 	await page.getByLabel('Add images').setInputFiles({ name: 'skan.png', mimeType: 'image/png', buffer: picture })
-	await expect(page.getByRole('img', { name: 'skan.png' })).toBeVisible()
+	await expect(page.getByRole('link', { name: /Open skan.png/ })).toBeVisible()
 
 	page.once('dialog', (dialog) => dialog.accept())
 	await page.getByRole('figure').getByRole('button', { name: 'Delete' }).click()
-	await expect(page.getByRole('img', { name: 'skan.png' })).toHaveCount(0)
+	await expect(page.getByRole('link', { name: /Open skan.png/ })).toHaveCount(0)
 })
 
 test('shows a validation message when no value is entered', async ({ page }) => {
@@ -118,9 +118,9 @@ test('edits a saved result and then deletes it', async ({ page }) => {
 	await page.getByLabel('Laboratory').fill('Before edit')
 	await page.getByLabel('Glucose', { exact: true }).fill('130')
 	await page.getByRole('button', { name: 'Save examination' }).click()
-	await expect(page.getByTestId('result-GLU').getByText('High')).toBeVisible()
+	await expect(page.getByTestId('result-GLU').getByText('High', { exact: true })).toBeVisible()
 
-	await page.getByRole('link', { name: 'Edit' }).click()
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
 	await expect(page.getByLabel('Glucose', { exact: true })).toHaveValue('130')
 	await page.getByLabel('Laboratory').fill('After edit')
 	await page.getByLabel('Glucose', { exact: true }).fill('88')
@@ -128,10 +128,13 @@ test('edits a saved result and then deletes it', async ({ page }) => {
 
 	await expect(page.getByText('After edit')).toBeVisible()
 	await expect(page.getByTestId('result-GLU')).toContainText('88')
-	await expect(page.getByTestId('result-GLU').getByText('In range')).toBeVisible()
+	await expect(page.getByTestId('result-GLU').getByText('Within the norm', { exact: true })).toBeVisible()
 
-	page.once('dialog', (dialog) => dialog.accept())
-	await page.getByRole('button', { name: 'Delete' }).click()
-	await expect(page).toHaveURL(/\/results$/)
+	// Deleting lives at the end of the edit page, away from reading results.
+	await page.getByRole('link', { name: 'Edit', exact: true }).click()
+	await page.getByRole('button', { name: 'Delete examination…' }).click()
+	await page.getByRole('button', { name: 'Yes, delete it' }).click()
+	await expect(page).toHaveURL(/\/results(\?|$)/)
+	await expect(page.getByRole('status').filter({ hasText: 'Examination deleted.' })).toBeVisible()
 	await expect(page.getByText('After edit')).toHaveCount(0)
 })

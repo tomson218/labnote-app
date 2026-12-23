@@ -7,3 +7,9 @@ test-results
 playwright-report
 pnpm-lock.yaml
 public/ocr
+
+# Third-party Impeccable skill and agents, replaced by `npx impeccable update`
+.claude/skills/impeccable
+.claude/agents/impeccable-*.md
+.impeccable/design.json
+.impeccable/critique

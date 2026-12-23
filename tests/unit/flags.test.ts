@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { countOutOfRange, flagFor, isOutOfRange, percentBeyondRange } from '@/features/exams/lib/flags'
-import { formatRange, hasRange, meterBounds } from '@/features/exams/lib/range'
+import { countOutOfRange, flagFor, isOutOfRange, outOfRangeFirst, percentBeyondRange } from '@/features/exams/lib/flags'
+import { formatRange, hasRange, meterBounds, scalePositions } from '@/features/exams/lib/range'
 
 describe('flagFor', () => {
 	it.each([
@@ -33,12 +33,28 @@ describe('isOutOfRange / countOutOfRange', () => {
 	})
 })
 
+describe('outOfRangeFirst', () => {
+	it('moves values outside the range to the top and keeps the order otherwise', () => {
+		const sorted = outOfRangeFirst([
+			{ value: 5, refLow: 1, refHigh: 10 },
+			{ value: 20, refLow: 1, refHigh: 10 },
+			{ value: 6, refLow: 1, refHigh: 10 },
+			{ value: 0, refLow: 1, refHigh: 10 },
+		])
+		expect(sorted.map(({ value }) => value)).toEqual([20, 0, 5, 6])
+	})
+})
+
 describe('formatRange', () => {
 	it('formats every kind of range', () => {
-		expect(formatRange({ refLow: 3.5, refHigh: 5 })).toBe('3.5 – 5')
-		expect(formatRange({ refLow: null, refHigh: 5 })).toBe('≤ 5')
-		expect(formatRange({ refLow: 30, refHigh: null })).toBe('≥ 30')
-		expect(formatRange({ refLow: null, refHigh: null })).toBe('—')
+		expect(formatRange({ refLow: 3.5, refHigh: 5 }, 'en')).toBe('3.5 – 5')
+		expect(formatRange({ refLow: null, refHigh: 5 }, 'en')).toBe('≤ 5')
+		expect(formatRange({ refLow: 30, refHigh: null }, 'en')).toBe('≥ 30')
+		expect(formatRange({ refLow: null, refHigh: null }, 'en')).toBe('—')
+	})
+
+	it('uses a decimal comma in Polish', () => {
+		expect(formatRange({ refLow: 3.5, refHigh: 5 }, 'pl')).toBe('3,5 – 5')
 	})
 })
 
@@ -46,6 +62,20 @@ describe('hasRange', () => {
 	it('is false only when both limits are missing', () => {
 		expect(hasRange({ refLow: null, refHigh: null })).toBe(false)
 		expect(hasRange({ refLow: 1, refHigh: null })).toBe(true)
+	})
+})
+
+describe('scalePositions', () => {
+	it('draws the norm as a band and a far-out value near the edge', () => {
+		const normal = scalePositions({ value: 14, refLow: 12, refHigh: 16 })
+		expect(normal.bandStart).toBeLessThan(normal.value)
+		expect(normal.value).toBeLessThan(normal.bandEnd)
+		expect(scalePositions({ value: 100, refLow: 12, refHigh: 16 }).value).toBe(100)
+	})
+
+	it('runs a one-sided norm to the edge of the scale', () => {
+		expect(scalePositions({ value: 3, refLow: null, refHigh: 5 }).bandStart).toBe(0)
+		expect(scalePositions({ value: 40, refLow: 30, refHigh: null }).bandEnd).toBe(100)
 	})
 })
 
